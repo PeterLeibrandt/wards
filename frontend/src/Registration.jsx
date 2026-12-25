@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { REGISTRATION_ROLES } from "./roles";
 
 export default function Registration({ onClose }) {
   const [hospitals, setHospitals] = useState(null);
@@ -62,8 +63,7 @@ export default function Registration({ onClose }) {
       <label>Requested role
         <select name="role" required defaultValue="">
           <option value="" disabled>Choose your role</option>
-          <option value="doctor">Doctor</option>
-          <option value="nurse">Nurse</option>
+          {REGISTRATION_ROLES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </label>
       <label>Password (15–128 characters)

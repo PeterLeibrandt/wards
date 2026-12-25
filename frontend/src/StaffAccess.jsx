@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Registration from "./Registration";
 import ReviewQueue from "./ReviewQueue";
 import Patients from "./Patients";
+import { isDoctor, roleLabel } from "./roles";
 
 async function auth(action, body, signal) {
   return fetch("/api/v1/auth/" + action, {
@@ -78,7 +79,7 @@ export default function StaffAccess() {
     }
   }
 
-  const hospital = account?.memberships.find(m => m.hospital_id === hospitalId && m.role === "doctor");
+  const hospital = account?.memberships.find(m => m.hospital_id === hospitalId && isDoctor(m.role));
   if (hospital) return <Patients hospital={hospital} userId={account.id} startMode={startMode}
     onAccount={next => setAccount(previous => previous?.id === next.id ? next : previous)}
     close={() => setHospitalId(null)} signOut={submit} />;
@@ -96,9 +97,9 @@ export default function StaffAccess() {
         {account.memberships.map(m => (
           <div key={m.hospital_id}>
             <div className="row">
-              <span>{m.name}</span><strong className="good">{m.is_admin ? "Doctor · Administrator" : m.role}</strong>
+              <span>{m.name}</span><strong className="good">{roleLabel(m.role)}{m.is_admin && " · Administrator"}</strong>
             </div>
-            {m.role === "doctor" && <div className="actions">
+            {isDoctor(m.role) && <div className="actions">
               <button type="button" disabled={busy} onClick={() => {
                 setStartMode("board"); setHospitalId(m.hospital_id);
               }}>Ward board</button>
@@ -112,7 +113,7 @@ export default function StaffAccess() {
         ))}
         {account.requests?.map(m => (
           <div className="row" key={m.hospital_id}>
-            <span>{m.name} · {m.role}</span><strong>{m.status === "pending" ? "Awaiting approval" : m.status}</strong>
+            <span>{m.name} · {roleLabel(m.role)}</span><strong>{m.status === "pending" ? "Awaiting approval" : m.status}</strong>
           </div>
         ))}
         {!account.memberships.length && <p>No approved hospital access. Refresh this page to check for changes.</p>}

@@ -9,7 +9,7 @@ Backend routers validate requests and authorize actions; service layer owns work
 ## Authorization design before any clinical routes
 - One account per staff member; Argon2id password hashing, no plaintext passwords. Normalize account email consistently.
 - Proposed web auth: server-side revocable session, HttpOnly cookie, SameSite and secure cookies under HTTPS; CSRF protection on mutations. Localhost only during initial development. Do not store auth tokens in browser localStorage.
-- Every authorized request uses server-verified account and approved hospital membership. Role-level plus hospital-level checks prevent cross-hospital access. Admin is a doctor with additional rights.
+- Every authorized request uses server-verified account and approved hospital membership. Role-level plus hospital-level checks prevent cross-hospital access. Admin is a doctor with additional rights. Medical interns, medical officers, registrars and consultants all have doctor access; the older `doctor` role remains valid for existing accounts but cannot be requested.
 - Nurses get restricted clinic/stock/statistics routes, never patient card or ward endpoints. No clinical endpoint should be implemented without a permission dependency.
 - Record significant actions in append-only audit events. Reject silent overwrites and unauthorized direct API calls. Use fictional data only.
 

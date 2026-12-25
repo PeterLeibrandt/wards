@@ -7,6 +7,10 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
 
+# Every grade has the same clinical access. "doctor" is kept for accounts created before grades.
+DOCTOR_ROLES = ("doctor", "medical_intern", "medical_officer", "registrar", "consultant")
+DOCTOR_ROLES_SQL = ", ".join(f"'{role}'" for role in DOCTOR_ROLES)
+
 
 class Hospital(Base):
     __tablename__ = "hospitals"
@@ -34,9 +38,9 @@ class HospitalMembership(Base):
     __table_args__ = (
         UniqueConstraint("hospital_id", "user_id", name="uq_membership_hospital_user"),
         UniqueConstraint("hospital_id", "id", name="uq_membership_hospital_id"),
-        CheckConstraint("role IN ('doctor', 'nurse')", name="ck_membership_role"),
+        CheckConstraint(f"role IN ({DOCTOR_ROLES_SQL}, 'nurse')", name="ck_membership_role"),
         CheckConstraint("status IN ('pending', 'approved', 'suspended', 'rejected')", name="ck_membership_status"),
-        CheckConstraint("NOT is_admin OR role = 'doctor'", name="ck_membership_admin_is_doctor"),
+        CheckConstraint(f"NOT is_admin OR role IN ({DOCTOR_ROLES_SQL})", name="ck_membership_admin_is_doctor"),
     )
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)

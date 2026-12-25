@@ -58,7 +58,7 @@ Login, logout and membership review POST requests require the `X-Wards-Request: 
 ## Try membership review
 
 1. Sign in as the administrator in a normal window. Use a private window for the applicant so each account has its own session.
-2. In the private window, choose **Register as staff**. Use a new fictional email such as `nurse.demo@example.org`, choose Demo Orthopaedic Hospital and select Nurse. Choose a demo password of 15–128 characters.
+2. In the private window, choose **Register as staff**. Use a new fictional email such as `nurse.demo@example.org`, choose Demo Orthopaedic Hospital and select Nurse. The other roles are Medical Intern, Medical Officer, Registrar Doctor and Consultant. Choose a demo password of 15–128 characters.
 3. Sign in as the applicant. Check that the hospital shows **Awaiting approval**.
 4. In the normal window, choose **Review staff requests** or **Refresh requests**. Check the applicant's email, role and hospital before approving. Confirm the decision.
 5. Refresh the private window. The nurse should see the approved role without administrator controls.
@@ -68,7 +68,7 @@ Registration is for new accounts. Reusing an existing email leaves its password 
 
 ## Try patient registration
 
-1. Sign in as an approved doctor, select **Patient files** for the right hospital and search by the full fictional file number.
+1. Sign in as an approved doctor of any grade, select **Patient files** for the right hospital and search by the full fictional file number.
 2. If there is no match, choose **Register patient**. Enter a fictional file such as `26/000456` and select **Unknown**. Leave unknown values blank.
 3. On the card, choose **Edit patient**, change the identity to **Known**, enter fictional names and save. Search by surname or file number and check that the same card opens.
 4. Search accepts parts of names in either order, complete South African ID numbers and complete file numbers. A duplicate file number is blocked within that hospital. Review possible ID or name and birth date matches before saving separately.
@@ -109,4 +109,4 @@ Sign-in limits over 15 minutes: 5 failures per visitor and account, 30 per visit
 
 ## Verification
 
-Run the backend tests above and `npm run build` from frontend. The tests use SQLite. On PostgreSQL, check `alembic current` and `alembic check` using the backend virtual environment. Migration `0005_admissions` adds unit operations and append-only admission events.
+Run the backend tests above and `npm run build` from frontend. The tests use SQLite. On PostgreSQL, check `alembic current` and `alembic check` using the backend virtual environment. Migration `0005_admissions` adds unit operations and append-only admission events. Migration `0006_doctor_grades` adds the doctor grades; existing `doctor` memberships keep working.

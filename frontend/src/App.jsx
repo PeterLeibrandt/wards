@@ -39,7 +39,7 @@ export default function App() {
       <section className="hero">
         <p className="eyebrow">STAFF PORTAL</p>
         <h1>Ward Operations<br />Dashboard</h1>
-        <p>Staff access and patient registration for the fictional demonstration hospital.</p>
+        <p>Manage admissions, placements and inpatient notes at the fictional demonstration hospital.</p>
       </section>
       <div className="columns">
       <StaffAccess />

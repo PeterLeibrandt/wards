@@ -5,6 +5,7 @@ from app.db.base import Base
 from app.modules.foundation import models  # import registers models
 from app.modules.auth.models import StaffSession  # register session metadata
 from app.modules.patients.models import Patient, PatientEvent
+from app.modules.admissions import models as admission_models
 
 target_metadata = Base.metadata
 

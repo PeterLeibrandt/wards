@@ -14,7 +14,7 @@ Backend routers validate requests and authorize actions; service layer owns work
 - Record significant actions in append-only audit events. Reject silent overwrites and unauthorized direct API calls. Use fictional data only.
 
 ## Planned Sprint 1 API
-Prefix: /api/v1. System, staff authentication, membership review and patient registration are implemented. Ward and admission routes remain planned.
+Prefix: /api/v1. System, staff authentication, membership review, patient registration and unit operations are implemented.
 | Method | Path | Responsibility |
 |---|---|---|
 | GET | /health | API process health |
@@ -31,10 +31,17 @@ Prefix: /api/v1. System, staff authentication, membership review and patient reg
 | POST | /hospitals/{hospital_id}/patients/search | Search by name, file or ID in the request body |
 | POST | /hospitals/{hospital_id}/patients | Register a patient with an issued file number |
 | GET/PUT | /hospitals/{hospital_id}/patients/{patient_id} | View or replace demographics with a version check |
-| POST | /hospitals/{hospital_id}/patients/{patient_id}/admissions | Admit; record diagnosis and optional placement |
+| POST | /hospitals/{hospital_id}/outreach-sites | Administrator adds a shared transfer site |
+| POST | /hospitals/{hospital_id}/calls | Open a call for the signed-in doctor |
+| GET | /hospitals/{hospital_id}/calls/{call_id} | List admissions attributed to that call |
+| POST | /hospitals/{hospital_id}/calls/{call_id}/close | Close own call or close as administrator |
+| GET/POST | /hospitals/{hospital_id}/patients/{patient_id}/admissions | History or new admission, including current location |
 | GET | /hospitals/{hospital_id}/ward-board | Current placement and active admissions |
 | POST | /hospitals/{hospital_id}/admissions/{admission_id}/moves | Close old placement, open new; atomic |
 | POST | /hospitals/{hospital_id}/admissions/{admission_id}/close | Close admission and placement; atomic |
+| POST | /hospitals/{hospital_id}/admissions/{admission_id}/notes | Append consultation or progress note |
+| POST | /hospitals/{hospital_id}/admissions/{admission_id}/plan | Replace operational management plan |
+| POST | /hospitals/{hospital_id}/admissions/{admission_id}/injuries/{injury_id}/study | Edit optional study fields, including after discharge |
 Hospital identity in the URL never grants access. Each patient operation requires an active doctor with approved membership at that active hospital. Requests return 401 for unauthenticated, 403 for forbidden, 404 for inaccessible resource identity, 409 for conflicts and 422 for invalid payloads.
 
 ## Patient identity
@@ -46,9 +53,17 @@ Only an active doctor with approved administrator membership at the requested ho
 
 The decision endpoint accepts `{"decision":"approved"}` or `{"decision":"rejected"}`. A transaction locks the application, updates its status and inserts a review referencing both memberships within the hospital. PostgreSQL blocks updates, deletes and truncation of review history. A repeated decision returns 409. A request belonging to a different hospital returns 404 to an otherwise authorized reviewer.
 
+## Unit operations
+
+All approved doctors in the hospital share active admissions. The admitting membership records provenance. The source, physical location and primary treating discipline are independent. An external source references a configured outreach site. An internal source names its referring ward or department. An active admission always has a current stay, even while awaiting a bed. Changing the primary discipline can start a new stay at the same location.
+
+The database allows one active admission per hospital and patient, one open stay per admission and one open call per hospital. The initial stay starts at admission. Each transfer closes and opens stays at one timestamp. Discharge closes both records. The board computes elapsed time from admission to discharge or the time of refresh. Changes require the current version. Notes retain author, time and type.
+
+The call register uses an admission reference and admission time. Calls cover the interval from opening inclusive to closing exclusive. A hospital-specific transaction lock serializes call changes and attribution. Starting a call records the signed-in doctor. Closing a call never closes admissions. The board selector shows the latest 100 calls. No roster or outreach scheduling module is included.
+
 ## Build order
 1. Prove connections and the foundation migration.
 2. Bootstrap fictional hospital and admin using a local CLI with interactive password input; authentication, approval and authorization tests.
 3. Add patient identities/identifiers, wards/cubicles, admissions/injuries, ward stays, audit. Use hospital-scoped composite FKs, partial unique index for one active admission and one active placement, transaction locks when moving/closing, and nullable unknown values.
 4. Add secured API and React forms for the full patient journey. Test access denial, duplicate active admission, ward transfers, history and discharge.
-Duty-call attribution, clinical follow-up, referrals and other modules build on this. Do not import patient data.
+Clinical follow-up and other modules build on this. Do not import patient data.

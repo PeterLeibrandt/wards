@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Unit from "./Unit";
 
 const fields = [
   ["first_name", "First name", 160], ["surname", "Surname", 160],
@@ -80,8 +81,9 @@ function PatientForm({ patient, save, busy, cancel }) {
   );
 }
 
-export default function Patients({ hospital, userId, onAccount, close, signOut }) {
-  const [mode, setMode] = useState("search");
+export default function Patients({ hospital, userId, onAccount, close, signOut, startMode }) {
+  const [mode, setMode] = useState(startMode);
+  const [board, setBoard] = useState({ view: "List", query: "", filter: "", callId: "", stats: false });
   const [patient, setPatient] = useState(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState(null);
@@ -141,10 +143,13 @@ export default function Patients({ hospital, userId, onAccount, close, signOut }
       <header>
         <strong>{hospital.name}</strong>
         <div className="actions">
+          {mode !== "board" && <button disabled={busy} onClick={() => go("board")}>Ward board</button>}
           <button disabled={busy} className="secondary" onClick={close}>Staff home</button>
           <button disabled={busy} onClick={signOut}>Sign out</button>
         </div>
       </header>
+      {mode === "board" && <Unit {...{hospital, userId, onAccount, board, setBoard}}
+        open={id => run("/" + id, "GET")} search={() => go("search")} />}
       {mode === "search" && <>
         <h2>Find a patient</h2>
         <form onSubmit={e => { e.preventDefault(); setResults(null); run("/search", "POST", { query }); }}>
@@ -169,15 +174,17 @@ export default function Patients({ hospital, userId, onAccount, close, signOut }
       {mode === "card" && <>
         <h2>{name(patient)} · {patient.file_number}</h2>
         <span className="badge">{patient.identity_status === "known" ? "Identified" : "Unknown identity"}</span>
+        <details><summary>Patient details</summary>
         <dl className="patient-grid">
           {fields.map(([key, label]) => <div key={key}>
             <dt>{label}</dt><dd>{patient[key] ?? "—"}</dd>
           </div>)}
-        </dl>
+        </dl></details>
         <div className="actions">
           <button onClick={() => go("edit")}>Edit patient</button>
           <button className="secondary" onClick={() => go("search")}>Back to search</button>
         </div>
+        <Unit {...{hospital, patient, userId, onAccount}} />
       </>}
       {["new", "edit"].includes(mode) &&
         <PatientForm patient={mode === "edit" ? patient : null} busy={busy}

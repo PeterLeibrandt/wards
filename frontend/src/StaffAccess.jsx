@@ -16,6 +16,7 @@ async function auth(action, body, signal) {
 export default function StaffAccess() {
   const [account, setAccount] = useState(null);
   const [hospitalId, setHospitalId] = useState(null);
+  const [startMode, setStartMode] = useState("search");
   const [registering, setRegistering] = useState(false);
   const [busy, setBusy] = useState(true);
   const [message, setMessage] = useState("");
@@ -77,7 +78,7 @@ export default function StaffAccess() {
   }
 
   const hospital = account?.memberships.find(m => m.hospital_id === hospitalId && m.role === "doctor");
-  if (hospital) return <Patients hospital={hospital} userId={account.id}
+  if (hospital) return <Patients hospital={hospital} userId={account.id} startMode={startMode}
     onAccount={next => setAccount(previous => previous?.id === next.id ? next : previous)}
     close={() => setHospitalId(null)} signOut={submit} />;
 
@@ -96,8 +97,14 @@ export default function StaffAccess() {
             <div className="row">
               <span>{m.name}</span><strong className="good">{m.is_admin ? "Doctor · Administrator" : m.role}</strong>
             </div>
-            {m.role === "doctor" && <button type="button" disabled={busy}
-              onClick={() => setHospitalId(m.hospital_id)}>Patient files</button>}
+            {m.role === "doctor" && <div className="actions">
+              <button type="button" disabled={busy} onClick={() => {
+                setStartMode("board"); setHospitalId(m.hospital_id);
+              }}>Ward board</button>
+              <button type="button" disabled={busy} className="secondary" onClick={() => {
+                setStartMode("search"); setHospitalId(m.hospital_id);
+              }}>Patient files</button>
+            </div>}
             {m.is_admin && <ReviewQueue hospital={m} busy={busy} setBusy={setBusy}
               onAccount={next => setAccount(previous => previous?.id === next.id ? next : previous)} />}
           </div>

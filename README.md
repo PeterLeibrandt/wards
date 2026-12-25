@@ -2,7 +2,7 @@
 
 Themba Hospital Orthopaedics | Sprint 1 foundation | demo only, fictional data only.
 
-The local demo supports staff registration, membership review and doctor-only patient registration. Use fictional records only and keep all services on localhost.
+The local demo supports staff registration, membership review, patient files and a shared orthopaedic ward board. Use fictional records only and keep all services on localhost.
 
 ## Directory layout
 
@@ -75,10 +75,26 @@ Registration is for new accounts. Reusing an existing email leaves its password 
 
 The Files department issues the permanent number. Enter two year digits, a slash and the issued digits, including leading zeros. Older year prefixes are valid. File numbers cannot be edited on the card. ID numbers are checked for 13 digits only. No patient records are merged automatically.
 
-## Next milestone
+## Try an admission and transfer
 
-Design admissions, including the referring hospital, clinic or doctor for each admission. Follow docs/architecture.md.
+1. As an administrator, open **Ward board → Setup**. The migration adds Ward 2 and Chilli 1 to the existing Demo Orthopaedic Hospital. New hospitals start with an empty setup. Add a cubicle such as Cubicle A to Ward 2. Add a fictional transfer hospital to the list shared with future outreach workflows.
+2. Optionally choose **Start my call**. A second approved doctor in a private window can admit patients onto the current call. Opening a call is never required to admit.
+3. Choose **+ Admit patient**, search by fictional file number, open the card and choose **Admit patient**. Leave the time blank for the current server time or enter a time in South African local time.
+4. Select **Internal** and a referring department. Add a diagnosis, reason and location. Try **Other ward** with a fictional department as the primary discipline. Choose **Admit**.
+5. Check the board and the call register. Closing a call leaves the admission open. The register uses admission time to attribute backdated admissions, including elective admissions.
+6. Select the patient, add a consultation note, then **Move** to Ward 2 and Cubicle A. Change the primary discipline to Orthopaedics on takeover. Check location history and length of stay. You can also discharge from the original ward without moving.
+7. **Update plan** supports surgical management, awaiting operation, proposed date and delay reason. **Discharge** ends the current placement and admission. Reopen the file through Patient files to edit optional AO/OTA and follow-up outcome fields.
+
+Refresh the board for changes from other doctors. A stale card cannot overwrite a more recent update. Reopen or refresh the admission before retrying. Only fictional data belongs in this local demo.
+
+## Ward-round views
+
+Open **Ward board** and choose **List**, **Stage** or **Cubicle**. The layout, search, filters and register selection stay in memory while you open a card and return to the board. Staff home and sign-out clear them.
+
+- **Stage** groups active admissions under care or awaiting a procedure, using the management plan's awaiting-operation flag. A proposed date does not establish a theatre booking. Call registers also show discharged admissions.
+- **Cubicle** groups cards by ward and cubicle, with separate groups for locations such as casualty or awaiting bed. Select a destination on an active card and confirm the file number and location. This keeps the primary discipline. For a handover to a different discipline use **Open patient card → Move**.
+- Search filters the selected register by file, name, initials, diagnosis, location, admitting doctor, source or plan. **Stats** uses active admissions within the filtered results. The average stay is elapsed time at the last refresh.
 
 ## Verification
 
-Run the backend tests above and `npm run build` from frontend. The tests use SQLite. On PostgreSQL, check `alembic current` and `alembic check` using the backend virtual environment. Migration `0004_patients` adds hospital-scoped patient cards and append-only patient events.
+Run the backend tests above and `npm run build` from frontend. The tests use SQLite. On PostgreSQL, check `alembic current` and `alembic check` using the backend virtual environment. Migration `0005_admissions` adds unit operations and append-only admission events.

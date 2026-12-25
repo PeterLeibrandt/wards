@@ -2,7 +2,7 @@
 
 Themba Hospital Orthopaedics | Sprint 1 foundation | demo only, fictional data only.
 
-The local demo supports staff registration, membership review, patient files and a shared orthopaedic ward board. Use fictional records only and keep all services on localhost.
+The local demo supports staff registration, membership review, patient files and a shared orthopaedic ward board. Use fictional records only. Keep development services on localhost; the hosted demo is described below.
 
 ## Directory layout
 
@@ -94,6 +94,18 @@ Open **Ward board** and choose **List**, **Stage** or **Cubicle**. The layout, s
 - **Stage** groups active admissions under care or awaiting a procedure, using the management plan's awaiting-operation flag. A proposed date does not establish a theatre booking. Call registers also show discharged admissions.
 - **Cubicle** groups cards by ward and cubicle, with separate groups for locations such as casualty or awaiting bed. Select a destination on an active card and confirm the file number and location. This keeps the primary discipline. For a handover to a different discipline use **Open patient card → Move**.
 - Search filters the selected register by file, name, initials, diagnosis, location, admitting doctor, source or plan. **Stats** uses active admissions within the filtered results. The average stay is elapsed time at the last refresh.
+
+## Hosted demo (Render)
+
+Fictional data only. `render.yaml` defines one web service and one PostgreSQL database. The `Dockerfile` builds React, serves it from FastAPI at a single address, and applies migrations at each start. Render deploys each push to `main`.
+
+1. In Render choose **New → Blueprint**, connect this repository and apply. Check the current plan limits and prices first. Free databases expire.
+2. When the service is live, copy the database's **External Database URL** from Render. From `backend` on your own computer run `.\.venv\Scripts\python.exe -m app.modules.auth.bootstrap --hosted`. Paste the URL at the hidden prompt, confirm the database name, then choose the administrator's email and a password not used anywhere else. This only works on an empty installation and saves nothing on your computer.
+3. Sign in at the Render address.
+
+Settings: `DATABASE_URL` comes from the Render database. `CLIENT_IP_HEADER` names the header holding the visitor's address. Set it only when the hosting proxy always overwrites that header. Leave it unset locally.
+
+Sign-in limits over 15 minutes: 5 failures per visitor and account, 30 per visitor, 100 per account. Registration allows 10 requests per visitor per hour. Counts are kept in memory, so run one server process; a restart clears them.
 
 ## Verification
 

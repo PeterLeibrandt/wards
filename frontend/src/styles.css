@@ -1,6 +1,7 @@
 :root { font-family: system-ui, sans-serif; color: #17343a; background: #f2f6f5; font-synthesis: none; }
 * { box-sizing: border-box; }
 body { margin: 0; }
+.dev-banner { background: #ffe9b0; color: #4a3500; border-bottom: 1px solid #e3c46c; padding: 10px 18px; text-align: center; font-size: 14px; line-height: 1.5; }
 .shell { width: min(950px, calc(100% - 36px)); margin: 0 auto; padding: 32px 0; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .eyebrow { color: #26737b; font-size: 12px; font-weight: 700; letter-spacing: .12em; }

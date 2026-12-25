@@ -34,6 +34,10 @@ export default function App() {
   }, [attempt]);
 
   return (
+    <>
+    <div className="dev-banner" role="note">
+      <strong>This system is under development.</strong> Use fictional data only. Never enter real patient information.
+    </div>
     <main className="shell">
       <header><span className="eyebrow">THEMBA HOSPITAL · ORTHOPAEDICS</span><span className="badge">DEVELOPMENT</span></header>
       <section className="hero">
@@ -51,7 +55,8 @@ export default function App() {
         <button onClick={() => setAttempt(value => value + 1)} disabled={checking}>{checking ? "Checking…" : "Check connection"}</button>
       </section>
       </div>
-      <footer>Local demonstration only · Never enter real patient information.</footer>
+      <footer>Demonstration only · Never enter real patient information.</footer>
     </main>
+    </>
   );
 }

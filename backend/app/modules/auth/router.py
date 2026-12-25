@@ -9,11 +9,21 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.ratelimit import TooManyAttempts, client_address, limiter
 from app.db.session import get_session
 from app.modules.auth import sessions
 from app.modules.auth.registration import HospitalUnavailable, Registration, register
 
 COOKIE = "wards_session"
+MINUTE = 60
+
+
+def limit(*rules):
+    try:
+        limiter.attempt(*rules)
+    except TooManyAttempts as error:
+        raise HTTPException(429, "Too many attempts. Try again later.",
+                            headers={"Retry-After": str(error.retry_after)}) from None
 
 
 def browser_guard(request: Request, response: Response):
@@ -80,10 +90,17 @@ def decide(request: Request, hospital_id: UUID, membership_id: UUID, body: Decis
 @router.post("/login")
 def login(credentials: sessions.Login, request: Request, response: Response,
           db: Session = Depends(get_session)):
+    address, email = client_address(request), credentials.email.lower()
+    pair, visitor, target = ("login", address, email), ("login-ip", address), ("login-email", email)
+    # Counted before the password check so parallel guesses cannot slip through.
+    # The account-wide limit is high so that it is hard to lock out the real owner.
+    limit((pair, 5, 15 * MINUTE), (visitor, 30, 15 * MINUTE), (target, 100, 15 * MINUTE))
     try:
         token, account = sessions.login(db, credentials, request.cookies.get(COOKIE, ""))
     except sessions.AuthenticationFailed:
         raise HTTPException(401, "Invalid email or password") from None
+    limiter.clear(pair)
+    limiter.refund(visitor, target)
     response.set_cookie(COOKIE, token, httponly=True, samesite="strict",
                         secure=request.url.scheme == "https", path="/api")
     return account
@@ -106,7 +123,8 @@ def logout(request: Request, response: Response, db: Session = Depends(get_sessi
 
 
 @router.post("/register", status_code=202)
-def request_membership(request: Registration, db: Session = Depends(get_session)):
+def request_membership(request: Registration, http: Request, db: Session = Depends(get_session)):
+    limit((("register", client_address(http)), 10, 60 * MINUTE))
     try:
         register(db, request)
     except HospitalUnavailable:

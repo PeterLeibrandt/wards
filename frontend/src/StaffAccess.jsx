@@ -69,6 +69,7 @@ export default function StaffAccess() {
       const result = await auth(account ? "logout" : "login", credentials);
       if (result.ok) setAccount(account ? null : await result.json());
       else if (!account && [401, 422].includes(result.status)) setMessage("Check your email and password.");
+      else if (!account && result.status === 429) setMessage("Too many attempts. Wait 15 minutes, then try again.");
       else throw new Error();
     } catch {
       setMessage(account ? "Sign-out could not be confirmed. Try again." : "Sign-in unavailable. Try again.");

@@ -5,6 +5,7 @@ from sqlalchemy import create_engine, select, update
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
+from app.core.ratelimit import limiter
 from app.db.base import Base
 from app.db.session import get_session
 from app.main import app
@@ -19,6 +20,7 @@ HEADERS = {"X-Wards-Request": "1"}
 
 class ReviewTests(unittest.TestCase):
     def setUp(self):
+        limiter.reset()
         engine = create_engine("sqlite://", poolclass=StaticPool,
                                connect_args={"check_same_thread": False})
         self.addCleanup(engine.dispose)

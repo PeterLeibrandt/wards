@@ -36,6 +36,8 @@ export default function Registration({ onClose }) {
         setError("Check your name, email and password length.");
       } else if (result.status === 404) {
         setError("That hospital is unavailable. Reopen registration to update the list.");
+      } else if (result.status === 429) {
+        setError("Too many requests. Please try again in an hour.");
       } else throw new Error();
     } catch {
       setError("Could not confirm your request. Please try again.");

@@ -52,7 +52,7 @@ class RegistrationTests(unittest.TestCase):
         self.hospital()
         first = self.submit()
         self.assertEqual(first.status_code, 202)
-        duplicate = self.submit(email="staff@example.org", role="doctor",
+        duplicate = self.submit(email="staff@example.org", role="consultant",
                                 password="different test password")
         self.assertEqual(duplicate.status_code, 202)
         self.assertEqual(first.json(), duplicate.json())
@@ -65,7 +65,7 @@ class RegistrationTests(unittest.TestCase):
 
     def test_no_self_approval_or_password_echo(self):
         self.hospital()
-        for changes in (dict(is_admin=True), dict(status="approved"), dict(role="admin"),
+        for changes in (dict(is_admin=True), dict(status="approved"), dict(role="admin"), dict(role="doctor"),
                         dict(password="too-short")):
             response = self.submit(**changes)
             self.assertEqual(response.status_code, 422)

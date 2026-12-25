@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { roleLabel } from "./roles";
 
 export default function ReviewQueue({ hospital, busy, setBusy, onAccount }) {
   const [pending, setPending] = useState(null);
@@ -7,7 +8,7 @@ export default function ReviewQueue({ hospital, busy, setBusy, onAccount }) {
   async function load(applicant, decision) {
     if (applicant) {
       const action = decision === "approved" ? "Approve" : "Reject";
-      if (!window.confirm(`${action} ${applicant.name}'s request for the ${applicant.role} role at ${hospital.name}?`)) return;
+      if (!window.confirm(`${action} ${applicant.name}'s request for the ${roleLabel(applicant.role)} role at ${hospital.name}?`)) return;
     }
     setBusy(true);
     setMessage("");
@@ -52,7 +53,7 @@ export default function ReviewQueue({ hospital, busy, setBusy, onAccount }) {
       </div>
       {pending?.map(person => (
         <article key={person.id}>
-          <div className="request-title"><strong>{person.name}</strong><span className="badge">{person.role}</span></div>
+          <div className="request-title"><strong>{person.name}</strong><span className="badge">{roleLabel(person.role)}</span></div>
           <p>{person.email}</p>
           <small>Requested {new Date(person.created_at).toLocaleString("en-ZA")}</small>
           <div className="actions">

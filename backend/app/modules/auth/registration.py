@@ -31,7 +31,7 @@ class Account(BaseModel):
 
 class Registration(Account):
     hospital_id: UUID
-    role: Literal["doctor", "nurse"]
+    role: Literal["medical_intern", "medical_officer", "registrar", "consultant", "nurse"]
 
 
 class HospitalUnavailable(Exception):

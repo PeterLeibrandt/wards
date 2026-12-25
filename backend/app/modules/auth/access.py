@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.auth import sessions
-from app.modules.foundation.models import Hospital, HospitalMembership, MembershipReview, User
+from app.modules.foundation.models import DOCTOR_ROLES, Hospital, HospitalMembership, MembershipReview, User
 
 
 class Permission(Enum):
@@ -44,7 +44,7 @@ def authorized(db: Session, token: str, hospital_id: UUID, permission: Permissio
         if not member:
             raise Forbidden
         allowed = {Permission.STAFF}
-        if member.role == "doctor":
+        if member.role in DOCTOR_ROLES:
             allowed.add(Permission.DOCTOR)
             if member.is_admin:
                 allowed.add(Permission.REVIEW)

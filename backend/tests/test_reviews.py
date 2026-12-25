@@ -75,8 +75,19 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(review.decision, "approved")
         self.assertNotEqual(review.membership_id, review.reviewer_id)
 
+    def test_every_grade_has_doctor_access(self):
+        for role in ("medical_intern", "medical_officer", "registrar", "consultant"):
+            with self.subTest(role=role):
+                self.register(role, email=role + "@example.org")
+                self.assertEqual(self.admin.post(self.target(), json={"decision":"approved"}).status_code, 200)
+                member = self.staff.get(AUTH+"me").json()["memberships"][0]
+                self.assertEqual((member["role"], member["is_admin"]), (role, False))
+                patients = f"/api/v1/hospitals/{self.hid}/patients/search"
+                self.assertEqual(self.staff.post(patients, json={"query":"Demo"}).status_code, 200)
+                self.assertEqual(self.staff.get(self.path).status_code, 403)
+
     def test_doctor_is_not_admin(self):
-        self.register("doctor")
+        self.register("medical_officer")
         self.assertEqual(self.admin.post(self.target(), json={"decision":"approved"}).status_code, 200)
         with access.authorized(self.db, self.staff.cookies[COOKIE], self.hid, access.Permission.DOCTOR):
             pass

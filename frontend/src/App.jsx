@@ -39,7 +39,7 @@ export default function App() {
       <section className="hero">
         <p className="eyebrow">STAFF PORTAL</p>
         <h1>Ward Operations<br />Dashboard</h1>
-        <p>Sign in to view your approved hospital memberships.</p>
+        <p>Staff access and patient registration for the fictional demonstration hospital.</p>
       </section>
       <div className="columns">
       <StaffAccess />
@@ -51,7 +51,7 @@ export default function App() {
         <button onClick={() => setAttempt(value => value + 1)} disabled={checking}>{checking ? "Checking…" : "Check connection"}</button>
       </section>
       </div>
-      <footer>Local development only · Fictional data only · No clinical access in this starter.</footer>
+      <footer>Local demonstration only · Never enter real patient information.</footer>
     </main>
   );
 }

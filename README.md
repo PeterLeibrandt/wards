@@ -2,7 +2,7 @@
 
 Themba Hospital Orthopaedics | Sprint 1 foundation | demo only, fictional data only.
 
-The local demo supports staff registration, sign-in, hospital membership review and sign-out. No clinical routes are available. Use fictional records only and keep all services on localhost.
+The local demo supports staff registration, membership review and doctor-only patient registration. Use fictional records only and keep all services on localhost.
 
 ## Directory layout
 
@@ -66,10 +66,19 @@ Login, logout and membership review POST requests require the `X-Wards-Request: 
 
 Registration is for new accounts. Reusing an existing email leaves its password and memberships unchanged. The current demo supports one decision per request. Reapplication and adding hospitals to existing accounts are future work.
 
+## Try patient registration
+
+1. Sign in as an approved doctor, select **Patient files** for the right hospital and search by the full fictional file number.
+2. If there is no match, choose **Register patient**. Enter a fictional file such as `26/000456` and select **Unknown**. Leave unknown values blank.
+3. On the card, choose **Edit patient**, change the identity to **Known**, enter fictional names and save. Search by surname or file number and check that the same card opens.
+4. Search accepts parts of names in either order, complete South African ID numbers and complete file numbers. A duplicate file number is blocked within that hospital. Review possible ID or name and birth date matches before saving separately.
+
+The Files department issues the permanent number. Enter two year digits, a slash and the issued digits, including leading zeros. Older year prefixes are valid. File numbers cannot be edited on the card. ID numbers are checked for 13 digits only. No patient records are merged automatically.
+
 ## Next milestone
 
-Agree on patient identifiers and duplicate handling before implementing patient registration. Apply hospital and doctor permission checks to each patient operation. Follow docs/architecture.md.
+Design admissions, including the referring hospital, clinic or doctor for each admission. Follow docs/architecture.md.
 
 ## Verification
 
-Run the backend tests above and `npm run build` from frontend. The tests use SQLite. On PostgreSQL, check `alembic current` and `alembic check` using the backend virtual environment. Migration `0003_membership_reviews` adds a separate rejected status and an append-only review table.
+Run the backend tests above and `npm run build` from frontend. The tests use SQLite. On PostgreSQL, check `alembic current` and `alembic check` using the backend virtual environment. Migration `0004_patients` adds hospital-scoped patient cards and append-only patient events.

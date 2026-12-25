@@ -4,6 +4,7 @@ from app.core.config import get_settings
 from app.db.base import Base
 from app.modules.foundation import models  # import registers models
 from app.modules.auth.models import StaffSession  # register session metadata
+from app.modules.patients.models import Patient, PatientEvent
 
 target_metadata = Base.metadata
 

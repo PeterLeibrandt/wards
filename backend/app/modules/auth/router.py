@@ -25,7 +25,7 @@ def browser_guard(request: Request, response: Response):
         raise HTTPException(403, "Cross-origin request denied")
     if request.headers.get("sec-fetch-site") in {"cross-site", "same-site"}:
         raise HTTPException(403, "Same-origin request required")
-    if request.method == "POST" and not request.url.path.endswith("/register"):
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"} and not request.url.path.endswith("/register"):
         if request.headers.get("X-Wards-Request") != "1":
             raise HTTPException(403, "Missing request header")
 

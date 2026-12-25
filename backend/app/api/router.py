@@ -3,10 +3,12 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import get_settings
 from app.modules.auth.router import reviews, router as auth_router
+from app.modules.patients.router import router as patient_router
 
 router = APIRouter(prefix="/api/v1")
 router.include_router(auth_router)
 router.include_router(reviews)
+router.include_router(patient_router)
 
 
 @router.get("/health", tags=["system"])

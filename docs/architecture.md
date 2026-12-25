@@ -14,7 +14,7 @@ Backend routers validate requests and authorize actions; service layer owns work
 - Record significant actions in append-only audit events. Reject silent overwrites and unauthorized direct API calls. Use fictional data only.
 
 ## Planned Sprint 1 API
-Prefix: /api/v1. System, staff authentication and membership review routes are implemented. Ward and patient routes remain planned.
+Prefix: /api/v1. System, staff authentication, membership review and patient registration are implemented. Ward and admission routes remain planned.
 | Method | Path | Responsibility |
 |---|---|---|
 | GET | /health | API process health |
@@ -28,13 +28,18 @@ Prefix: /api/v1. System, staff authentication and membership review routes are i
 | POST | /hospitals/{hospital_id}/requests/{membership_id} | Hospital administrators decide a pending request |
 | GET/POST | /hospitals/{hospital_id}/wards | Read configured wards / admin create |
 | POST | /hospitals/{hospital_id}/wards/{ward_id}/cubicles | Admin create cubicle |
-| GET/POST | /hospitals/{hospital_id}/patients | Search or register doctor-accessible patient |
-| GET | /hospitals/{hospital_id}/patients/{patient_id} | Patient history; doctor only |
+| POST | /hospitals/{hospital_id}/patients/search | Search by name, file or ID in the request body |
+| POST | /hospitals/{hospital_id}/patients | Register a patient with an issued file number |
+| GET/PUT | /hospitals/{hospital_id}/patients/{patient_id} | View or replace demographics with a version check |
 | POST | /hospitals/{hospital_id}/patients/{patient_id}/admissions | Admit; record diagnosis and optional placement |
 | GET | /hospitals/{hospital_id}/ward-board | Current placement and active admissions |
 | POST | /hospitals/{hospital_id}/admissions/{admission_id}/moves | Close old placement, open new; atomic |
 | POST | /hospitals/{hospital_id}/admissions/{admission_id}/close | Close admission and placement; atomic |
-Hospital identity in URL never grants access; server verifies membership. Proposed 401 for unauthenticated, 403 for forbidden, 404 for inaccessible resource identity, 409 for conflicts, 422 for invalid payload. Patient and clinical routes are intentionally not yet exposed.
+Hospital identity in the URL never grants access. Each patient operation requires an active doctor with approved membership at that active hospital. Requests return 401 for unauthenticated, 403 for forbidden, 404 for inaccessible resource identity, 409 for conflicts and 422 for invalid payloads.
+
+## Patient identity
+
+Each patient has a stable UUID and a permanent manually entered file number unique within the hospital, including unidentified patients. The issue year is independent of the admission year. Demographic edits retain both identifiers. Optional national ID and passport fields belong to the card. Referral details belong to each future admission. Searches, views, registrations and edits create append-only events. Search terms are excluded from event data and URLs.
 
 ## Membership review
 Only an active doctor with approved administrator membership at the requested hospital may review staff. The server checks the session and membership for every request. An administrator can approve or reject the requested role. The decision cannot promote the applicant to administrator or change the role.

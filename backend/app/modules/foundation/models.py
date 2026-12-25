@@ -2,6 +2,7 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint, Uuid, func, text
+from sqlalchemy import ForeignKeyConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -34,7 +35,7 @@ class HospitalMembership(Base):
         UniqueConstraint("hospital_id", "user_id", name="uq_membership_hospital_user"),
         UniqueConstraint("hospital_id", "id", name="uq_membership_hospital_id"),
         CheckConstraint("role IN ('doctor', 'nurse')", name="ck_membership_role"),
-        CheckConstraint("status IN ('pending', 'approved', 'suspended')", name="ck_membership_status"),
+        CheckConstraint("status IN ('pending', 'approved', 'suspended', 'rejected')", name="ck_membership_status"),
         CheckConstraint("NOT is_admin OR role = 'doctor'", name="ck_membership_admin_is_doctor"),
     )
 
@@ -44,4 +45,23 @@ class HospitalMembership(Base):
     role: Mapped[str] = mapped_column(String(20), nullable=False)
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     status: Mapped[str] = mapped_column(String(20), default="pending", server_default="pending")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class MembershipReview(Base):
+    __tablename__ = "membership_reviews"
+    __table_args__ = (
+        CheckConstraint("decision IN ('approved','rejected')"),
+        CheckConstraint("membership_id <> reviewer_id"),
+        ForeignKeyConstraint(["hospital_id", "membership_id"],
+                             ["hospital_memberships.hospital_id", "hospital_memberships.id"]),
+        ForeignKeyConstraint(["hospital_id", "reviewer_id"],
+                             ["hospital_memberships.hospital_id", "hospital_memberships.id"]),
+    )
+
+    membership_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    hospital_id: Mapped[UUID] = mapped_column(Uuid)
+    reviewer_id: Mapped[UUID] = mapped_column(Uuid)
+    decision: Mapped[str] = mapped_column(String(20))
+    role: Mapped[str] = mapped_column(String(20))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

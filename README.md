@@ -1,7 +1,7 @@
 # Ward Operations Dashboard — local starter
 Themba Hospital Orthopaedics | Sprint 1 foundation | demo only, fictional data only.
 
-This archive contains a React/Vite status page, versioned FastAPI health/readiness endpoints, SQLAlchemy foundation models and an initial Alembic migration. **No clinical functionality or login is implemented yet**. Do not use real patient records or expose this starter on the public internet.
+The local demo supports staff registration, sign-in, hospital membership review and sign-out. No clinical routes are available. Use fictional records only and keep all services on localhost.
 
 ## Directory layout
     backend/      FastAPI app, SQLAlchemy models, Alembic migrations, tests
@@ -42,8 +42,25 @@ In another PowerShell terminal inside the project root:
 
 Open http://127.0.0.1:5173. The connection status page should show React running and FastAPI/PostgreSQL connected when configured. The Vite development proxy routes /api to localhost:8000; do not bypass the API to access the database.
 
-## Next milestone
-Build and test authentication plus hospital-scoped membership checks before exposing patient records. Then add the patient/admission/ward schema and secure workflow endpoints. Follow docs/architecture.md. The prototype, requirements and design documents remain separate project references; this starter includes no real data.
+## Staff sign-in
+After upgrading to the latest migration, run `.\.venv\Scripts\python.exe -m app.modules.auth.bootstrap` from backend only for an empty installation. Existing demo administrators can sign in as `admin@example.org` at http://127.0.0.1:5173.
 
-## Starter verification
-The React production build passed, and the React dev-server proxy successfully reached FastAPI. Six automated tests passed (API system behavior and SQLAlchemy constraints using in-memory SQLite). Alembic generated the PostgreSQL migration SQL successfully. No PostgreSQL server was available in the build environment: applying the migration and checking readiness against your Windows database are the next local verification steps.
+Sign in, refresh to verify your approved memberships, then sign out and refresh again. Each device has an independent session. Authenticated API activity refreshes the 15-minute idle window, up to 12 hours from login. System status checks do not extend your session.
+
+Login, logout and membership review POST requests require the `X-Wards-Request: 1` header. The React page supplies this header. The Vite proxy preserves the original host for same-origin checks.
+
+## Try membership review
+1. Sign in as the administrator in a normal window. Use a private window for the applicant so each account has its own session.
+2. In the private window, choose **Register as staff**. Use a new fictional email such as `nurse.demo@example.org`, choose Demo Orthopaedic Hospital and select Nurse. Choose a demo password of 15–128 characters.
+3. Sign in as the applicant. Check that the hospital shows **Awaiting approval**.
+4. In the normal window, choose **Review staff requests** or **Refresh requests**. Check the applicant's email, role and hospital before approving. Confirm the decision.
+5. Refresh the private window. The nurse should see the approved role without administrator controls.
+6. To test rejection, repeat with another new fictional address and choose **Reject**. The applicant should see a rejected status without hospital access.
+
+Registration is for new accounts. Reusing an existing email leaves its password and memberships unchanged. The current demo supports one decision per request. Reapplication and adding hospitals to existing accounts are future work.
+
+## Next milestone
+Agree on patient identifiers and duplicate handling before implementing patient registration. Apply hospital and doctor permission checks to each patient operation. Follow docs/architecture.md.
+
+## Verification
+Run the backend tests above and `npm run build` from frontend. The tests use SQLite. On PostgreSQL, check `alembic current` and `alembic check` using the backend virtual environment. Migration `0003_membership_reviews` adds a separate rejected status and an append-only review table.

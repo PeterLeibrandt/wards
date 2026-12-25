@@ -14,14 +14,18 @@ Backend routers validate requests and authorize actions; service layer owns work
 - Record significant actions in append-only audit events. Reject silent overwrites and unauthorized direct API calls. Use fictional data only.
 
 ## Planned Sprint 1 API
-Prefix: /api/v1. Only health and readiness are implemented in this starter.
+Prefix: /api/v1. System, staff authentication and membership review routes are implemented. Ward and patient routes remain planned.
 | Method | Path | Responsibility |
 |---|---|---|
 | GET | /health | API process health |
 | GET | /ready | PostgreSQL connectivity (not migration completeness) |
+| GET | /auth/hospitals | List active hospital names and IDs for registration |
+| POST | /auth/register | Create a staff account with pending membership |
 | POST | /auth/login | Create session |
 | POST | /auth/logout | Revoke session |
-| GET | /auth/me | Current account/approved memberships |
+| GET | /auth/me | Current account, approved memberships and separate request statuses |
+| GET | /hospitals/{hospital_id}/requests | Hospital administrators list pending staff |
+| POST | /hospitals/{hospital_id}/requests/{membership_id} | Hospital administrators decide a pending request |
 | GET/POST | /hospitals/{hospital_id}/wards | Read configured wards / admin create |
 | POST | /hospitals/{hospital_id}/wards/{ward_id}/cubicles | Admin create cubicle |
 | GET/POST | /hospitals/{hospital_id}/patients | Search or register doctor-accessible patient |
@@ -31,6 +35,11 @@ Prefix: /api/v1. Only health and readiness are implemented in this starter.
 | POST | /hospitals/{hospital_id}/admissions/{admission_id}/moves | Close old placement, open new; atomic |
 | POST | /hospitals/{hospital_id}/admissions/{admission_id}/close | Close admission and placement; atomic |
 Hospital identity in URL never grants access; server verifies membership. Proposed 401 for unauthenticated, 403 for forbidden, 404 for inaccessible resource identity, 409 for conflicts, 422 for invalid payload. Patient and clinical routes are intentionally not yet exposed.
+
+## Membership review
+Only an active doctor with approved administrator membership at the requested hospital may review staff. The server checks the session and membership for every request. An administrator can approve or reject the requested role. The decision cannot promote the applicant to administrator or change the role.
+
+The decision endpoint accepts `{"decision":"approved"}` or `{"decision":"rejected"}`. A transaction locks the application, updates its status and inserts a review referencing both memberships within the hospital. PostgreSQL blocks updates, deletes and truncation of review history. A repeated decision returns 409. A request belonging to a different hospital returns 404 to an otherwise authorized reviewer.
 
 ## Build order
 1. Prove connections and the foundation migration.

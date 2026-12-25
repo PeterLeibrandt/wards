@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import StaffAccess from "./StaffAccess";
 
 async function checkEndpoint(path, signal) {
   const response = await fetch(path, { signal });
@@ -36,10 +37,12 @@ export default function App() {
     <main className="shell">
       <header><span className="eyebrow">THEMBA HOSPITAL · ORTHOPAEDICS</span><span className="badge">DEVELOPMENT</span></header>
       <section className="hero">
-        <p className="eyebrow">SPRINT 1 / FOUNDATION</p>
+        <p className="eyebrow">STAFF PORTAL</p>
         <h1>Ward Operations<br />Dashboard</h1>
-        <p>Our first milestone: establish a reliable local connection between React, FastAPI and PostgreSQL.</p>
+        <p>Sign in to view your approved hospital memberships.</p>
       </section>
+      <div className="columns">
+      <StaffAccess />
       <section className="panel" aria-label="System connection status" aria-live="polite">
         <h2>System status</h2>
         <div className="row"><span>React frontend</span><strong className="good">Running</strong></div>
@@ -47,6 +50,7 @@ export default function App() {
         <div className="row"><span>PostgreSQL</span><strong className={status.database === "Connected" ? "good" : ""}>{status.database}</strong></div>
         <button onClick={() => setAttempt(value => value + 1)} disabled={checking}>{checking ? "Checking…" : "Check connection"}</button>
       </section>
+      </div>
       <footer>Local development only · Fictional data only · No clinical access in this starter.</footer>
     </main>
   );

@@ -17,3 +17,20 @@ button { border: 0; background: #14717a; color: white; padding: 12px 16px; borde
 button:disabled { opacity: .5; cursor: wait; }
 button:focus-visible { outline: 3px solid #83c6c6; outline-offset: 3px; }
 footer { color: #647c7e; font-size: 13px; text-align: center; padding: 28px 0; }
+.columns { display: grid; gap: 0 22px; align-items: start; }
+@media (min-width: 760px) { .columns { grid-template-columns: 1.15fr 1fr; } }
+.access { overflow-wrap: anywhere; }
+.access label { display: block; margin-top: 14px; font-size: 14px; font-weight: 600; }
+.access input, .access select { width: 100%; margin-top: 6px; border: 1px solid #9eb8b9; border-radius: 8px; padding: 11px; font: inherit; font-weight: 400; color: inherit; background: white; }
+.columns > * { min-width: 0; }
+.actions, .request-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.request-title { justify-content: space-between; }
+.secondary { color: #175a60; background: #e0ecea; }
+.reject { color: #913b29; background: #fcece5; }
+.queue article { background: #f2f6f5; border-radius: 12px; padding: 16px; margin-top: 16px; }
+.queue article p { margin: 4px 0; }
+.queue .badge { text-transform: uppercase; }
+button:hover:not(:disabled) { filter: brightness(.94); }
+.access input:focus-visible { outline: 2px solid #14717a; }
+.access small { display: block; margin-top: 14px; color: #50686a; }
+.access [role=alert] { color: #984224; }

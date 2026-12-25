@@ -63,8 +63,21 @@ class Diagnosis(Study):
     category: Literal["Fracture", "Dislocation", "Soft tissue", "Infection", "Degenerative", "Other"]
     side: Literal["Left", "Right", "Bilateral", "Not applicable", "Unknown"] = "Unknown"
     fracture_type: Literal["Open", "Closed", "Unknown"] | None = None
+    bone: Name | None = None
+    position: Literal["Proximal", "Shaft", "Distal"] | None = None
+    gustilo: Literal["I", "II", "IIIA", "IIIB", "IIIC", "Not graded"] | None = None
     region: Name | None = None
     diagnosis: Text | None = None
+
+    @model_validator(mode="after")
+    def check_fracture(self):
+        if self.category != "Fracture" and any((self.bone, self.position, self.fracture_type, self.gustilo)):
+            raise ValueError("Fracture fields require a fracture diagnosis")
+        if self.position and self.bone not in {"Humerus", "Radius", "Ulna", "Femur", "Tibia", "Fibula"}:
+            raise ValueError("Choose a long bone before its position")
+        if self.gustilo and self.fracture_type != "Open":
+            raise ValueError("Gustilo applies only to open fractures")
+        return self
 
 
 class Admit(Data):
@@ -91,6 +104,10 @@ class Admit(Data):
 
 class Version(Data):
     version: int = Field(ge=1)
+
+
+class InjuryChange(Version):
+    injury: Diagnosis
 
 
 class Move(Version):

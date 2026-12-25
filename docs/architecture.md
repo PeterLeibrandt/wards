@@ -61,6 +61,21 @@ The database allows one active admission per hospital and patient, one open stay
 
 The call register uses an admission reference and admission time. Calls cover the interval from opening inclusive to closing exclusive. A hospital-specific transaction lock serializes call changes and attribution. Starting a call records the signed-in doctor. Closing a call never closes admissions. The board selector shows the latest 100 calls. No roster or outreach scheduling module is included.
 
+## Diagnosis and theatre workflow
+
+Migration `0007_theatre` adds nullable fracture fields and the append-only `theatre_entries` table. All routes below use the approved doctor permission and the hospital-scoped admission lock. Under `/api/v1/hospitals/{hospital_id}/admissions/{admission_id}` the supported requests are
+
+| Method | Path | Responsibility |
+|---|---|---|
+| POST | /injuries | Add a diagnosis to an active admission |
+| PUT | /injuries/{injury_id} | Replace one diagnosis and its study fields |
+| POST | /theatre | Create a booking for a dated procedure |
+| POST | /theatre/{booking_id} | Reschedule, postpone, cancel or complete a booking |
+
+Each decision requires the current admission version and creates an audit event. The latest snapshot per booking determines its status. A booking consumes the admission's awaiting flag and retains the prior proposal in the snapshot. Distinct procedures can run concurrently on the same admission. The same procedure name cannot be open twice. Completion and cancellation are final. Discharge requires resolving open bookings.
+
+The server assigns each active admission to one stage. A confirmed booking takes priority over waiting or postponed procedures, followed by a completed procedure, then under care. This means cancelling the only booking returns a patient to under care unless an earlier procedure was completed. The theatre list shows individual procedures even when multiple procedures share one board card. Operative details are returned on the patient history only.
+
 ## Build order
 1. Prove connections and the foundation migration.
 2. Bootstrap fictional hospital and admin using a local CLI with interactive password input; authentication, approval and authorization tests.

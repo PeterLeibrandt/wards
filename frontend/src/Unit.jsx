@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import AdmissionForm from "./AdmissionForm";
+import Theatre from "./Theatre";
 import WardCases from "./WardCases";
 import { time, duration, source, place, diagnosis } from "./wardLabels";
 
@@ -57,6 +58,8 @@ function Board({ hospital, data, send, open, search, board, setBoard }) {
         {data.wards.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}
         <option value="outside">Outside orthopaedic cubicles</option>
         <option value="waiting">Awaiting operation</option>
+        <option value="booked">Booked for theatre</option>
+        <option value="postop">Post-op</option>
       </select></label>
     </div>
     <WardCases {...{data, board, change, open, send}} />
@@ -69,7 +72,7 @@ function Episode({ a, data, edit, send, patient }) {
   return <article className="episode">
     <div className="unit-line">
       <h3>{a.ended_at ? "Discharged · " + time(a.ended_at) : place(a.stays[0], data)}</h3>
-      <span className="badge">Stay · {duration(a.minutes)}</span>
+      <span className="badge">{a.stage} · Stay {duration(a.minutes)}</span>
     </div>
     <p>Admitted {time(a.started_at)} by {a.doctor} · {source(a,data)}</p>
     <p>Primary discipline · {a.stays[0].primary_discipline}{call && " · On call: " + call.doctor}</p>
@@ -77,13 +80,18 @@ function Episode({ a, data, edit, send, patient }) {
     {(a.injury_date || a.mechanism) && <p>Injury · {[a.injury_date,a.mechanism].filter(Boolean).join(" · ")}</p>}
     {a.injuries.map(i => <div key={i.id} className="unit-line diagnosis">
       <span>{diagnosis(i)}<small>{[i.classification,i.outcome].filter(Boolean).join(" · ")}</small></span>
-      <button className="secondary" onClick={() => edit("Save study fields", a, i)}>Edit study fields</button>
+      <div className="actions">
+        {!a.ended_at && <button className="secondary" onClick={() => edit("Save diagnosis", a, i)}>Edit diagnosis</button>}
+        <button className="secondary" onClick={() => edit("Save study fields", a, i)}>Edit study fields</button>
+      </div>
     </div>)}
+    {!a.ended_at && <button className="secondary" onClick={() => edit("Save diagnosis",a)}>+ Add diagnosis</button>}
     <p><strong>{p.other_reason || p.reason}</strong> · {p.management} · Theatre: {p.theatre}</p>
     {p.awaiting_operation && <p className="waiting">{a.ended_at ? "Operation flag at discharge" : "Awaiting operation"} · {p.proposed_date || "Unscheduled"} {p.delay_reason}</p>}
     {p.initial_management && <p>Initial management · {p.initial_management}</p>}
     {p.procedure && <p>Procedure · {p.procedure}</p>}
     {p.instructions && <p>Instructions · {p.instructions}</p>}
+    <Theatre key={a.version} admission={a} send={send} />
     <details>
       <summary>Location history ({a.stays.length})</summary>
       {a.stays.map(s => <p key={s.started_at}>{place(s,data)} · {s.primary_discipline}<small>{time(s.started_at)} – {s.ended_at ? time(s.ended_at) : "Present"}</small></p>)}
@@ -112,9 +120,9 @@ export default function Unit({ hospital, patient, open, search, onAccount, userI
   const root = "/api/v1/hospitals/" + hospital.hospital_id;
   const path = patient ? "/patients/" + patient.id + "/admissions" : callId ? "/calls/" + callId : "/ward-board";
 
-  async function api(url, body, signal) {
+  async function api(url, body, signal, method) {
     const result = await fetch(root + url, {
-      method: body ? "POST" : "GET", cache: "no-store", signal,
+      method: method || (body ? "POST" : "GET"), cache: "no-store", signal,
       headers: { "Content-Type":"application/json", "X-Wards-Request":"1" },
       body: body ? JSON.stringify(body) : undefined,
     });
@@ -125,7 +133,7 @@ export default function Unit({ hospital, patient, open, search, onAccount, userI
     const json = await result.json();
     if (!result.ok) {
       const message = typeof json.detail === "string" ? json.detail :
-        "Check the required fields, dates and placement details.";
+        "Check " + (json.detail?.[0]?.loc?.slice(1).join(" ") || "the required fields and dates") + ".";
       throw new Error(message);
     }
     if (json.account.id !== userId) {
@@ -146,11 +154,11 @@ export default function Unit({ hospital, patient, open, search, onAccount, userI
     return () => controller.abort();
   }, [root, path, refresh]);
 
-  async function send(url, body) {
+  async function send(url, body, method) {
     setBusy(true);
     setError("");
     try {
-      await api(url,body);
+      await api(url,body,undefined,method);
       setForm(null);
       setRefresh(r => r+1);
       return true;
@@ -169,6 +177,10 @@ export default function Unit({ hospital, patient, open, search, onAccount, userI
   function save(body) {
     const {action,admission,injury} = form;
     if (!admission) return send(path,body);
+    if (action === "Save diagnosis") {
+      const url = "/admissions/" + admission.id + "/injuries";
+      return injury ? send(url + "/" + injury.id, body, "PUT") : send(url,body);
+    }
     const route = injury ? "injuries/" + injury.id + "/study" :
       {"Add note":"notes","Update plan":"plan","Move":"moves"}[action];
     return send("/admissions/" + admission.id + "/" + route,body);

@@ -96,6 +96,9 @@ class Injury(Local, Base):
     diagnosis: Mapped[str | None]
     classification: Mapped[str | None]
     outcome: Mapped[str | None]
+    bone: Mapped[str | None]
+    position: Mapped[str | None]
+    gustilo: Mapped[str | None]
 
 
 class Stay(Local, Period, Base):
@@ -128,4 +131,25 @@ class Event(Local, Base):
     actor_id: Mapped[UUID]
     action: Mapped[str]
     subject_id: Mapped[UUID | None]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class TheatreEntry(Local, Base):
+    """One immutable snapshot per booking decision. Admission versions order the log."""
+    __tablename__ = "theatre_entries"
+    __table_args__ = (scoped("admission_id", "admissions"), scoped("actor_id", "hospital_memberships"),
+                      UniqueConstraint("admission_id", "version"),
+                      CheckConstraint("status IN ('Booked','Postponed','Cancelled','Done')"),
+                      Index("ix_theatre_booking", "hospital_id", "booking_id", "version"))
+    admission_id: Mapped[UUID]
+    booking_id: Mapped[UUID]
+    actor_id: Mapped[UUID]
+    version: Mapped[int]
+    status: Mapped[str]
+    procedure: Mapped[str]
+    scheduled_date: Mapped[date]
+    urgency: Mapped[str]
+    surgeon: Mapped[str | None]
+    consultant: Mapped[str | None]
+    details: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

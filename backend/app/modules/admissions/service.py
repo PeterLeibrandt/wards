@@ -6,6 +6,8 @@ from sqlalchemy import func, or_, select
 from app.modules.foundation.models import HospitalMembership, User
 from app.modules.patients.service import find, summary
 from app.modules.patients.models import Patient
+from . import theatre
+from .models import TheatreEntry
 from .models import Admission, CallEntry, Cubicle, DutyCall, Event, Injury, Note, OutreachSite, Stay, Ward
 
 
@@ -128,6 +130,9 @@ class Unit:
             raise HTTPException(409, "Admission already closed")
         subject = None
         if action in ("move", "discharge"):
+            if action == "discharge" and any(b.status in ("Booked", "Postponed")
+                                              for b in theatre.current(self, key)):
+                raise HTTPException(409, "Complete or cancel outstanding theatre bookings before discharge.")
             current = self.db.scalar(self.rows(Stay).where(Stay.admission_id == key,
                                      Stay.ended_at.is_(None)).with_for_update())
             if not current:
@@ -139,6 +144,17 @@ class Unit:
                 subject = self.place(a, body.placement, stamp).id
             else:
                 a.ended_at = stamp
+        elif action == "diagnosis":
+            fields = body.injury.model_dump()
+            if injury_id is None:
+                subject = self.add(Injury, admission_id=key, **fields).id
+            else:
+                injury = self.get(Injury, injury_id)
+                if injury.admission_id != key:
+                    raise HTTPException(404, "Diagnosis unavailable")
+                for field, value in fields.items():
+                    setattr(injury, field, value)
+                subject = injury.id
         elif action == "study":
             injury = self.get(Injury, injury_id)
             if injury.admission_id != key:
@@ -146,6 +162,9 @@ class Unit:
             injury.classification, injury.outcome = body.classification, body.outcome
             subject = injury.id
         elif action == "plan":
+            if body.plan.awaiting_operation and any(b.status in ("Booked", "Postponed")
+                                                     for b in theatre.current(self, key)):
+                raise HTTPException(409, "Manage the open procedure in Theatre before adding an awaiting flag.")
             a.plan = body.plan.model_dump(mode="json")
         elif action == "note":
             subject = self.add(Note, admission_id=key, author_id=self.member.id,
@@ -176,9 +195,11 @@ class Unit:
         call_list = [dict(id=c.id, doctor=staff[c.doctor_id], started_at=c.started_at, ended_at=c.ended_at,
                           can_close=self.member.is_admin or self.member.id == c.doctor_id) for c in calls]
         entries = {}
+        by_admission = {}
         stamp = now()
         for a, patient in self.db.execute(query.add_columns(Patient).join(
                 Patient, Patient.id == Admission.patient_id).where(Patient.hospital_id == self.hid)):
+            by_admission[a.id] = a
             entries[a.id] = dict(
                 id=a.id, patient=summary(patient), doctor=staff[a.admitted_by], source=a.source,
                 department=a.department, site_id=a.site_id, started_at=a.started_at, ended_at=a.ended_at,
@@ -192,12 +213,22 @@ class Unit:
             return self.db.scalars(self.rows(model).where(model.admission_id.in_(list(entries))).order_by(order))
 
         if entries:
+            logs = {key: [] for key in entries}
+            for row in children(TheatreEntry, TheatreEntry.version.desc()):
+                logs[row.admission_id].append(row)
+            for key, history in logs.items():
+                bookings = theatre.latest(history)
+                entries[key]["stage"] = theatre.stage(by_admission[key], bookings)
+                entries[key]["bookings"] = [theatre.serialize(b, staff, bool(patient_id)) for b in bookings]
+                if patient_id:
+                    entries[key]["theatre_history"] = [theatre.serialize(b, staff, True) for b in history]
             for link in children(CallEntry, CallEntry.admitted_at):
                 entries[link.admission_id]["call_id"] = link.call_id
             for injury in children(Injury, Injury.id):
                 entries[injury.admission_id]["injuries"].append(dict(
                     id=injury.id, category=injury.category, region=injury.region, side=injury.side,
                     fracture_type=injury.fracture_type, diagnosis=injury.diagnosis,
+                    bone=injury.bone, position=injury.position, gustilo=injury.gustilo,
                     classification=injury.classification, outcome=injury.outcome))
             for stay in children(Stay, Stay.started_at.desc()):
                 entries[stay.admission_id]["stays"].append(dict(

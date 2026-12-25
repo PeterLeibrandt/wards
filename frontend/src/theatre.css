@@ -1,0 +1,19 @@
+.theatre { background: white; border: 1px solid #d6e4e2; border-radius: 12px; padding: 16px; margin-top: 18px; }
+.theatre .booking, .theatre .procedure-form { border-top: 1px solid #d6e4e2; margin-top: 14px; padding-top: 14px; }
+.theatre h4 { margin: 0; }
+.theatre .booking p { font-size: 14px; margin: 8px 0; }
+.theatre .booking button { font-size: 14px; padding: 9px 12px; margin-top: 8px; }
+.theatre .case-status { border-radius: 14px; padding: 5px 10px; font-size: 12px; font-weight: bold; background: #eef3f6; }
+.theatre [data-stage="Booked"], .ward-case [data-stage="Booked for theatre"] { background: #eee8fc; color: #67429b; }
+.theatre [data-stage="Done"], .ward-case [data-stage="Post-op"] { background: #e0f3e8; color: #23684f; }
+.theatre [data-stage="Cancelled"] { background: #faeae8; color: #98322d; }
+.theatre [data-stage="Postponed"] { background: #fbf1e1; color: #88520f; }
+.operation-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; }
+.operation-facts dt { color: #52646c; font-size: 12px; }
+.operation-facts dd { margin: 2px 0; white-space: pre-wrap; }
+.schedule { display: grid; gap: 7px; }
+.schedule input[type=date] { display: block; max-width: 225px; }
+.case-tools .case-tabs { flex-wrap: wrap; }
+.schedule button { text-align: left; color: #17343a; background: #eef6f5; display: grid; grid-template-columns: 1fr 1fr 2fr 1fr; gap: 10px; margin: 0; }
+.schedule small { margin-top: 4px; }
+@media (max-width: 780px) { .schedule button { grid-template-columns: 1fr 1fr; } }

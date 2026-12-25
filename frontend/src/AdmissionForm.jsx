@@ -78,20 +78,41 @@ function Study({ injury, prefix = "" }) {
   </div>;
 }
 
-function Diagnosis({ index }) {
-  const [category, setCategory] = useState("");
+const longBones = ["Humerus", "Radius", "Ulna", "Femur", "Tibia", "Fibula"];
+const injuryKeys = "category side region fracture_type bone position gustilo diagnosis classification outcome";
+
+function Diagnosis({ index, injury = {} }) {
+  const [category, setCategory] = useState(injury.category || "");
+  const [bone, setBone] = useState(injury.bone || "");
+  const [type, setType] = useState(injury.fracture_type || "Unknown");
   const prefix = index + "_";
   return <div className="diagnosis">
-    <h3>Diagnosis {index + 1}</h3>
+    <h3>{injury.id ? "Edit diagnosis" : "Diagnosis " + (index + 1)}</h3>
     <div className="patient-grid">
-      <Choice label="Category" name={prefix+"category"} onChange={setCategory}
+      <Choice label="Category" name={prefix+"category"} onChange={setCategory} value={injury.category}
         values={["Fracture", "Dislocation", "Soft tissue", "Infection", "Degenerative", "Other"]} />
-      <Choice label="Side" name={prefix+"side"} value="Unknown" values={["Left","Right","Bilateral","Not applicable","Unknown"]} />
-      <Field label="Anatomical region" name={prefix+"region"} />
-      {category === "Fracture" && <Choice label="Fracture type" name={prefix+"fracture_type"} value="Unknown" values={["Open","Closed","Unknown"]} />}
-      <Text label="Diagnosis note" name={prefix+"diagnosis"} />
+      <Choice label="Side" name={prefix+"side"} value={injury.side || "Unknown"} values={["Left","Right","Bilateral","Not applicable","Unknown"]} />
+      {category === "Fracture" && <>
+        <label>Bone<select name={prefix+"bone"} value={bone} onChange={e => setBone(e.target.value)}>
+          <option value="">Not recorded</option>
+          <Options values={[...longBones, "Clavicle","Pelvis","Ankle (malleolar)","Hand / metacarpal","Foot / metatarsal","Spine","Other bone"]} />
+        </select></label>
+        {longBones.includes(bone) && <label>Position<select name={prefix+"position"} defaultValue={injury.position || ""}>
+          <option value="">Not recorded</option><Options values={["Proximal","Shaft","Distal"]} />
+        </select></label>}
+        <Choice label="Fracture type" name={prefix+"fracture_type"} value={type} onChange={setType} values={["Open","Closed","Unknown"]} />
+        {type === "Open" && <label>Gustilo grade<select name={prefix+"gustilo"} defaultValue={injury.gustilo || ""}>
+          <option value="">Not recorded</option><Options values={["I","II","IIIA","IIIB","IIIC","Not graded"]} />
+        </select></label>}
+      </>}
+      <label>{category === "Fracture" && bone === "Other bone" ? "Specify bone" : "Anatomical region"}
+        <input name={prefix+"region"} maxLength={120} defaultValue={injury.region || ""}
+          required={category === "Fracture" && bone === "Other bone"} list={prefix+"regions"} />
+        <datalist id={prefix+"regions"}><option>Upper limb</option><option>Lower limb</option></datalist>
+      </label>
+      <Text label="Diagnosis note" name={prefix+"diagnosis"} value={injury.diagnosis} />
     </div>
-    <details><summary>Optional study fields</summary><Study prefix={prefix} /></details>
+    <details><summary>Optional study fields</summary><Study prefix={prefix} injury={injury} /></details>
   </div>;
 }
 
@@ -115,7 +136,7 @@ export default function AdmissionForm({ data, action, admission, injury, save, c
       Object.assign(body, pick("source site_id department referring_doctor referral_reason injury_date mechanism"));
       if (fields.get("started_at")) body.started_at = fields.get("started_at") + ":00+02:00";
       body.injuries = Array.from({ length: count }, (_, i) =>
-        pick("category side region fracture_type diagnosis classification outcome", i + "_"));
+        pick(injuryKeys, i + "_"));
     }
     if (isNew || action === "Move") body.placement = pick("location primary_discipline cubicle_id details");
     if (isNew || action === "Update plan") {
@@ -124,6 +145,7 @@ export default function AdmissionForm({ data, action, admission, injury, save, c
     }
     if (action === "Add note") Object.assign(body, pick("kind body"));
     if (action === "Save study fields") Object.assign(body, pick("classification outcome"));
+    if (action === "Save diagnosis") body.injury = pick(injuryKeys,"0_");
     save(body);
   }
   return <form onSubmit={submit} className="unit-form" autoComplete="off">
@@ -142,7 +164,10 @@ export default function AdmissionForm({ data, action, admission, injury, save, c
           <Field label="Referring doctor" name="referring_doctor" />
           <Field label="Referral reason" name="referral_reason" limit={2000} />
           <Field label="Date of injury" type="date" name="injury_date" />
-          <Field label="Mechanism of injury" name="mechanism" limit={2000} />
+          <label>Mechanism of injury<input name="mechanism" list="mechanisms" maxLength={2000} />
+            <datalist id="mechanisms"><Options values={["Fall","Road traffic accident","Direct blow / trauma",
+              "Sports injury","Assault","Penetrating injury","Other","Unspecified"]} /></datalist>
+          </label>
         </div>
         {Array.from({ length: count }, (_, i) => <Diagnosis key={i} index={i} />)}
         <div className="actions">
@@ -156,7 +181,8 @@ export default function AdmissionForm({ data, action, admission, injury, save, c
         <Choice label="Note type" name="kind" values={["Consultation", "Progress"]} />
         <label>Inpatient note<textarea required name="body" rows={5} maxLength={2000} /></label>
       </>}
-      {injury && <Study injury={injury} />}
+      {action === "Save study fields" && <Study injury={injury} />}
+      {action === "Save diagnosis" && <Diagnosis index={0} injury={injury} />}
       <div className="actions">
         <button>{action}</button><button type="button" className="secondary" onClick={cancel}>Cancel</button>
       </div>

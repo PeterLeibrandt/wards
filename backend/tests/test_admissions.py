@@ -17,6 +17,90 @@ HEADERS = {"X-Wards-Request": "1"}
 
 
 class UnitTests(unittest.TestCase):
+    def test_multiple_procedures_share_one_card(self):
+        aid = self.post(self.history, self.data)["id"]
+        path = f"/admissions/{aid}/theatre"
+        base = dict(scheduled_date="2099-01-01", urgency="Elective")
+        first = self.post(path, dict(**base, version=1, procedure="Demo A"), 201)["id"]
+        second = self.post(path, dict(**base, version=2, procedure="Demo B"), 201)["id"]
+        self.post(path + "/" + first, dict(version=3, action="postpone", reason="Equipment unavailable"))
+        cards = self.read()["admissions"]
+        self.assertEqual(len(cards), 1)
+        self.assertEqual(cards[0]["stage"], "Booked for theatre")
+        self.assertEqual(cards[0]["bookings"][0]["delay_reason"], "Equipment unavailable")
+        self.post(path + "/" + second, dict(version=4, action="cancel", reason="Time constraint"))
+        self.assertEqual(self.read()["admissions"][0]["stage"], "Awaiting procedure")
+        self.post(path + "/" + first, dict(version=5, action="cancel", reason="Time constraint"))
+        self.assertEqual(self.read()["admissions"][0]["stage"], "Under care")
+
+    def test_theatre_journey(self):
+        from datetime import datetime, timedelta, timezone
+        stamp = datetime.now(timezone.utc)
+        data = self.data | {"started_at": (stamp-timedelta(days=2)).isoformat()}
+        aid = self.post(self.history, data)["id"]
+        root = "/admissions/" + aid
+        path = root + "/theatre"
+        def board():
+            return self.read()["admissions"][0]
+        self.assertEqual(board()["stage"], "Awaiting procedure")
+        body = dict(version=1, procedure="Demo procedure", scheduled_date=stamp.date().isoformat(),
+                    urgency="Emergency")
+        self.assertEqual(self.client.post(self.root+path, json=body, headers={"X-Wards-Request":""}).status_code,403)
+        booking = self.post(path, body, 201)["id"]
+        url = path + "/" + booking
+        self.assertEqual(board()["stage"], "Booked for theatre")
+        self.assertFalse(board()["plan"]["awaiting_operation"])
+        self.post(path, body, 409)
+        self.post(path, body | dict(version=2), 409)
+        self.post(root+"/close", dict(version=2), 409)
+        self.post(url, dict(version=2,action="postpone",reason="Other"),422)
+        self.post(url, dict(version=2,action="postpone",reason="Equipment unavailable"))
+        self.assertEqual(board()["stage"], "Awaiting procedure")
+        self.post(url, dict(version=3,action="reschedule",scheduled_date=body["scheduled_date"]))
+        self.post(url, dict(version=4,action="cancel",reason="Other",explanation="Demo reason"))
+        self.assertEqual(board()["stage"], "Under care")
+        self.post(url, dict(version=5,action="reschedule",scheduled_date=body["scheduled_date"]),409)
+        second = self.post(path, body | dict(version=5), 201)["id"]
+        done = dict(version=6,action="complete",surgeon="Demo",performed="Demo procedure",
+                    started_at=(stamp-timedelta(hours=2)).isoformat(),finished_at=stamp.isoformat(),
+                    implant="Demo item", supplier="Fictional", asa="II", blood_loss_ml=0)
+        self.post(path+"/"+second,done | dict(finished_at=done["started_at"]),422)
+        self.post(path+"/"+second,done)
+        self.assertEqual(board()["stage"], "Post-op")
+        self.post(path+"/"+second,done | dict(version=7),409)
+        self.assertNotIn("details",board()["bookings"][0])
+        self.post(root+"/close",dict(version=7))
+        self.post(path,body | dict(version=8),409)
+        history = self.read(self.history)["admissions"][0]
+        self.assertEqual(history["stage"],"Discharged")
+        self.assertEqual(len(history["theatre_history"]),6)
+        self.assertEqual(history["bookings"][0]["details"]["blood_loss_ml"],0)
+
+    def test_structured_diagnosis(self):
+        aid = self.post(self.history,self.data)["id"]
+        path = "/admissions/"+aid+"/injuries"
+        injury = dict(category="Fracture", bone="Femur", position="Shaft", side="Left",
+                      fracture_type="Open", gustilo="IIIA", classification="Demo")
+        self.post(path,dict(version=1,injury=injury))
+        row = next(i for i in self.read()["admissions"][0]["injuries"] if i["bone"]=="Femur")
+        url = self.root+path+"/"+row["id"]
+        self.assertEqual(self.client.put(url,json=dict(version=2,injury=injury|dict(fracture_type="Closed"))).status_code,422)
+        self.client.put(url,json=dict(version=2,injury=injury|dict(position="Distal"))).raise_for_status()
+        self.assertIn("Distal",[i["position"] for i in self.read()["admissions"][0]["injuries"]])
+
+    def test_theatre_access(self):
+        aid = self.post(self.history,self.data)["id"]
+        path = f"/admissions/{aid}/theatre"
+        body = dict(version=1,procedure="Test",scheduled_date="2099-01-01",urgency="Elective")
+        self.assertEqual(self.client.post(f"/api/v1/hospitals/{uuid4()}"+path,json=body).status_code,403)
+        self.post(f"/admissions/{uuid4()}/theatre",body,404)
+        with self.db.begin():
+            member = self.db.scalar(select(HospitalMembership))
+            member.is_admin,member.role=False,"nurse"
+        self.post(path,body,403)
+        self.client.cookies.clear()
+        self.post(path,body,401)
+
     def setUp(self):
         limiter.reset()
         engine = create_engine("sqlite://", poolclass=StaticPool,

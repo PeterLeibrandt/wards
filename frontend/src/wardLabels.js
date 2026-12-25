@@ -19,5 +19,6 @@ export function place(stay, data) {
 }
 
 export function diagnosis(i) {
-  return [i.category, i.region, i.side, i.fracture_type, i.diagnosis].filter(Boolean).join(" · ");
+  return [i.category, i.bone, i.position, i.region, i.side, i.fracture_type,
+    i.gustilo && "Gustilo " + i.gustilo, i.diagnosis].filter(Boolean).join(" · ");
 }

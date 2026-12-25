@@ -89,11 +89,23 @@ Refresh the board for changes from other doctors. A stale card cannot overwrite 
 
 ## Ward-round views
 
-Open **Ward board** and choose **List**, **Stage** or **Cubicle**. The layout, search, filters and register selection stay in memory while you open a card and return to the board. Staff home and sign-out clear them.
+Open **Ward board** and choose **List**, **Stage**, **Cubicle** or **Theatre**. The layout, search, filters and register selection stay in memory while you open a card and return to the board. Staff home and sign-out clear them.
 
-- **Stage** groups active admissions under care or awaiting a procedure, using the management plan's awaiting-operation flag. A proposed date does not establish a theatre booking. Call registers also show discharged admissions.
+- **Stage** groups active admissions into Under care, Awaiting procedure, Booked for theatre and Post-op. A proposed date does not establish a theatre booking. Call registers also show discharged admissions.
+- **Theatre** lists confirmed procedures by scheduled date, plus the backlog of postponed and awaiting procedures. The date filter applies to confirmed bookings. Select a row to open the patient card.
 - **Cubicle** groups cards by ward and cubicle, with separate groups for locations such as casualty or awaiting bed. Select a destination on an active card and confirm the file number and location. This keeps the primary discipline. For a handover to a different discipline use **Open patient card → Move**.
 - Search filters the selected register by file, name, initials, diagnosis, location, admitting doctor, source or plan. **Stats** uses active admissions within the filtered results. The average stay is elapsed time at the last refresh.
+
+## Try a theatre case
+
+Use fictional data only. Upgrade the local development database to `0007_theatre` before starting the updated API.
+
+1. As an approved doctor, open an active patient's card. Choose **Edit diagnosis** or **+ Add diagnosis**. Fractures support a bone, a long-bone position and an optional Gustilo grade for open fractures. Study fields remain editable after discharge.
+2. Use **Update plan** to select surgical management and awaiting operation. Entering a proposed date keeps the patient in Awaiting procedure.
+3. Choose **Theatre → + New booking**. Check the planned procedure, theatre date and urgency. Confirm and check **Ward board → Stage** and **Theatre**.
+4. Try **Postpone** with a reason. The procedure returns to the backlog. **Rebook** confirms a new date while retaining the original entry. A cancelled booking is final and requires a new booking to proceed.
+5. Choose **Record operation** and enter the actual surgeon, procedure, start and finish in SAST. The times must fall after admission and no later than now. Confirming completion locks the booking. Review the history and Post-op column.
+6. Complete or cancel any remaining open bookings before discharge. The theatre history remains on the card.
 
 ## Hosted demo (Render)
 

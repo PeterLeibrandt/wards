@@ -1,14 +1,14 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Body, Depends, HTTPException, Request
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.db.session import get_session
 from app.modules.auth.router import browser_guard
 from app.modules.patients.router import doctor
-from . import schemas
+from . import schemas, theatre
 from .models import Cubicle, OutreachSite, Ward
 from .service import Unit
 
@@ -117,4 +117,29 @@ def plan(context: Context, admission_id: UUID, body: schemas.ChangePlan):
 def study(context: Context, admission_id: UUID, injury_id: UUID, body: schemas.Research):
     unit, account = context
     return {"account": account, "id": unit.change(admission_id, body, "study", injury_id)}
+
+
+@router.post("/admissions/{admission_id}/injuries")
+def add_diagnosis(context: Context, admission_id: UUID, body: schemas.InjuryChange):
+    unit, account = context
+    return {"account": account, "id": unit.change(admission_id, body, "diagnosis")}
+
+
+@router.put("/admissions/{admission_id}/injuries/{injury_id}")
+def edit_diagnosis(context: Context, admission_id: UUID, injury_id: UUID, body: schemas.InjuryChange):
+    unit, account = context
+    return {"account": account, "id": unit.change(admission_id, body, "diagnosis", injury_id)}
+
+
+@router.post("/admissions/{admission_id}/theatre", status_code=201)
+def book(context: Context, admission_id: UUID, body: theatre.Book):
+    unit, account = context
+    return {"account": account, "id": theatre.record(unit, admission_id, body)}
+
+
+@router.post("/admissions/{admission_id}/theatre/{booking_id}")
+def decide(context: Context, admission_id: UUID, booking_id: UUID,
+           body: Annotated[theatre.Reschedule | theatre.Defer | theatre.Complete, Body(discriminator="action")]):
+    unit, account = context
+    return {"account": account, "id": theatre.record(unit, admission_id, body, booking_id)}
 

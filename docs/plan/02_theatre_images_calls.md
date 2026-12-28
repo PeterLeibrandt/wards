@@ -8,12 +8,12 @@ Work through the steps in order. Paste one prompt, wait for the report, then pas
 
 ## Step 2.1: Theatre bookings, operations and the waiting list
 
-**Goal:** Book, complete, postpone and cancel operations.
+**Goal:** Book, complete and cancel operations.
 
 ### Prompt to paste
 
 ```text
-Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, completed operations, postponement, cancellation and the waiting list. Where the prototype and docs/handoff/decisions_*.md differ, follow the decisions.
+Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, completed operations, cancellation and the waiting list. There is no 'postponed'. Where the prototype and docs/handoff/decisions_*.md differ, follow the newest decisions.
 ```
 
 ### What Claude Code will do
@@ -22,14 +22,15 @@ Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, com
 - Require only start, finish and lead surgeon to complete. Allow a finish on the next day.
 - Ask "Does the patient still need surgery?" on cancellation.
 - Build the awaiting-operation flag, proposed date and delay reason.
-- Build setup for procedures, implant companies and extra fields.
+- Let the surgical team add procedure, implant and other details during and after the operation.
+- Build setup for procedures, with a draft list to edit, implant companies and extra fields.
 
 ### Automated checks before reporting
 
 All of these must pass:
 
 - Unit tests: finish after midnight, waiting time after a cancellation, every "Other" box.
-- Browser tests for all four booking outcomes.
+- Browser tests for all three booking outcomes: done, cancelled and awaiting.
 - Sync rows S06, S07, S08, S09, S10, S11 and S29.
 
 ### My test script
@@ -38,13 +39,15 @@ All of these must pass:
   *Expected:* The card shows Booked for theatre.
 - [ ] **2.** Mark B.B.'s operation done: start 23:30, finish 01:15, surgeon Dr Bravo, assistant Dr Charlie.  
   *Expected:* It saves as 1 hour 45 minutes. B.B. moves to Post-op.
-- [ ] **3.** Cancel A.A.'s booking: no theatre time, still needs surgery **Yes**.  
+- [ ] **3.** Open B.B.'s operation again and add implant company **Other**, `Demo Implants`.  
+  *Expected:* It is saved, and the history shows who added it.
+- [ ] **4.** Cancel A.A.'s booking: no theatre time, still needs surgery **Yes**.  
   *Expected:* A.A. is awaiting again, with the original waiting date.
-- [ ] **4.** Book A.A. again, cancel, still needs surgery **No**, patient declined.  
+- [ ] **5.** Book A.A. again, cancel, still needs surgery **No**, patient declined.  
   *Expected:* A.A. leaves the waiting list.
-- [ ] **5.** **Must not be allowed or appear.** Mark an operation done without a surgeon.  
+- [ ] **6.** **Must not be allowed or appear.** Mark an operation done without a surgeon.  
   *Expected:* It is refused.
-- [ ] **6.** **Must not be allowed or appear.** Cancel with reason **Other** and no text.  
+- [ ] **7.** **Must not be allowed or appear.** Cancel with reason **Other** and no text.  
   *Expected:* It is refused.
 
 ### If a check fails
@@ -78,7 +81,7 @@ Do step 2.2 of docs/plan/02_theatre_images_calls.md. Build images on the operati
 - Re-save the picture so location and camera details are removed.
 - Warn before adding: no faces, tattoos, name bands, or names on X-rays.
 - Tag each image as photo, X-ray or fluoroscopy, and before, during or after.
-- Show images on the operation and patient card. Off by default in reports.
+- Show images on the operation and patient card. They can be used in the case report built in step 4.2.
 - Record every add, view, replacement and deletion, with a reason for the last two.
 
 ### Automated checks before reporting
@@ -126,14 +129,15 @@ Images work on the operation and card, with location removed.
 ### Prompt to paste
 
 ```text
-Do step 2.3 of docs/plan/02_theatre_images_calls.md. Build the shared call, joining and sign-off, patients seen, hospital discussions, expected arrivals and handover, following decisions_2. Use my on-call form photo for the column layout only. Leave out the prototype's totals-only calls. Run all phase 2 checks, deploy, and give me the Gate 2 list.
+Do step 2.3 of docs/plan/02_theatre_images_calls.md. Build the shared call, joining and sign-off, patients seen, hospital discussions, expected arrivals and handover, following decisions_2 and docs/handoff/decisions_3_28Dec.md. The on-call form has one row per patient and a column for every admission detail. Leave out the prototype's totals-only calls. Run all phase 2 checks, deploy, and give me the Gate 2 list.
 ```
 
 ### What Claude Code will do
 
 - Build one shared call per day, joined by several doctors, each signing off separately.
 - Record a late start as 08:00 and keep the real button time.
-- Close at the last sign-off or at 10:00. Administrator end and reopen need a reason.
+- Close at the last sign-off, or automatically at 10:00. After an automatic close, a notice on the super user's dashboard asks them to check and complete it. Before 10:00 they cannot. Reopening needs a reason.
+- Let the next call start from 08:00 even if the old one is open.
 - Build patients seen, discussions, expected arrivals, Patient arrived and Did not arrive.
 - Hand over expected arrivals and unfinished operations to the next call.
 - Add a demo clock, so you can test 08:00 and 10:00 without waiting.
@@ -144,7 +148,7 @@ All of these must pass:
 
 - Unit tests at 07:59, 08:00, 09:59 and 10:00, and across month end.
 - Browser tests with two doctors on one call.
-- Sync rows S13, S14 (call part), S16, S17, S18, S19, S20 and S38 (call part).
+- Sync rows S13, S14 (call part), S16, S17, S18, S19, S20, S38 (call part) and S41.
 
 ### My test script
 
@@ -158,11 +162,17 @@ All of these must pass:
   *Expected:* The form is already filled in. After saving, F.F. leaves Expected arrivals.
 - [ ] **5.** Add a discussion: `M.M.`, female, 30, transfer accepted.  
   *Expected:* M.M. appears under Expected arrivals.
-- [ ] **6.** Set the demo clock to tomorrow 10:00.  
-  *Expected:* The old call is closed. M.M. and any unfinished operations are on the next call.
-- [ ] **7.** **Must not be allowed or appear.** Try to edit the closed call as Dr Bravo.  
+- [ ] **6.** Set the demo clock to tomorrow 08:05 and press **Start call** as Dr Charlie.  
+  *Expected:* The new call starts, although the old one is still open.
+- [ ] **7.** **Must not be allowed or appear.** As Dr Alpha at 08:05, try to close the old call for the team.  
+  *Expected:* It is refused until 10:00.
+- [ ] **8.** Set the demo clock to tomorrow 10:00.  
+  *Expected:* The old call is closed. M.M. and any unfinished operations are on the new call.
+- [ ] **9.** Open the dashboard as Dr Alpha and complete the closed call from the notice.  
+  *Expected:* The notice disappears and the history shows who completed it.
+- [ ] **10.** **Must not be allowed or appear.** Try to edit the closed call as Dr Bravo.  
   *Expected:* It is locked.
-- [ ] **8.** **Must not be allowed or appear.** Reopen it as Dr Alpha without a reason.  
+- [ ] **11.** **Must not be allowed or appear.** Reopen it as Dr Alpha without a reason.  
   *Expected:* It is refused.
 
 ### If a check fails

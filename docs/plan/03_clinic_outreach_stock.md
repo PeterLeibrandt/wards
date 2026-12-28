@@ -68,13 +68,16 @@ Bookings arrive from every source and wrong totals cannot be saved.
 ### Prompt to paste
 
 ```text
-Do step 3.2 of docs/plan/03_clinic_outreach_stock.md. Build outreach visits, patients seen and operated, ending and reopening. Apply my decisions on outreach transfers and on entry without a connection.
+Do step 3.2 of docs/plan/03_clinic_outreach_stock.md. Build outreach visits, patients seen and operated, the outreach backlog, ending and reopening. Follow docs/handoff/decisions_3_28Dec.md for transfers, contact numbers, clinic bookings and entry without a connection.
 ```
 
 ### What Claude Code will do
 
 - Build visits from the shared hospital list.
 - Build plans: transfer, operate next time, operated, follow up, clinic, other.
+- Put patients planned for transfer on an outreach backlog with a contact number. **Bed confirmed** moves them to Expected arrivals. Nothing moves by itself.
+- Book a clinic appointment from the outreach form.
+- Accept only invented contact numbers starting with 000.
 - Apply the theatre rule to outreach operations and count each only once.
 - Keep an unfinished form on the device if the connection drops.
 - Let an administrator reopen a visit, with a reason.
@@ -92,14 +95,20 @@ All of these must pass:
 - [ ] **1.** Start a visit to Demo Site North today.  
   *Expected:* The visit opens as In progress.
 - [ ] **2.** Add `O.O.`, male, 60, plan **Transfer**, no date.  
-  *Expected:* O.O. is listed under Seen, with transfer date `-`.
-- [ ] **3.** Add operated patient `R.R.`: start 10:00, finish 11:00, surgeon Dr Bravo.  
+  *Expected:* O.O. is listed under Seen, with transfer date `-`, and on the outreach backlog.
+- [ ] **3.** Add contact number `000 555 0101` to O.O.  
+  *Expected:* It shows on the outreach backlog.
+- [ ] **4.** **Must not be allowed or appear.** Look for O.O. under Expected arrivals.  
+  *Expected:* O.O. is not there yet.
+- [ ] **5.** Press **Bed confirmed** for O.O.  
+  *Expected:* O.O. moves to Expected arrivals.
+- [ ] **6.** Add operated patient `R.R.`: start 10:00, finish 11:00, surgeon Dr Bravo.  
   *Expected:* R.R. is under Operated.
-- [ ] **4.** End the visit.  
+- [ ] **7.** End the visit.  
   *Expected:* It is marked Complete and locked.
-- [ ] **5.** **Must not be allowed or appear.** Add an operated patient without a surgeon.  
+- [ ] **8.** **Must not be allowed or appear.** Add an operated patient without a surgeon.  
   *Expected:* It is refused.
-- [ ] **6.** **Must not be allowed or appear.** Reopen the visit as Dr Bravo.  
+- [ ] **9.** **Must not be allowed or appear.** Reopen the visit as Dr Bravo.  
   *Expected:* It is refused: administrator only.
 
 ### If a check fails

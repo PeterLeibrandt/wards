@@ -29,7 +29,7 @@ All of these must pass:
 - Phase 2 call tests pass on the real backend.
 - Two doctors pressing Start or Patient arrived together create only one record.
 - Closing works even if the server was asleep at 10:00.
-- Sync rows S13, S14, S16 to S20 and S38 on the real database.
+- Sync rows S13, S14, S16 to S20, S38 and S41 on the real database.
 
 ### My test script
 

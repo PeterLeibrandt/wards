@@ -70,7 +70,7 @@ Do step 7.2 of docs/plan/07_hardening_and_demo.md. Prepare the demo hospitals, a
 - Load invented data for two demo hospitals.
 - Write a one-page restore guide.
 - Practise the restore in a separate database.
-- Confirm the demo database is on a plan that does not expire.
+- Confirm that the demo database will not expire before the show-and-tell. The free plan makes no backups, so keep a separate copy.
 
 ### Automated checks before reporting
 

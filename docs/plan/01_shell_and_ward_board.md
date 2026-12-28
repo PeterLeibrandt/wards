@@ -64,7 +64,7 @@ The Vercel link opens on computer and phone, and the Render demo is unchanged.
 ### Prompt to paste
 
 ```text
-Do step 1.2 of docs/plan/01_shell_and_ward_board.md. Build the data layer and the fictional data files exactly as listed in docs/plan/10_test_matrix.md. Screens may only get data through this layer. Also write docs/data-dictionary.md, the first draft of the database design, in plain language.
+Do step 1.2 of docs/plan/01_shell_and_ward_board.md. Build the data layer and the fictional data files exactly as listed in docs/plan/10_test_matrix.md. Every record belongs to a hospital and a department. Screens may only get data through this layer. Also write docs/data-dictionary.md, the first draft of the database design, in plain language.
 ```
 
 ### What Claude Code will do
@@ -113,16 +113,18 @@ Fake data is readable, resettable and used only through the data layer.
 ### Prompt to paste
 
 ```text
-Do step 1.3 of docs/plan/01_shell_and_ward_board.md. Build the header, tabs, global search box and the setup screens for wards, cubicles and hospitals. They must look and behave like the prototype. Use the ward names I decided in docs/plan/13_open_decisions.md.
+Do step 1.3 of docs/plan/01_shell_and_ward_board.md. Build the header, tabs, global search box and the setup screens for the hospital, wards, cubicles and transfer hospitals. They must look and behave like the prototype. Follow docs/handoff/decisions_3_28Dec.md for the ward names, the choice of hospitals and who may change what.
 ```
 
 ### What Claude Code will do
 
 - Build the tabs Ward board, Clinic, Calls, Outreach, Stock and Reports. Unfinished tabs say "Coming in phase N".
-- Build ward and cubicle setup, and one list of transfer-in hospitals that is also the outreach site list.
-- Block deletion of anything in use; offer "Hide" instead.
+- Build ward and cubicle setup for all doctors. Start with Ward 1 to 12, Chilli 1 to 4, ICU and NICU.
+- Build hospital setup for super users: hospital name, province, and the transfer-in and transfer-out lists. The transfer-in list is also the outreach site list.
+- Add a searchable list of public hospitals in all nine provinces, from a named public source, with "Add a hospital that is not listed".
+- Block removal of anything in use; offer "Hide" instead.
 - Add a simple **View as** switch for the fictional staff, so roles can be tried from now on.
-- Limit setup to administrators.
+- Limit all other setup to super users.
 
 ### Automated checks before reporting
 
@@ -136,14 +138,18 @@ All of these must pass:
 
 - [ ] **1.** Click each tab.  
   *Expected:* Each opens. Unfinished ones say which phase brings them.
-- [ ] **2.** As Dr Alpha, open setup and add cubicle `Cubicle 9` to Ward 2.  
+- [ ] **2.** As Dr Bravo, open ward setup and add cubicle `Cubicle 9` to Ward 2.  
   *Expected:* Cubicle 9 appears on the Ward 2 board.
-- [ ] **3.** Add transfer-in hospital `Demo Site West`.  
+- [ ] **3.** As Dr Alpha, add transfer-in hospital `Demo Site West`.  
   *Expected:* It appears in the hospital list.
-- [ ] **4.** **Must not be allowed or appear.** Try to delete Cubicle 1, which has a patient.  
+- [ ] **4.** Open the hospital list and choose each province in turn.  
+  *Expected:* Each province shows its hospitals.
+- [ ] **5.** **Must not be allowed or appear.** Try to delete Cubicle 1, which has a patient.  
   *Expected:* It is refused, with a reason.
-- [ ] **5.** **Must not be allowed or appear.** Add `Cubicle 9` to Ward 2 again.  
+- [ ] **6.** **Must not be allowed or appear.** Add `Cubicle 9` to Ward 2 again.  
   *Expected:* It is refused as a duplicate.
+- [ ] **7.** **Must not be allowed or appear.** As Dr Bravo, try to change the hospital name.  
+  *Expected:* There is no such option.
 
 ### If a check fails
 
@@ -166,14 +172,16 @@ All tabs open, setup changes appear on the board, and items in use cannot be del
 ### Prompt to paste
 
 ```text
-Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage view and cubicle view with drag and 'Move to'), admission, editing and the diagnosis fields, matching the prototype and the decisions documents. Apply my answer about patients under another department.
+Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage view and cubicle view with drag and 'Move to'), admission, editing and the diagnosis fields, matching the prototype and the decisions documents, above all docs/handoff/decisions_3_28Dec.md. Use docs/plan/14_diagnosis_list.md for the diagnosis choices.
 ```
 
 ### What Claude Code will do
 
 - Build cards, badges, stage and cubicle views, press-and-hold drag and the **Move to** list.
-- Build admission: initials, optional file and X-ray numbers, sex, age, arrival time, injury date, source, admitting doctor and reason.
-- Allow one or more injuries per admission, with side, bone, mechanism, open/closed grade and note.
+- Build admission: initials, optional file and X-ray numbers, sex, age, arrival time, separate injury date, admitting doctor, and casualty or transfer in with the hospital.
+- Allow one or more injuries, with every optional detail in the diagnosis list, including Gustilo-Anderson and AO/OTA. All can be edited while the patient is admitted.
+- Show the grey, locked **More options** section at the bottom for identity details. Nothing can be typed there.
+- Badge patients whose main department is another one, and count them as ours.
 - Flag a card with no file or X-ray number.
 - Warn when initials, sex and age match someone already there.
 
@@ -183,6 +191,7 @@ All of these must pass:
 
 - Unit tests for every required field and every "Other" box.
 - Browser tests for admit, edit, drag and Move to, with mouse and touch.
+- The data layer refuses a name, ID number or birth date, even if the locked section is bypassed.
 - Sync rows S01, S02 and S36 (ward board part).
 
 ### My test script
@@ -195,9 +204,13 @@ All of these must pass:
   *Expected:* The card moves.
 - [ ] **4.** Admit `K.K.`, female, 12, with no file or X-ray number.  
   *Expected:* It saves with Paediatric and Missing identifier badges.
-- [ ] **5.** **Must not be allowed or appear.** Admit someone with mechanism **Other** and no text.  
+- [ ] **5.** Open J.J. and add: mid-shaft, open, Gustilo-Anderson II, injured yesterday, transferred from Demo Site North.  
+  *Expected:* All of it saves and shows on the card.
+- [ ] **6.** **Must not be allowed or appear.** Open **More options** and try to type a name.  
+  *Expected:* It is grey and accepts nothing.
+- [ ] **7.** **Must not be allowed or appear.** Admit someone with mechanism **Other** and no text.  
   *Expected:* Save is blocked and the missing box is named.
-- [ ] **6.** **Must not be allowed or appear.** Try to enter a full name such as `John Smith` as initials.  
+- [ ] **8.** **Must not be allowed or appear.** Try to enter a full name such as `John Smith` as initials.  
   *Expected:* It is refused: initials only.
 
 ### If a check fails
@@ -221,7 +234,7 @@ Patients can be admitted, edited and moved on computer and phone.
 ### Prompt to paste
 
 ```text
-Do step 1.5 of docs/plan/01_shell_and_ward_board.md. Build ward transfer, hospital transfer, discharge, death and other closure, the Closed section and photos on the patient card. Run every phase 1 check, deploy, and give me the link and the Gate 1 list.
+Do step 1.5 of docs/plan/01_shell_and_ward_board.md. Build ward transfer, hospital transfer, discharge, death and other closure, the Closed section, photos on the patient card, and follow-up notes after discharge. Run every phase 1 check, deploy, and give me the link and the Gate 1 list.
 ```
 
 ### What Claude Code will do
@@ -230,6 +243,7 @@ Do step 1.5 of docs/plan/01_shell_and_ward_board.md. Build ward transfer, hospit
 - Keep one continuous stay when a patient changes ward.
 - Build Closed: discharges, transfers by hospital, deaths and other.
 - Add photos to the card, kept in this browser and labelled fictional.
+- After discharge, lock the card except for follow-up or post-operative notes and their images. A super user can correct a mistake, with a reason.
 - Run the complete phase 1 test set.
 
 ### Automated checks before reporting
@@ -238,7 +252,7 @@ All of these must pass:
 
 - Unit test: 23 hours 59 minutes is 0 days and 24 hours is 1 day.
 - Browser tests for each closure type.
-- Sync rows S03, S04 and S05 (ward part).
+- Sync rows S03, S04, S05 (ward part) and S42.
 
 ### My test script
 
@@ -246,11 +260,15 @@ All of these must pass:
   *Expected:* J.J. is in Chilli 1 under Admissions, and no longer in Ward 2.
 - [ ] **2.** Discharge J.J., ICU **No**.  
   *Expected:* J.J. leaves the board and appears under Closed, Discharges.
-- [ ] **3.** Transfer K.K. to another hospital.  
+- [ ] **3.** Open J.J. under Closed and add follow-up note `Demo wound clean` with a photo of a desk object.  
+  *Expected:* Both are saved on the card.
+- [ ] **4.** **Must not be allowed or appear.** As Dr Bravo, try to change J.J.'s diagnosis after discharge.  
+  *Expected:* It is locked.
+- [ ] **5.** Transfer K.K. to another hospital.  
   *Expected:* K.K. appears under that hospital's transfers.
-- [ ] **4.** **Must not be allowed or appear.** Close a patient as **Other** without text.  
+- [ ] **6.** **Must not be allowed or appear.** Close a patient as **Other** without text.  
   *Expected:* It is refused.
-- [ ] **5.** **Must not be allowed or appear.** Enter a discharge time before the admission time.  
+- [ ] **7.** **Must not be allowed or appear.** Enter a discharge time before the admission time.  
   *Expected:* It is refused.
 
 ### If a check fails

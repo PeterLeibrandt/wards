@@ -14,8 +14,8 @@ Each row is one place where something entered on one screen must appear on, or c
 | S08 | Mark an operation done | Stage becomes Post-op, waiting ends, operation counted by start month | Ward board, backlog list, surgeon's own activity, theatre and fracture reports | 2.1, 4.1, 5.4 real, 6.4 real |
 | S09 | Cancel, still needs surgery | Back to awaiting, with the original waiting date | Ward board, backlog list, cancellation rate | 2.1, 5.4 real |
 | S10 | Cancel, no longer needs surgery | Waiting ends, with a reason | Ward board, backlog list, fracture report | 2.1, 5.4 real |
-| S11 | Postpone an operation | Stays unfinished and counts in the cancellation rate | Theatre, next call's handover, reports | 2.1, 5.4 real |
-| S12 | Add, replace or delete an operation image | Picture and history change | Operation record, patient card, report picture choice | 2.2, 5.4 real |
+| S11 | Add procedure, implant or other details during or after the operation | Operation details and history | Operation record, patient card, reports | 2.1, 5.4 real |
+| S12 | Add, replace or delete an operation image | Picture and history change | Operation record, patient card, case report choice | 2.2, 5.4 real |
 | S13 | Admit a patient seen on a call | One new ward card, linked to the call, with an optional theatre booking | Calls, ward board, theatre, reports | 2.3, 6.1 real |
 | S14 | Discharge a patient seen on a call, with follow-up | Call outcome and one clinic booking | Calls, clinic list, reports | 2.3, 3.1, 6.1 real |
 | S15 | Hospital discussion ends in "send to clinic" | One clinic booking | Clinic list, call entry | 3.1, 6.2 real |
@@ -27,9 +27,9 @@ Each row is one place where something entered on one screen must appear on, or c
 | S21 | Make or cancel a clinic booking | Places used, queue number, overbooked mark | Clinic, reports | 3.1, 6.2 real |
 | S22 | Mark attended or no-show | Status and no-show rate | Clinic, reports | 3.1, 4.1, 6.2 real, 6.4 real |
 | S23 | Save clinic daily figures | Attendance totals | Clinic, statistics, monthly report | 3.1, 4.1, 6.2 real, 6.4 real |
-| S24 | Outreach patient planned for transfer (decision 8) | New expected arrival linked to the visit | Outreach list, calls | 3.2, 6.2 real |
+| S24 | Outreach patient planned for transfer, then **Bed confirmed** | First the outreach backlog only. After confirmation, one expected arrival. | Outreach list, outreach backlog, calls | 3.2, 6.2 real |
 | S25 | Record an operation at outreach | Listed as operated and counted once | Outreach list, theatre totals, surgeon's own activity | 3.2, 4.1, 6.2 real, 6.4 real |
-| S26 | Outreach patient planned for clinic (decision 8) | One clinic booking | Outreach list, clinic list | 3.2, 6.2 real |
+| S26 | Outreach patient planned for clinic | One clinic booking | Outreach list, clinic list | 3.2, 6.2 real |
 | S27 | Change the hospital list | Choices change, old records keep their hospital | Admission, calls, transfers, outreach sites | 1.3, 3.2, 5.3 real |
 | S28 | Change wards or cubicles | Columns and choices change, old records keep their ward | Ward board, admission, theatre, reports | 1.3, 5.3 real |
 | S29 | Change procedures, implant companies or extra fields | Forms and export columns change | Admission, theatre, Excel | 2.1, 4.2, 6.4 real |
@@ -44,3 +44,5 @@ Each row is one place where something entered on one screen must appear on, or c
 | S38 | Administrator reopens a call or outreach visit | Entries can be edited, report recalculates, reason kept | Calls, outreach, reports | 2.3, 3.2, 6.1 real |
 | S39 | Write challenges or improvement text | Text on the matching section | PowerPoint, PDF, Excel | 4.2, 6.4 real |
 | S40 | Any new or changed patient record | Search result updates, within the user's rights | Global search | 4.3, 6.4 real |
+| S41 | A call closes automatically at 10:00 | Notice to check and complete it | Super user's dashboard, call history | 2.3, 6.1 real |
+| S42 | Add a note or image after discharge | Added to the closed card, which stays locked otherwise | Closed section, patient card, case report | 1.5, 5.3 real |

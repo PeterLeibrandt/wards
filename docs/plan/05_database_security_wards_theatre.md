@@ -13,13 +13,14 @@ Work through the steps in order. Paste one prompt, wait for the report, then pas
 ### Prompt to paste
 
 ```text
-Do step 5.1 of docs/plan/05_database_security_wards_theatre.md. Build the database tables from docs/data-dictionary.md with hospital separation inside PostgreSQL. I have answered the decision about removing names and ID numbers from the existing patient table. Show me what will be removed and from which database before you run it anywhere.
+Do step 5.1 of docs/plan/05_database_security_wards_theatre.md. Build the database tables from docs/data-dictionary.md with hospital separation inside PostgreSQL. Keep the old name, ID number, birth date, contact and next-of-kin columns, but lock them so that nothing can be stored in them. Delete nothing.
 ```
 
 ### What Claude Code will do
 
 - Add Alembic migrations for all areas, extending the existing tables where they fit.
-- Replace the names, ID number, birth date, contact and next-of-kin columns with initials and optional identifiers.
+- Add initials and optional identifiers. Keep the old identity columns, no longer required and locked by the database itself.
+- Put a hospital and a department on every record and every staff membership.
 - Change the one-doctor call into the shared call.
 - Turn on row-level security on every hospital table, using a login that cannot switch it off.
 - Keep a change history that cannot be edited.
@@ -37,8 +38,8 @@ All of these must pass:
 
 - [ ] **1.** Read the short report I give you.  
   *Expected:* It lists each table and says "protected" beside it.
-- [ ] **2.** Read the list of columns to be removed.  
-  *Expected:* Names, ID number, birth date, contact and next of kin are on it.
+- [ ] **2.** Read the list of locked columns.  
+  *Expected:* Names, ID number, birth date, contact and next of kin are on it, and nothing was deleted.
 - [ ] **3.** **Must not be allowed or appear.** Look at the Hospital B attempt in the report.  
   *Expected:* Read, change and delete were all refused.
 
@@ -52,7 +53,7 @@ Step 5.1, test line __ failed. I clicked or typed: __. I expected: __. I saw: __
 
 ### Done when
 
-The database keeps hospitals apart on its own, and the removal was approved by you first.
+The database keeps hospitals apart on its own, and refuses names and ID numbers.
 
 **Commit message:** `Add full database design with hospital isolation`
 
@@ -63,7 +64,7 @@ The database keeps hospitals apart on its own, and the removal was approved by y
 ### Prompt to paste
 
 ```text
-Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Vercel screens to the Render backend and database, using my hosting and sign-in decisions. Show me the monthly price and wait for my yes before creating anything that costs money.
+Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Vercel screens to the Render backend and database, using free plans, and add two-step sign-in as in docs/handoff/decisions_3_28Dec.md. Tell me about the limits first. Wait for my yes before creating anything that costs money, and before deleting the old demo database.
 ```
 
 ### What Claude Code will do
@@ -71,6 +72,9 @@ Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Verc
 - Pass `/api` through Vercel to Render, so the sign-in cookie stays on one address.
 - Adapt the existing same-address check and the visitor-address limit, which now sit behind two services.
 - Reuse the existing registration, approval and sessions. Add role change, removal and administrator-issued password reset.
+- Add two-step sign-in with a free authenticator app, set up at registration and asked for on a new device. Include recovery codes and a reset by the super user.
+- Write a one-page staff procedure for registering, a new phone, a lost phone and leaving the department.
+- Let a new hospital be added. Its first super user waits for Peter's approval.
 - Move sign-in limits into the database, so a restart does not clear them.
 - Create fictional Hospital A and Hospital B, and load the standard fictional records.
 
@@ -79,21 +83,23 @@ Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Verc
 All of these must pass:
 
 - All existing sign-in tests pass.
-- Attack tests: forged address, missing security header, too many attempts, expired session, removed user.
+- Attack tests: forged address, missing security header, too many attempts, a reused or wrong 6-digit code, expired session, removed user.
 - The browser never receives the database address or password.
 - Sync row S37 (access part).
 
 ### My test script
 
 - [ ] **1.** Register a fictional nurse account with a password you use nowhere else.  
-  *Expected:* It says Awaiting approval.
+  *Expected:* You are asked to set up the authenticator app. Then it says Awaiting approval.
 - [ ] **2.** As administrator, approve the account.  
   *Expected:* The nurse can sign in and sees only nurse screens.
 - [ ] **3.** Remove the nurse's access.  
   *Expected:* The nurse's next click is refused.
-- [ ] **4.** **Must not be allowed or appear.** Sign in with a wrong password.  
+- [ ] **4.** **Must not be allowed or appear.** On another device, sign in with the right password and a wrong 6-digit code.  
+  *Expected:* It is refused.
+- [ ] **5.** **Must not be allowed or appear.** Sign in with a wrong password.  
   *Expected:* It is refused, without saying which part was wrong.
-- [ ] **5.** **Must not be allowed or appear.** As a Hospital A user, paste a Hospital B address.  
+- [ ] **6.** **Must not be allowed or appear.** As a Hospital A user, paste a Hospital B address.  
   *Expected:* Access is refused.
 
 ### If a check fails
@@ -134,7 +140,7 @@ All of these must pass:
 - The phase 1 browser tests pass unchanged against the real backend.
 - Two people admitting at the same moment both succeed.
 - Role and isolation tests cover every new address.
-- Sync rows S01 to S05, S20 (link by time), S27, S28 and S36 on the real database.
+- Sync rows S01 to S05, S20 (link by time), S27, S28, S36 and S42 on the real database.
 
 ### My test script
 
@@ -176,7 +182,7 @@ Do step 5.4 of docs/plan/05_database_security_wards_theatre.md. Switch theatre a
 - Connect theatre and waiting-list screens.
 - Store images outside the database in a private store, reached only through the backend.
 - Check the real file type and remove location details again on the server.
-- Give short-lived links only to doctors of that hospital.
+- Give short-lived links only to doctors of that department in that hospital.
 - Retry an interrupted upload without making a duplicate.
 
 ### Automated checks before reporting

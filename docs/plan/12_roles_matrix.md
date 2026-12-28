@@ -2,36 +2,43 @@
 
 **Allowed:** works. **Hidden:** not shown, and refused if the address is typed in. **Denied:** visible or known, but refused with a message. The backend refuses every Hidden and Denied item too.
 
-Doctor means every grade: Medical Intern, Medical Officer, Registrar Doctor and Consultant. An administrator is a doctor with extra rights. All rights apply only inside a hospital where the person is approved.
+Doctor means every grade: Medical Intern, Medical Officer, Registrar Doctor and Consultant. An administrator, also called the super user, is a doctor with extra rights. All rights apply only inside the hospital and department where the person is approved. Orthopaedics is the only department for now.
 
 | Screen or action | Doctor | Administrator | Nurse | Not approved, removed or signed out |
 | --- | --- | --- | --- | --- |
 | Ward board, patient cards, search of ward patients | Allowed | Allowed | Hidden | Denied |
 | Admit, edit, move, transfer, discharge | Allowed | Allowed | Hidden | Denied |
+| Add follow-up notes and images after discharge | Allowed | Allowed | Hidden | Denied |
+| Correct anything else after discharge, with a reason | Denied | Allowed | Hidden | Denied |
+| Case report from a card | Allowed | Allowed | Hidden | Denied |
+| Type in the locked identity section | Denied | Denied | Hidden | Denied |
 | Card photos and X-rays | Allowed | Allowed | Hidden | Denied |
-| Theatre: book, complete, postpone, cancel | Allowed | Allowed | Hidden | Denied |
+| Theatre: book, complete, cancel | Allowed | Allowed | Hidden | Denied |
 | Operation images: view, add, replace, delete with reason | Allowed | Allowed | Hidden | Denied |
 | Start, join and sign off from a call; add entries | Allowed | Allowed | Hidden | Denied |
-| End a call for everyone, or reopen it, with a reason | Denied | Allowed | Hidden | Denied |
+| Complete a call for the team | Denied | Only after the automatic close at 10:00 | Hidden | Denied |
+| Reopen a call, with a reason | Denied | Allowed | Hidden | Denied |
 | Expected arrivals | Allowed | Allowed | Hidden | Denied |
 | Clinic bookings and attendance | Allowed | Allowed | Allowed | Denied |
 | Add a new clinic patient inside a booking | Allowed | Allowed | Allowed, minimal details | Denied |
 | Open the patient card from a clinic booking | Allowed | Allowed | Hidden | Denied |
 | Clinic daily figures | Allowed | Allowed | Allowed | Denied |
 | Clinic setup | Denied | Allowed | Denied | Denied |
-| Outreach visits and patients | Allowed | Allowed | Hidden | Denied |
+| Outreach visits, patients and the outreach backlog with contact numbers | Allowed | Allowed | Hidden | Denied |
 | Reopen an outreach visit, with a reason | Denied | Allowed | Hidden | Denied |
 | Stock movements and stocktake counts | Allowed | Allowed | Allowed | Denied |
 | Stock items and locations | Allowed | Allowed | Denied | Denied |
 | Approve a stocktake difference | Denied | Allowed | Denied | Denied |
 | Statistics and exports: clinic and stock | Allowed | Allowed | Allowed | Denied |
 | Statistics and reports: wards, theatre, calls, outreach | Allowed | Allowed | Hidden | Denied |
-| Backlog list | Allowed | Allowed | Hidden (decision 12) | Denied |
+| Backlog list | Allowed | Allowed | Hidden | Denied |
 | Own surgeon activity | Allowed | Allowed | Hidden | Denied |
 | Another surgeon's activity | Denied | Allowed | Hidden | Denied |
 | Make a monthly report final | Denied | Allowed | Hidden | Denied |
 | Staff approval, role change, removal, password reset | Hidden | Allowed | Hidden | Denied |
-| Wards, cubicles, hospital lists, extra fields, holidays | Hidden | Allowed | Hidden | Denied |
+| Wards and cubicles | Allowed | Allowed | Hidden | Denied |
+| Hospital name, transfer hospitals, extra fields, holidays | Hidden | Allowed | Hidden | Denied |
+| Approve the first super user of a new hospital | Denied | Denied, Peter only | Denied | Denied |
 | Change history | Hidden | Allowed | Hidden | Denied |
 | Any data of another hospital | Denied | Denied | Denied | Denied |
 

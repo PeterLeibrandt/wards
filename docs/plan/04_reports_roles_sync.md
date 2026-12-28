@@ -21,7 +21,7 @@ Do step 4.1 of docs/plan/04_reports_roles_sync.md. Build all calculations in one
 - Put every formula in one tested file.
 - Build length of stay, waiting time, cancellations, no-shows, after-hours, fracture-by-operation and surgeon activity.
 - Build the public holiday calendar, filled with South African holidays.
-- Build report categories from diagnosis, and a data-quality list.
+- Build report categories from docs/plan/14_diagnosis_list.md, and a data-quality list. Blank details show as Not recorded.
 - Do not show the sum of ward averages; decisions_2 removed it.
 
 ### Automated checks before reporting
@@ -39,7 +39,7 @@ All of these must pass:
 - [ ] **2.** Look at the ward averages.  
   *Expected:* Ward 2 is 6.0 and Chilli 1 is 2.5. No row adds them together.
 - [ ] **3.** Look at theatre.  
-  *Expected:* 10 booked, 6 done, 2 cancelled, 1 postponed, 1 awaiting. Cancellation rate 30%.
+  *Expected:* 10 booked, 6 done, 3 cancelled, 1 awaiting. Cancellation rate 30%.
 - [ ] **4.** Look at after-hours operations.  
   *Expected:* 4 of 6.
 - [ ] **5.** Look at the no-show rate.  
@@ -68,7 +68,7 @@ Every reference figure matches.
 ### Prompt to paste
 
 ```text
-Do step 4.2 of docs/plan/04_reports_roles_sync.md. Build the Excel, PowerPoint and PDF downloads, the backlog list and the outreach list. Include challenges and quality-improvement text per section and the completeness check. Do not load any export tool from another website.
+Do step 4.2 of docs/plan/04_reports_roles_sync.md. Build the Excel, PowerPoint and PDF downloads, the backlog list, the outreach list and a case report for each patient card. Include challenges and quality-improvement text per section and the completeness check. Do not load any export tool from another website.
 ```
 
 ### What Claude Code will do
@@ -77,6 +77,7 @@ Do step 4.2 of docs/plan/04_reports_roles_sync.md. Build the Excel, PowerPoint a
 - Build patient-level Excel: seen, admitted and discussions, with a sheet per call.
 - Build the backlog list by ward and cubicle, with a blank name column for handwriting.
 - Build the outreach list with Seen and Operated sections.
+- Build the case report from the card: injury, operations, notes and the images the doctor ticks. Initials only, as PDF.
 - Mark a report Draft until missing items are fixed.
 
 ### Automated checks before reporting
@@ -98,7 +99,11 @@ All of these must pass:
   *Expected:* Each ward starts a new page, grouped by cubicle, with initials and a blank name column.
 - [ ] **4.** Download the outreach list for Demo Site North.  
   *Expected:* Seen and Operated are separate. S.S.'s transfer date is `-`.
-- [ ] **5.** **Must not be allowed or appear.** Try to make the October 2026 report final.  
+- [ ] **5.** Open C.C. and download the case report with one image ticked.  
+  *Expected:* The PDF shows the card's details and that image only.
+- [ ] **6.** **Must not be allowed or appear.** Look for a contact number in any download.  
+  *Expected:* There is none.
+- [ ] **7.** **Must not be allowed or appear.** Try to make the October 2026 report final.  
   *Expected:* It is refused: one demo cancellation has no reason.
 
 ### If a check fails
@@ -137,7 +142,7 @@ Do step 4.3 of docs/plan/04_reports_roles_sync.md. Finish the role views, staff 
 
 All of these must pass:
 
-- All sync rows S01 to S40 pass.
+- All sync rows S01 to S42 pass.
 - Every cell of the roles table passes for the screens.
 - No unexplained visual difference from the prototype.
 - Sync rows S37 (screen part) and S40.
@@ -147,7 +152,7 @@ All of these must pass:
 - [ ] **1.** Choose **View as** Nurse Delta.  
   *Expected:* Only Clinic, Stock and Statistics are visible.
 - [ ] **2.** Choose **View as** Dr Bravo.  
-  *Expected:* All clinical tabs are there, but no setup or staff approval.
+  *Expected:* All clinical tabs and ward setup are there, but no hospital setup or staff approval.
 - [ ] **3.** Search `A.A.`.  
   *Expected:* The result shows age, sex, diagnosis and dates.
 - [ ] **4.** Follow the patient story in the Gate 4 list.  

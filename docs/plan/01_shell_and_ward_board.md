@@ -1,0 +1,282 @@
+# Phase 1: App frame and ward board (fictional data)
+
+**At the end of this phase:** The new app opens on a Vercel link and looks like the prototype. You can manage wards, cubicles and patients. Everything is fictional and stays in your browser.
+
+**Steps:** 5. **Prompts to paste:** 5. **Review gate:** Gate 1, after step 1.5.
+
+Work through the steps in order. Paste one prompt, wait for the report, then paste the next. You can keep all the test scripts for the gate, unless the report asks you to look sooner. The standing rules in [00_overview.md](00_overview.md) apply to every step.
+
+## Step 1.1: Workspace, test tools and the first link
+
+**Goal:** Set up a safe place to build, so the live Render demo is not touched.
+
+### Prompt to paste
+
+```text
+Start step 1.1 of docs/plan/01_shell_and_ward_board.md. Create the branch build/wards-v2 and do not change main or the live Render demo. Set up the unit tests, the Playwright browser tests and the shared look of the prototype (colours, buttons, form fields, pop-ups). Then guide me click by click through connecting Vercel to this repository. Report as the plan describes.
+```
+
+### What Claude Code will do
+
+- Create the branch `build/wards-v2`. The current demo stays on `main`.
+- Add `frontend/src/ui/` with the prototype's colours, buttons, badges, fields and pop-up window.
+- Add Vitest (rules) and Playwright (screens), plus a GitHub check that runs both on every push.
+- Add `vercel.json`, a permanent "Fictional data only" banner, and guidance for the Vercel sign-up.
+
+### Automated checks before reporting
+
+All of these must pass:
+
+- Existing 38 backend tests still pass.
+- New unit and browser tests pass on desktop and phone width.
+- The production build finishes without errors.
+- No secret, `.env` file or departmental file is in the commit.
+
+### My test script
+
+- [ ] **1.** Open the Vercel link I give you.  
+  *Expected:* The page opens with the fictional-data banner at the top.
+- [ ] **2.** Open the same link on your phone.  
+  *Expected:* Text is readable and nothing runs off the side.
+- [ ] **3.** Open the old Render demo.  
+  *Expected:* It still shows the old sign-in page.
+- [ ] **4.** **Must not be allowed or appear.** Look for any patient or staff name on the new page.  
+  *Expected:* There is none.
+
+### If a check fails
+
+Paste this, with the gaps filled in and a screenshot if you can:
+
+```text
+Step 1.1, test line __ failed. I clicked or typed: __. I expected: __. I saw: __. Find the cause, fix only this, add a test so it cannot return, run the step 1.1 checks again, and tell me which lines to repeat.
+```
+
+### Done when
+
+The Vercel link opens on computer and phone, and the Render demo is unchanged.
+
+**Commit message:** `Set up build workspace, tests and shared look`
+
+## Step 1.2: Fictional data and the swappable data layer
+
+**Goal:** Put all fake data in files you can edit, behind one doorway that the real database can later replace.
+
+### Prompt to paste
+
+```text
+Do step 1.2 of docs/plan/01_shell_and_ward_board.md. Build the data layer and the fictional data files exactly as listed in docs/plan/10_test_matrix.md. Screens may only get data through this layer. Also write docs/data-dictionary.md, the first draft of the database design, in plain language.
+```
+
+### What Claude Code will do
+
+- Add `frontend/src/data/` with one set of functions per area (patients, theatre, calls, clinic, outreach, stock, reports).
+- Add `frontend/src/data/mock/*.json` with the standard fictional patients, staff and reference month.
+- Keep changes in this browser only, with a **Reset demo data** button.
+- Put South African time, age groups and the "Other needs text" rule in one shared file.
+- Draft `docs/data-dictionary.md`.
+
+### Automated checks before reporting
+
+All of these must pass:
+
+- Unit tests: a time between midnight and 02:00 keeps the correct South African date; age 12 is paediatric and 13 is adult; "Other" without text is refused.
+- A check fails the build if a screen reads the fake files directly.
+- Reset returns exactly the standard data.
+
+### My test script
+
+- [ ] **1.** Open `frontend/src/data/mock/patients.json` on GitHub.  
+  *Expected:* You can read the fake patients: initials, no names.
+- [ ] **2.** Press **Reset demo data** on the link and confirm.  
+  *Expected:* A message says the demo data was restored.
+- [ ] **3.** **Must not be allowed or appear.** Press **Reset demo data**, then **Cancel**.  
+  *Expected:* Nothing changes.
+
+### If a check fails
+
+Paste this, with the gaps filled in and a screenshot if you can:
+
+```text
+Step 1.2, test line __ failed. I clicked or typed: __. I expected: __. I saw: __. Find the cause, fix only this, add a test so it cannot return, run the step 1.2 checks again, and tell me which lines to repeat.
+```
+
+### Done when
+
+Fake data is readable, resettable and used only through the data layer.
+
+**Commit message:** `Add fictional data files and swappable data layer`
+
+## Step 1.3: Tabs, wards, cubicles and hospital lists
+
+**Goal:** Recreate the prototype's frame and its setup screens.
+
+### Prompt to paste
+
+```text
+Do step 1.3 of docs/plan/01_shell_and_ward_board.md. Build the header, tabs, global search box and the setup screens for wards, cubicles and hospitals. They must look and behave like the prototype. Use the ward names I decided in docs/plan/13_open_decisions.md.
+```
+
+### What Claude Code will do
+
+- Build the tabs Ward board, Clinic, Calls, Outreach, Stock and Reports. Unfinished tabs say "Coming in phase N".
+- Build ward and cubicle setup, and one list of transfer-in hospitals that is also the outreach site list.
+- Block deletion of anything in use; offer "Hide" instead.
+- Add a simple **View as** switch for the fictional staff, so roles can be tried from now on.
+- Limit setup to administrators.
+
+### Automated checks before reporting
+
+All of these must pass:
+
+- Browser tests for every setup action.
+- Side-by-side screenshots against the prototype at desktop and phone width.
+- Sync rows S27 and S28 (first part).
+
+### My test script
+
+- [ ] **1.** Click each tab.  
+  *Expected:* Each opens. Unfinished ones say which phase brings them.
+- [ ] **2.** As Dr Alpha, open setup and add cubicle `Cubicle 9` to Ward 2.  
+  *Expected:* Cubicle 9 appears on the Ward 2 board.
+- [ ] **3.** Add transfer-in hospital `Demo Site West`.  
+  *Expected:* It appears in the hospital list.
+- [ ] **4.** **Must not be allowed or appear.** Try to delete Cubicle 1, which has a patient.  
+  *Expected:* It is refused, with a reason.
+- [ ] **5.** **Must not be allowed or appear.** Add `Cubicle 9` to Ward 2 again.  
+  *Expected:* It is refused as a duplicate.
+
+### If a check fails
+
+Paste this, with the gaps filled in and a screenshot if you can:
+
+```text
+Step 1.3, test line __ failed. I clicked or typed: __. I expected: __. I saw: __. Find the cause, fix only this, add a test so it cannot return, run the step 1.3 checks again, and tell me which lines to repeat.
+```
+
+### Done when
+
+All tabs open, setup changes appear on the board, and items in use cannot be deleted.
+
+**Commit message:** `Add app frame, wards, cubicles and hospital lists`
+
+## Step 1.4: Ward board, admission and diagnosis
+
+**Goal:** Admit a patient and see the card on the board.
+
+### Prompt to paste
+
+```text
+Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage view and cubicle view with drag and 'Move to'), admission, editing and the diagnosis fields, matching the prototype and the decisions documents. Apply my answer about patients under another department.
+```
+
+### What Claude Code will do
+
+- Build cards, badges, stage and cubicle views, press-and-hold drag and the **Move to** list.
+- Build admission: initials, optional file and X-ray numbers, sex, age, arrival time, injury date, source, admitting doctor and reason.
+- Allow one or more injuries per admission, with side, bone, mechanism, open/closed grade and note.
+- Flag a card with no file or X-ray number.
+- Warn when initials, sex and age match someone already there.
+
+### Automated checks before reporting
+
+All of these must pass:
+
+- Unit tests for every required field and every "Other" box.
+- Browser tests for admit, edit, drag and Move to, with mouse and touch.
+- Sync rows S01, S02 and S36 (ward board part).
+
+### My test script
+
+- [ ] **1.** Admit `J.J.`, male, 25, X-ray `X-9001`, fracture, tibia shaft, left, to Ward 2.  
+  *Expected:* The card appears under Admissions, with the correct diagnosis.
+- [ ] **2.** Drag J.J. to Cubicle 1.  
+  *Expected:* The card moves. After a page refresh it is still there.
+- [ ] **3.** On your phone, use **Move to** to choose Cubicle 2.  
+  *Expected:* The card moves.
+- [ ] **4.** Admit `K.K.`, female, 12, with no file or X-ray number.  
+  *Expected:* It saves with Paediatric and Missing identifier badges.
+- [ ] **5.** **Must not be allowed or appear.** Admit someone with mechanism **Other** and no text.  
+  *Expected:* Save is blocked and the missing box is named.
+- [ ] **6.** **Must not be allowed or appear.** Try to enter a full name such as `John Smith` as initials.  
+  *Expected:* It is refused: initials only.
+
+### If a check fails
+
+Paste this, with the gaps filled in and a screenshot if you can:
+
+```text
+Step 1.4, test line __ failed. I clicked or typed: __. I expected: __. I saw: __. Find the cause, fix only this, add a test so it cannot return, run the step 1.4 checks again, and tell me which lines to repeat.
+```
+
+### Done when
+
+Patients can be admitted, edited and moved on computer and phone.
+
+**Commit message:** `Add ward board, admission and diagnosis`
+
+## Step 1.5: Transfers, discharge, closed records and card photos
+
+**Goal:** Finish the patient's journey on the ward.
+
+### Prompt to paste
+
+```text
+Do step 1.5 of docs/plan/01_shell_and_ward_board.md. Build ward transfer, hospital transfer, discharge, death and other closure, the Closed section and photos on the patient card. Run every phase 1 check, deploy, and give me the link and the Gate 1 list.
+```
+
+### What Claude Code will do
+
+- Build all ways of closing an admission, with date, time and the ICU question.
+- Keep one continuous stay when a patient changes ward.
+- Build Closed: discharges, transfers by hospital, deaths and other.
+- Add photos to the card, kept in this browser and labelled fictional.
+- Run the complete phase 1 test set.
+
+### Automated checks before reporting
+
+All of these must pass:
+
+- Unit test: 23 hours 59 minutes is 0 days and 24 hours is 1 day.
+- Browser tests for each closure type.
+- Sync rows S03, S04 and S05 (ward part).
+
+### My test script
+
+- [ ] **1.** Transfer J.J. to Chilli 1.  
+  *Expected:* J.J. is in Chilli 1 under Admissions, and no longer in Ward 2.
+- [ ] **2.** Discharge J.J., ICU **No**.  
+  *Expected:* J.J. leaves the board and appears under Closed, Discharges.
+- [ ] **3.** Transfer K.K. to another hospital.  
+  *Expected:* K.K. appears under that hospital's transfers.
+- [ ] **4.** **Must not be allowed or appear.** Close a patient as **Other** without text.  
+  *Expected:* It is refused.
+- [ ] **5.** **Must not be allowed or appear.** Enter a discharge time before the admission time.  
+  *Expected:* It is refused.
+
+### If a check fails
+
+Paste this, with the gaps filled in and a screenshot if you can:
+
+```text
+Step 1.5, test line __ failed. I clicked or typed: __. I expected: __. I saw: __. Find the cause, fix only this, add a test so it cannot return, run the step 1.5 checks again, and tell me which lines to repeat.
+```
+
+### Done when
+
+Every closure type works and all phase 1 checks pass.
+
+**Commit message:** `Add transfers, discharge, closed records and card photos`
+
+## Gate 1: your review
+
+1. Open the link in the report. Do the test scripts above in order. Press **Reset demo data** first.
+2. Write down what is wrong and what you would like changed. Keep the two lists apart.
+3. Paste one of these:
+
+```text
+Gate 1 approved. Update the plan with anything we learned, then wait for my next prompt.
+```
+
+```text
+Gate 1 not approved. Wrong: __. Wanted changes: __. Fix what is wrong first, tell me which changes affect the plan or the hours, run all phase 1 checks again and send me a new link.
+```

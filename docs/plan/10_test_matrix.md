@@ -59,7 +59,9 @@ October 2026 contains one cancelled operation with no reason, to test the comple
 | Other department | E.E. with another department as primary | Badge, and counted as our patient | 1.4 |
 | Full injury detail | J.J.: mid-shaft, open, Gustilo-Anderson II, separate injury date, transfer in | All saved, all optional, all editable while admitted | 1.4 |
 | After discharge | J.J.: note and image | Saved, everything else locked | 1.5, 5.3 |
-| **Must refuse** | Full name; typing in More options; Other without text; discharge before admission; editing after discharge | All refused | 1.4, 1.5 |
+| All fields present | [Field list](15_data_fields.md), parts 1 to 5 | Every field is on its form and saved | 1.4, 1.5, 2.1, 5.3, 5.4 |
+| Identity setting | Demo Jabu with the setting on, then off | Accepted, then hidden and refused | 1.4, 5.1 |
+| **Must refuse** | Full name as initials; a name not starting with Demo; Other without text; discharge before admission; editing after discharge, also by a super user | All refused | 1.4, 1.5 |
 
 ## Theatre, operations and images
 
@@ -116,7 +118,7 @@ October 2026 contains one cancelled operation with no reason, to test the comple
 | --- | --- | --- | --- |
 | Visit | Demo Site North | In progress | 3.2 |
 | Seen | O.O., transfer, no date | Listed with date `-` | 3.2 |
-| Outreach backlog | O.O., 000 555 0101 | Expected arrival only after **Bed confirmed** | 3.2, 6.2 |
+| Outreach backlog | O.O., 000 555 0101 | Expected arrival only after the doctor on call accepts | 3.2, 6.2 |
 | Operated | R.R. 10:00 to 11:00, Dr Bravo | Separate section, counted once | 3.2, 4.1 |
 | Dropped connection | Flight mode while saving | Kept, then sent once | 3.2, 6.2 |
 | **Must refuse** | Operation without a surgeon; doctor reopening; contact number not starting with 000 | All refused | 3.2 |
@@ -157,11 +159,12 @@ October 2026 contains one cancelled operation with no reason, to test the comple
 
 | Feature | Test data | Expected | Step |
 | --- | --- | --- | --- |
-| Register and approve | New fictional nurse | Sets up the authenticator app, waits, then nurse screens only | 5.2 |
+| Register and approve | New fictional nurse | Confirms by email link, waits for approval, then nurse screens only | 5.2 |
+| New hospital | New account creates Demo Hospital C | Becomes its super user, sees nothing of other hospitals | 5.2 |
 | Every role and screen | [Roles matrix](12_roles_matrix.md) | Every cell as written | 4.3, 6.4 |
 | Remove access | The same nurse | Next click refused | 5.2 |
 | Time limit | 15 minutes unused | Must sign in again | 7.1 |
-| **Must refuse** | Wrong password; wrong 6-digit code; too many attempts; nurse typing the ward address | All refused | 5.2, 5.3 |
+| **Must refuse** | Wrong password; used or expired email link; too many attempts; nurse typing the ward address | All refused | 5.2, 5.3 |
 
 ## Hospital isolation
 

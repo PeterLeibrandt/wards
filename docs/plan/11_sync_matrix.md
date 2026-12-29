@@ -27,7 +27,7 @@ Each row is one place where something entered on one screen must appear on, or c
 | S21 | Make or cancel a clinic booking | Places used, queue number, overbooked mark | Clinic, reports | 3.1, 6.2 real |
 | S22 | Mark attended or no-show | Status and no-show rate | Clinic, reports | 3.1, 4.1, 6.2 real, 6.4 real |
 | S23 | Save clinic daily figures | Attendance totals | Clinic, statistics, monthly report | 3.1, 4.1, 6.2 real, 6.4 real |
-| S24 | Outreach patient planned for transfer, then **Bed confirmed** | First the outreach backlog only. After confirmation, one expected arrival. | Outreach list, outreach backlog, calls | 3.2, 6.2 real |
+| S24 | Outreach patient planned for transfer, then accepted by the doctor on call | First the outreach backlog only. After acceptance, one expected arrival. | Outreach list, outreach backlog, calls | 3.2, 6.2 real |
 | S25 | Record an operation at outreach | Listed as operated and counted once | Outreach list, theatre totals, surgeon's own activity | 3.2, 4.1, 6.2 real, 6.4 real |
 | S26 | Outreach patient planned for clinic | One clinic booking | Outreach list, clinic list | 3.2, 6.2 real |
 | S27 | Change the hospital list | Choices change, old records keep their hospital | Admission, calls, transfers, outreach sites | 1.3, 3.2, 5.3 real |

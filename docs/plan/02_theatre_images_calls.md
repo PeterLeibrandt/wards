@@ -13,11 +13,12 @@ Work through the steps in order. Paste one prompt, wait for the report, then pas
 ### Prompt to paste
 
 ```text
-Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, completed operations, cancellation and the waiting list. There is no 'postponed'. Where the prototype and docs/handoff/decisions_*.md differ, follow the newest decisions.
+Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, completed operations, cancellation and the waiting list. There is no 'postponed'. Record every theatre field in docs/plan/15_data_fields.md. Where the prototype and docs/handoff/decisions_*.md differ, follow the newest decisions.
 ```
 
 ### What Claude Code will do
 
+- Build every field in part 3 of the [field list](15_data_fields.md).
 - Build booking and completion with a lead surgeon, any number of assistants, several procedures and linked injuries.
 - Require only start, finish and lead surgeon to complete. Allow a finish on the next day.
 - Ask "Does the patient still need surgery?" on cancellation.

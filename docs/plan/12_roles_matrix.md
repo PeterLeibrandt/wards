@@ -9,9 +9,10 @@ Doctor means every grade: Medical Intern, Medical Officer, Registrar Doctor and 
 | Ward board, patient cards, search of ward patients | Allowed | Allowed | Hidden | Denied |
 | Admit, edit, move, transfer, discharge | Allowed | Allowed | Hidden | Denied |
 | Add follow-up notes and images after discharge | Allowed | Allowed | Hidden | Denied |
-| Correct anything else after discharge, with a reason | Denied | Allowed | Hidden | Denied |
+| Change anything else after discharge | Denied | Denied | Hidden | Denied |
 | Case report from a card | Allowed | Allowed | Hidden | Denied |
-| Type in the locked identity section | Denied | Denied | Hidden | Denied |
+| Identity section, demo with invented data | Allowed | Allowed | Hidden | Denied |
+| Identity section, real use | Denied | Denied | Hidden | Denied |
 | Card photos and X-rays | Allowed | Allowed | Hidden | Denied |
 | Theatre: book, complete, cancel | Allowed | Allowed | Hidden | Denied |
 | Operation images: view, add, replace, delete with reason | Allowed | Allowed | Hidden | Denied |
@@ -38,7 +39,8 @@ Doctor means every grade: Medical Intern, Medical Officer, Registrar Doctor and 
 | Staff approval, role change, removal, password reset | Hidden | Allowed | Hidden | Denied |
 | Wards and cubicles | Allowed | Allowed | Hidden | Denied |
 | Hospital name, transfer hospitals, extra fields, holidays | Hidden | Allowed | Hidden | Denied |
-| Approve the first super user of a new hospital | Denied | Denied, Peter only | Denied | Denied |
+| Create a new, empty hospital and become its super user | Allowed | Allowed | Allowed | Only after confirming their email |
+| Join an existing hospital | Needs that hospital's super user | Needs that hospital's super user | Needs that hospital's super user | Denied |
 | Change history | Hidden | Allowed | Hidden | Denied |
 | Any data of another hospital | Denied | Denied | Denied | Denied |
 

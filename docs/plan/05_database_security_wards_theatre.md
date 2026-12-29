@@ -13,13 +13,13 @@ Work through the steps in order. Paste one prompt, wait for the report, then pas
 ### Prompt to paste
 
 ```text
-Do step 5.1 of docs/plan/05_database_security_wards_theatre.md. Build the database tables from docs/data-dictionary.md with hospital separation inside PostgreSQL. Keep the old name, ID number, birth date, contact and next-of-kin columns, but lock them so that nothing can be stored in them. Delete nothing.
+Do step 5.1 of docs/plan/05_database_security_wards_theatre.md. Build the database tables from docs/data-dictionary.md with hospital separation inside PostgreSQL. Keep the old name, ID number, birth date, contact and next-of-kin columns, but control them with one setting that is off by default and on only for the demo, as in docs/handoff/decisions_4_29Dec.md. Include every field in docs/plan/15_data_fields.md. Delete nothing.
 ```
 
 ### What Claude Code will do
 
 - Add Alembic migrations for all areas, extending the existing tables where they fit.
-- Add initials and optional identifiers. Keep the old identity columns, no longer required and locked by the database itself.
+- Add initials and optional identifiers. Keep the old identity columns, no longer required. The database refuses values in them unless the demo setting is on.
 - Put a hospital and a department on every record and every staff membership.
 - Change the one-doctor call into the shared call.
 - Turn on row-level security on every hospital table, using a login that cannot switch it off.
@@ -38,7 +38,7 @@ All of these must pass:
 
 - [ ] **1.** Read the short report I give you.  
   *Expected:* It lists each table and says "protected" beside it.
-- [ ] **2.** Read the list of locked columns.  
+- [ ] **2.** Read the list of columns locked when the demo setting is off.  
   *Expected:* Names, ID number, birth date, contact and next of kin are on it, and nothing was deleted.
 - [ ] **3.** **Must not be allowed or appear.** Look at the Hospital B attempt in the report.  
   *Expected:* Read, change and delete were all refused.
@@ -64,7 +64,7 @@ The database keeps hospitals apart on its own, and refuses names and ID numbers.
 ### Prompt to paste
 
 ```text
-Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Vercel screens to the Render backend and database, using free plans, and add two-step sign-in as in docs/handoff/decisions_3_28Dec.md. Tell me about the limits first. Wait for my yes before creating anything that costs money, and before deleting the old demo database.
+Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Vercel screens to the Render backend and database, using free plans, and add open sign-up with an email confirmation link and hospital setup, as in docs/handoff/decisions_4_29Dec.md. Tell me about the limits first. Wait for my yes before creating anything that costs money, and before deleting the old demo database.
 ```
 
 ### What Claude Code will do
@@ -72,9 +72,12 @@ Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Verc
 - Pass `/api` through Vercel to Render, so the sign-in cookie stays on one address.
 - Adapt the existing same-address check and the visitor-address limit, which now sit behind two services.
 - Reuse the existing registration, approval and sessions. Add role change, removal and administrator-issued password reset.
-- Add two-step sign-in with a free authenticator app, set up at registration and asked for on a new device. Include recovery codes and a reset by the super user.
-- Write a one-page staff procedure for registering, a new phone, a lost phone and leaving the department.
-- Let a new hospital be added. Its first super user waits for Peter's approval.
+- Add sign-up with the password typed twice and an emailed link that confirms the address and returns to sign-in. Links expire and work once. Add "Forgot password" the same way.
+- Choose a free email-sending service that works from Render's free plan, and tell Peter its limits first.
+- Write a one-page staff procedure for registering, completing cards before discharge, a forgotten password and leaving the department.
+- Let anyone confirmed create a new, empty hospital and become its super user, then set up its wards, cubicles and transfer hospitals.
+- Show when a hospital is already in the app. Joining it needs its super user's approval.
+- Limit sign-ups and new hospitals per address, to stop abuse.
 - Move sign-in limits into the database, so a restart does not clear them.
 - Create fictional Hospital A and Hospital B, and load the standard fictional records.
 
@@ -83,24 +86,26 @@ Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Verc
 All of these must pass:
 
 - All existing sign-in tests pass.
-- Attack tests: forged address, missing security header, too many attempts, a reused or wrong 6-digit code, expired session, removed user.
+- Attack tests: forged address, missing security header, too many attempts, a reused or expired email link, a new hospital's creator trying to reach another hospital, expired session, removed user.
 - The browser never receives the database address or password.
 - Sync row S37 (access part).
 
 ### My test script
 
-- [ ] **1.** Register a fictional nurse account with a password you use nowhere else.  
-  *Expected:* You are asked to set up the authenticator app. Then it says Awaiting approval.
-- [ ] **2.** As administrator, approve the account.  
+- [ ] **1.** Register a nurse account with an email address you can open and a password you use nowhere else. Press the link in the email.  
+  *Expected:* It returns you to sign-in. After signing in and choosing Hospital A, it says Awaiting approval.
+- [ ] **2.** As Hospital A's administrator, approve the account.  
   *Expected:* The nurse can sign in and sees only nurse screens.
 - [ ] **3.** Remove the nurse's access.  
   *Expected:* The nurse's next click is refused.
-- [ ] **4.** **Must not be allowed or appear.** On another device, sign in with the right password and a wrong 6-digit code.  
-  *Expected:* It is refused.
+- [ ] **4.** **Must not be allowed or appear.** Press the same email link a second time.  
+  *Expected:* It is refused as already used.
 - [ ] **5.** **Must not be allowed or appear.** Sign in with a wrong password.  
   *Expected:* It is refused, without saying which part was wrong.
 - [ ] **6.** **Must not be allowed or appear.** As a Hospital A user, paste a Hospital B address.  
   *Expected:* Access is refused.
+- [ ] **7.** Sign up with another address and create `Demo Hospital C` with one ward and one cubicle.  
+  *Expected:* You are its super user, and it holds no patients.
 
 ### If a check fails
 

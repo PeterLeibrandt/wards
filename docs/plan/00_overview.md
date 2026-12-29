@@ -1,6 +1,6 @@
 # Build plan: overview
 
-Ward Operations Dashboard. Written 28 December 2026. **Nothing here has been built yet.** Building starts only when Peter approves this plan. Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md).
+Ward Operations Dashboard. Written 28 December 2026. **Nothing here has been built yet.** Building starts only when Peter approves this plan. Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md).
 
 ## The plan in numbers
 
@@ -9,14 +9,14 @@ Ward Operations Dashboard. Written 28 December 2026. **Nothing here has been bui
 | Steps | **25** |
 | Step prompts to paste | **25** (one per step, exact text in the phase files) |
 | Review gates | **7** (one short approval message each) |
-| Claude Code's working time | **about 11 to 15.5 hours** |
+| Claude Code's working time | **about 11.5 to 16 hours** |
 | Peter's time | **about 13 to 18 hours** |
 
 These are estimates. They leave out waiting for accounts, decisions or approvals, and any new requests. Peter's hours are mostly testing.
 
 | Phase | What you can click at the end | Steps | Claude Code | Peter |
 | --- | --- | --- | --- | --- |
-| [1. App frame and ward board](01_shell_and_ward_board.md) | Ward board, admission, transfer, discharge | 5 | 2 to 3 h | 2.5 to 3.5 h |
+| [1. App frame and ward board](01_shell_and_ward_board.md) | Ward board, admission, transfer, discharge | 5 | 2.5 to 3.5 h | 2.5 to 3.5 h |
 | [2. Theatre, images and calls](02_theatre_images_calls.md) | Operations, images, shared calls, handover | 3 | 1.5 to 2 h | 2 to 3 h |
 | [3. Clinic, outreach and stock](03_clinic_outreach_stock.md) | The other working dashboards | 3 | 1.5 to 2 h | 1.5 to 2 h |
 | [4. Reports, forms and roles](04_reports_roles_sync.md) | The whole prototype, on fictional data | 3 | 2 to 2.5 h | 2.5 to 3 h |
@@ -24,7 +24,7 @@ These are estimates. They leave out waiting for accounts, decisions or approvals
 | [6. Other dashboards on the real system](06_calls_clinic_stock_reports_live.md) | Everything on the real database | 4 | 1 to 1.5 h | 1.5 to 2 h |
 | [7. Safety checks and demo](07_hardening_and_demo.md) | The rehearsed February demo | 3 | 1 to 1.5 h | 1.5 to 2 h |
 
-Other files: [test matrix](10_test_matrix.md), [connections between dashboards](11_sync_matrix.md), [roles](12_roles_matrix.md), [decisions](13_open_decisions.md), [diagnosis list](14_diagnosis_list.md).
+Other files: [test matrix](10_test_matrix.md), [connections between dashboards](11_sync_matrix.md), [roles](12_roles_matrix.md), [decisions](13_open_decisions.md), [diagnosis list](14_diagnosis_list.md), [everything the app records](15_data_fields.md).
 
 **Target dates** for a show-and-tell in the second week of February 2027 (from 8 February): Gate 4 by 22 January, Gate 6 by 1 February, then only fixes and rehearsal.
 
@@ -36,14 +36,14 @@ If February gets tight, Gate 4 is the safe fallback: every module can be shown o
 | --- | --- |
 | Before 1.1 | Approve this plan. Tell Ben that `build/wards-v2` is in use, so nobody changes the same files. |
 | 1.1 | Create a Vercel account and allow it to see the `wards` repository. |
-| Gate 1 | Correct the [diagnosis list](14_diagnosis_list.md). |
+| Gate 1 | Correct the [diagnosis list](14_diagnosis_list.md) and the [field list](15_data_fields.md). |
 | Gate 2 | Correct the draft procedure list. |
 | **By 23 January** | Decide what happens to the current demo database. **Render lists it as expiring on 24 January 2027.** |
-| 5.2 | Set your own password and second sign-in step. Approve deleting the old free database if it is still there. |
+| 5.2 | Create the free email-sending account. Set your own password. Approve deleting the old free database if it is still there. |
 | 5.4 | Create the image storage account and enter its keys in Render. Never paste keys into the chat. |
 | After Gate 5 | Approve replacing the old demo on `main`. |
 | By 15 January | Give the exact February day and the attendees. |
-| Before real patients | Get approval from the hospital, its Information Officer and any ethics body that applies. |
+| Before real patients | Hide the identity fields and move to the local server. Get approval from the hospital, its Information Officer and any ethics body that applies. |
 | Every gate | Test, then approve or reject. |
 
 ## Standing rules for every step
@@ -82,7 +82,7 @@ The handoff ledger describes only Sprint 1, but the repository already goes furt
 
 **Must change:**
 
-- Patients are stored with names, ID number, birth date, contact details and next of kin. Your rule is initials only, so these fields are kept but locked and empty.
+- Patients are stored with names, ID number, birth date, contact details and next of kin. These fields are kept for invented data in the demo, and hidden and locked for real use.
 - A file number is compulsory. Your decision is that neither number is required.
 - A call belongs to one doctor. It must be shared.
 
@@ -155,8 +155,8 @@ There are three layers. The backend checks approved membership on every request.
 ## Main risks
 
 1. **Real patient data and the law.** POPIA treats health information as special, and section 72 limits sending it abroad. This plan reaches a demo with invented data, not permission for real use. The move to a local server is not in this plan and still has to be priced.
-2. **Time before February.** The answers added work: a detailed admission form, case reports, the outreach backlog, two-step sign-in and a national hospital list. About six weeks remain. Gate 4 is the fallback.
-3. **Personal details creeping in.** Contact numbers are now recorded, and locked identity fields stay on the form. The demo accepts only invented numbers and refuses names, but real use needs clear approval.
+2. **Time before February.** The answers added work: a detailed admission form, case reports, the outreach backlog, a larger set of data fields, open sign-up and a national hospital list. About six weeks remain. Gate 4 is the fallback.
+3. **Personal details creeping in.** The demo has open identity fields and open sign-up. It accepts only names starting with Demo and numbers starting with 000, but staff could still type real details in free text. A notice on every page says invented data only.
 4. **Differences between documents.** The prototype, Ben's requirements and your decisions disagree in places. The newest decisions win, and the gates are there to catch a wrong reading.
 5. **Images and weak connections.** Software cannot reliably spot a face or a name in a picture, and uploads may fail on hospital networks. Staff behaviour remains part of the protection.
 

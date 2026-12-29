@@ -172,15 +172,16 @@ All tabs open, setup changes appear on the board, and items in use cannot be del
 ### Prompt to paste
 
 ```text
-Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage view and cubicle view with drag and 'Move to'), admission, editing and the diagnosis fields, matching the prototype and the decisions documents, above all docs/handoff/decisions_3_28Dec.md. Use docs/plan/14_diagnosis_list.md for the diagnosis choices.
+Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage view and cubicle view with drag and 'Move to'), admission, editing and the diagnosis fields, matching the prototype and the decisions documents, above all docs/handoff/decisions_4_29Dec.md, then decisions_3. Record every admission and ward field in docs/plan/15_data_fields.md. Use docs/plan/14_diagnosis_list.md for the diagnosis choices.
 ```
 
 ### What Claude Code will do
 
 - Build cards, badges, stage and cubicle views, press-and-hold drag and the **Move to** list.
+- Build every field in parts 1 and 2 of the [field list](15_data_fields.md), all visible, with a count of what is still missing on each card.
 - Build admission: initials, optional file and X-ray numbers, sex, age, arrival time, separate injury date, admitting doctor, and casualty or transfer in with the hospital.
 - Allow one or more injuries, with every optional detail in the diagnosis list, including Gustilo-Anderson and AO/OTA. All can be edited while the patient is admitted.
-- Show the grey, locked **More options** section at the bottom for identity details. Nothing can be typed there.
+- Show the **More options** section at the bottom for identity details. It is open in the demo for invented data and has one setting that hides and locks it for real use.
 - Badge patients whose main department is another one, and count them as ours.
 - Flag a card with no file or X-ray number.
 - Warn when initials, sex and age match someone already there.
@@ -191,7 +192,8 @@ All of these must pass:
 
 - Unit tests for every required field and every "Other" box.
 - Browser tests for admit, edit, drag and Move to, with mouse and touch.
-- The data layer refuses a name, ID number or birth date, even if the locked section is bypassed.
+- A test compares the forms with parts 1 and 2 of the field list and fails if a field is missing.
+- With the identity setting off, the section is hidden and the data layer refuses its values. Off is the default.
 - Sync rows S01, S02 and S36 (ward board part).
 
 ### My test script
@@ -206,8 +208,8 @@ All of these must pass:
   *Expected:* It saves with Paediatric and Missing identifier badges.
 - [ ] **5.** Open J.J. and add: mid-shaft, open, Gustilo-Anderson II, injured yesterday, transferred from Demo Site North.  
   *Expected:* All of it saves and shows on the card.
-- [ ] **6.** **Must not be allowed or appear.** Open **More options** and try to type a name.  
-  *Expected:* It is grey and accepts nothing.
+- [ ] **6.** **Must not be allowed or appear.** Open **More options** and enter the name `John Smith`.  
+  *Expected:* It is refused: demo names must start with Demo. `Demo Jabu` is accepted.
 - [ ] **7.** **Must not be allowed or appear.** Admit someone with mechanism **Other** and no text.  
   *Expected:* Save is blocked and the missing box is named.
 - [ ] **8.** **Must not be allowed or appear.** Try to enter a full name such as `John Smith` as initials.  
@@ -243,7 +245,8 @@ Do step 1.5 of docs/plan/01_shell_and_ward_board.md. Build ward transfer, hospit
 - Keep one continuous stay when a patient changes ward.
 - Build Closed: discharges, transfers by hospital, deaths and other.
 - Add photos to the card, kept in this browser and labelled fictional.
-- After discharge, lock the card except for follow-up or post-operative notes and their images. A super user can correct a mistake, with a reason.
+- After discharge, lock the card for everyone, except for follow-up or post-operative notes and their images. Before discharge, show what is still missing.
+- Build the follow-up fields in part 5 of the [field list](15_data_fields.md).
 - Run the complete phase 1 test set.
 
 ### Automated checks before reporting
@@ -262,8 +265,8 @@ All of these must pass:
   *Expected:* J.J. leaves the board and appears under Closed, Discharges.
 - [ ] **3.** Open J.J. under Closed and add follow-up note `Demo wound clean` with a photo of a desk object.  
   *Expected:* Both are saved on the card.
-- [ ] **4.** **Must not be allowed or appear.** As Dr Bravo, try to change J.J.'s diagnosis after discharge.  
-  *Expected:* It is locked.
+- [ ] **4.** **Must not be allowed or appear.** As Dr Bravo, then as Dr Alpha, try to change J.J.'s diagnosis after discharge.  
+  *Expected:* It is locked for both.
 - [ ] **5.** Transfer K.K. to another hospital.  
   *Expected:* K.K. appears under that hospital's transfers.
 - [ ] **6.** **Must not be allowed or appear.** Close a patient as **Other** without text.  

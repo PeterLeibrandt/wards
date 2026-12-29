@@ -68,14 +68,14 @@ Bookings arrive from every source and wrong totals cannot be saved.
 ### Prompt to paste
 
 ```text
-Do step 3.2 of docs/plan/03_clinic_outreach_stock.md. Build outreach visits, patients seen and operated, the outreach backlog, ending and reopening. Follow docs/handoff/decisions_3_28Dec.md for transfers, contact numbers, clinic bookings and entry without a connection.
+Do step 3.2 of docs/plan/03_clinic_outreach_stock.md. Build outreach visits, patients seen and operated, the outreach backlog, ending and reopening. Follow docs/handoff/decisions_4_29Dec.md, then decisions_3, for transfers, contact numbers, clinic bookings and entry without a connection.
 ```
 
 ### What Claude Code will do
 
 - Build visits from the shared hospital list.
 - Build plans: transfer, operate next time, operated, follow up, clinic, other.
-- Put patients planned for transfer on an outreach backlog with a contact number. **Bed confirmed** moves them to Expected arrivals. Nothing moves by itself.
+- Put patients planned for transfer on an outreach backlog with a contact number. They become an expected arrival only when the doctor on call accepts them from the call screen, with the details filled in.
 - Book a clinic appointment from the outreach form.
 - Accept only invented contact numbers starting with 000.
 - Apply the theatre rule to outreach operations and count each only once.
@@ -100,7 +100,7 @@ All of these must pass:
   *Expected:* It shows on the outreach backlog.
 - [ ] **4.** **Must not be allowed or appear.** Look for O.O. under Expected arrivals.  
   *Expected:* O.O. is not there yet.
-- [ ] **5.** Press **Bed confirmed** for O.O.  
+- [ ] **5.** Open today's call as the doctor on call, choose O.O. from the outreach backlog and accept.  
   *Expected:* O.O. moves to Expected arrivals.
 - [ ] **6.** Add operated patient `R.R.`: start 10:00, finish 11:00, surgeon Dr Bravo.  
   *Expected:* R.R. is under Operated.

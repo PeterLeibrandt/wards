@@ -1,0 +1,44 @@
+{
+  "stays": [
+    {"id":"stay-aa","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-aa","wardId":"ward-2","cubicleId":"ward-2-c1","from":"{today-4} 14:20","to":null},
+    {"id":"stay-bb","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-bb","wardId":"ward-2","cubicleId":"ward-2-c2","from":"{today-3} 10:15","to":null},
+    {"id":"stay-cc","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-cc","wardId":"chilli-1","cubicleId":"chilli-1-c1","from":"{today-3} 16:40","to":null},
+    {"id":"stay-dd","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-dd","wardId":"chilli-1","cubicleId":"chilli-1-c1","from":"{today-1} 12:30","to":null},
+    {"id":"stay-ee","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-ee","wardId":"ward-2","cubicleId":null,"from":"{today-1} 18:05","to":null},
+    {"id":"stay-hh","hospitalId":"hosp-b","departmentId":"dep-b","admissionId":"adm-hh","wardId":"b-ward-1","cubicleId":"b-ward-1-c1","from":"{today-2} 09:00","to":null},
+    {"id":"stay-r1","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r1","wardId":"chilli-1","cubicleId":"chilli-1-c2","from":"2026-09-03 10:00","to":"2026-09-04 06:00"},
+    {"id":"stay-r2","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r2","wardId":"chilli-1","cubicleId":"chilli-1-c2","from":"2026-09-08 08:00","to":"2026-09-13 08:00"},
+    {"id":"stay-r3","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r3","wardId":"ward-2","cubicleId":"ward-2-c3","from":"2026-09-21 09:00","to":"2026-09-23 11:00"},
+    {"id":"stay-r4","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r4","wardId":"ward-2","cubicleId":"ward-2-c4","from":"2026-09-15 09:00","to":"2026-09-25 09:00"},
+    {"id":"stay-r5","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r5","wardId":"ward-2","cubicleId":"ward-2-c3","from":"2026-10-05 09:00","to":"2026-10-09 09:00"}
+  ],
+  "activity": [
+    {"id":"act-1","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-aa","at":"{today-4} 14:20","staffId":"staff-bravo","text":"Admitted","reason":""},
+    {"id":"act-2","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-aa","at":"{today-4} 15:00","staffId":"staff-bravo","text":"Under care to Awaiting operation","reason":"Planned: Tibial nail. No theatre time"},
+    {"id":"act-3","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-bb","at":"{today-3} 10:15","staffId":"staff-bravo","text":"Admitted","reason":""},
+    {"id":"act-4","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-bb","at":"{today-2} 09:00","staffId":"staff-bravo","text":"Awaiting operation to Booked for theatre","reason":""},
+    {"id":"act-5","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-cc","at":"{today-3} 16:40","staffId":"staff-charlie","text":"Admitted","reason":""},
+    {"id":"act-6","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-cc","at":"{today-2} 08:30","staffId":"staff-charlie","text":"Under care to Booked for theatre","reason":""},
+    {"id":"act-7","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-cc","at":"{today-2} 11:10","staffId":"staff-bravo","text":"Booked for theatre to Post-op","reason":""},
+    {"id":"act-8","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-dd","at":"{today-1} 12:30","staffId":"staff-bravo","text":"Admitted","reason":""},
+    {"id":"act-9","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-dd","at":"{today-1} 13:00","staffId":"staff-bravo","text":"Under care to Booked for theatre","reason":""},
+    {"id":"act-10","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-ee","at":"{today-1} 18:05","staffId":"staff-charlie","text":"Admitted","reason":""},
+    {"id":"act-11","hospitalId":"hosp-b","departmentId":"dep-b","admissionId":"adm-hh","at":"{today-2} 09:00","staffId":"staff-echo","text":"Admitted","reason":""},
+    {"id":"act-12","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r1","at":"2026-09-03 10:00","staffId":"staff-bravo","text":"Admitted","reason":""},
+    {"id":"act-13","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r2","at":"2026-09-08 08:00","staffId":"staff-bravo","text":"Admitted","reason":""},
+    {"id":"act-14","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r3","at":"2026-09-21 09:00","staffId":"staff-bravo","text":"Admitted","reason":""},
+    {"id":"act-15","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r4","at":"2026-09-15 09:00","staffId":"staff-bravo","text":"Admitted","reason":""},
+    {"id":"act-16","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r5","at":"2026-10-05 09:00","staffId":"staff-bravo","text":"Admitted","reason":""},
+    {"id":"act-17","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r1","at":"2026-09-04 06:00","staffId":"staff-alpha","text":"Discharged","reason":""},
+    {"id":"act-18","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r2","at":"2026-09-13 08:00","staffId":"staff-alpha","text":"Discharged","reason":""},
+    {"id":"act-19","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r3","at":"2026-09-23 11:00","staffId":"staff-alpha","text":"Discharged","reason":"Sent home to return for the operation"},
+    {"id":"act-20","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r4","at":"2026-09-25 09:00","staffId":"staff-alpha","text":"Discharged","reason":""},
+    {"id":"act-21","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-r5","at":"2026-10-09 09:00","staffId":"staff-alpha","text":"Transferred out","reason":""}
+  ],
+  "notes": [
+    {"id":"note-1","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-aa","kind":"Progress","text":"Demo note: comfortable, waiting for theatre.","staffId":"staff-bravo","at":"{today-1} 08:30"}
+  ],
+  "tasks": [
+    {"id":"task-1","hospitalId":"hosp-a","departmentId":"dep-a","admissionId":"adm-aa","text":"Demo repeat blood tests","staffId":"staff-charlie","due":"{today}","status":"open","markedBy":null,"markedAt":null}
+  ]
+}

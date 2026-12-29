@@ -89,7 +89,7 @@ All of these must pass:
   *Expected:* You can read the fake patients: initials, no names.
 - [ ] **2.** Press **Reset demo data** on the link and confirm.  
   *Expected:* A message says the demo data was restored.
-- [ ] **3.** **Must not be allowed or appear.** Press **Reset demo data**, then **Cancel**.  
+- [ ] **3.** **Must not be allowed or appear.** Press **Reset demo data**, then **Go back**.  
   *Expected:* Nothing changes.
 
 ### If a check fails

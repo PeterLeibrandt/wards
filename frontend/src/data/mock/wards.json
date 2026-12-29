@@ -1,0 +1,33 @@
+{
+  "wards": [
+    {"id":"ward-1","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 1","order":1},
+    {"id":"ward-2","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 2","order":2},
+    {"id":"ward-3","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 3","order":3},
+    {"id":"ward-4","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 4","order":4},
+    {"id":"ward-5","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 5","order":5},
+    {"id":"ward-6","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 6","order":6},
+    {"id":"ward-7","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 7","order":7},
+    {"id":"ward-8","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 8","order":8},
+    {"id":"ward-9","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 9","order":9},
+    {"id":"ward-10","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 10","order":10},
+    {"id":"ward-11","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 11","order":11},
+    {"id":"ward-12","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward 12","order":12},
+    {"id":"chilli-1","hospitalId":"hosp-a","departmentId":"dep-a","name":"Chilli 1","order":13},
+    {"id":"chilli-2","hospitalId":"hosp-a","departmentId":"dep-a","name":"Chilli 2","order":14},
+    {"id":"chilli-3","hospitalId":"hosp-a","departmentId":"dep-a","name":"Chilli 3","order":15},
+    {"id":"chilli-4","hospitalId":"hosp-a","departmentId":"dep-a","name":"Chilli 4","order":16},
+    {"id":"icu","hospitalId":"hosp-a","departmentId":"dep-a","name":"ICU","order":17},
+    {"id":"nicu","hospitalId":"hosp-a","departmentId":"dep-a","name":"NICU","order":18},
+    {"id":"b-ward-1","hospitalId":"hosp-b","departmentId":"dep-b","name":"Demo Ward B","order":1}
+  ],
+  "cubicles": [
+    {"id":"ward-2-c1","hospitalId":"hosp-a","departmentId":"dep-a","wardId":"ward-2","name":"Cubicle 1","order":1},
+    {"id":"ward-2-c2","hospitalId":"hosp-a","departmentId":"dep-a","wardId":"ward-2","name":"Cubicle 2","order":2},
+    {"id":"ward-2-c3","hospitalId":"hosp-a","departmentId":"dep-a","wardId":"ward-2","name":"Cubicle 3","order":3},
+    {"id":"ward-2-c4","hospitalId":"hosp-a","departmentId":"dep-a","wardId":"ward-2","name":"Cubicle 4","order":4},
+    {"id":"chilli-1-c1","hospitalId":"hosp-a","departmentId":"dep-a","wardId":"chilli-1","name":"Cubicle 1","order":1},
+    {"id":"chilli-1-c2","hospitalId":"hosp-a","departmentId":"dep-a","wardId":"chilli-1","name":"Cubicle 2","order":2},
+    {"id":"chilli-1-c3","hospitalId":"hosp-a","departmentId":"dep-a","wardId":"chilli-1","name":"Cubicle 3","order":3},
+    {"id":"b-ward-1-c1","hospitalId":"hosp-b","departmentId":"dep-b","wardId":"b-ward-1","name":"Cubicle 1","order":1}
+  ]
+}

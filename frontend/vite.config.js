@@ -1,8 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { oneDoorway } from "./build-checks/one-doorway.js";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [oneDoorway(), react()],
   server: {
     host: "127.0.0.1",
     port: 5173,

@@ -1,0 +1,9 @@
+{
+  "outreachVisits": [
+    {"id":"visit-1","hospitalId":"hosp-a","departmentId":"dep-a","siteId":"site-north","date":"{today-7}","team":["staff-bravo"],"status":"complete","endedAt":"{today-7} 15:00"}
+  ],
+  "outreachPatients": [
+    {"id":"out-ss","hospitalId":"hosp-a","departmentId":"dep-a","visitId":"visit-1","initials":"S.S.","sex":"F","age":33,"fileNo":"26/90019","injuryDate":"{today-9}","injuries":[{"category":"Fracture","bone":"Tibia","part":"Proximal","side":"Left","skin":"Closed"}],"plan":"Transfer","planNote":"Demo: needs plating","proposedTransferDate":null,"contactNumber":"000 555 0133","acceptedEntryId":null},
+    {"id":"out-uu","hospitalId":"hosp-a","departmentId":"dep-a","visitId":"visit-1","initials":"U.U.","sex":"M","age":48,"fileNo":"26/90021","injuryDate":"{today-8}","injuries":[{"category":"Soft tissue","group":"Wound","name":"Laceration","limb":"Upper limb","side":"Right"}],"plan":"Operated at outreach","planNote":"","proposedTransferDate":null,"contactNumber":"","acceptedEntryId":null}
+  ]
+}

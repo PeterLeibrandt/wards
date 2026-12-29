@@ -1,0 +1,8 @@
+{
+  "calls": [
+    {"id":"call-1","hospitalId":"hosp-a","departmentId":"dep-a","date":"{today-2}","startedAt":"{today-2} 08:00","buttonPressedAt":"{today-2} 08:02","closedAt":"{today-1} 08:10","closedHow":"Last doctor signed off","team":[{"staffId":"staff-bravo","signedOffAt":"{today-1} 08:10"}]}
+  ],
+  "callEntries": [
+    {"id":"entry-1","hospitalId":"hosp-a","departmentId":"dep-a","callId":"call-1","kind":"Discussion","at":"{today-2} 19:30","receivingDoctorId":"staff-bravo","hospitalFromId":"site-north","initials":"F.F.","sex":"M","age":29,"fileNo":"","xrayNumbers":["X-1006"],"noXray":false,"problem":"Demo: closed femur shaft fracture","advice":"Transfer accepted","arrivedAdmissionId":null,"dismissedReason":null}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "stockLocations": [
+    {"id":"loc-ward","hospitalId":"hosp-a","departmentId":"dep-a","name":"Ward store"},
+    {"id":"loc-theatre","hospitalId":"hosp-a","departmentId":"dep-a","name":"Theatre store"},
+    {"id":"loc-clinic","hospitalId":"hosp-a","departmentId":"dep-a","name":"Clinic store"}
+  ],
+  "stockItems": [
+    {"id":"item-1","hospitalId":"hosp-a","departmentId":"dep-a","name":"Demo plaster 15 cm","category":"Plaster / casting","unit":"rolls","reorderAt":5}
+  ],
+  "stockMovements": [
+    {"id":"mov-1","hospitalId":"hosp-a","departmentId":"dep-a","itemId":"item-1","locationId":"loc-ward","type":"Received","quantity":10,"at":"{today-10} 09:00","staffId":"staff-delta","note":"Opening balance","admissionId":null}
+  ],
+  "stockCounts": []
+}

@@ -1,0 +1,14 @@
+{
+  "hospitals": [
+    {"id":"hosp-a","name":"Themba Hospital","province":"Mpumalanga"},
+    {"id":"hosp-b","name":"Demo Hospital B","province":"Gauteng"}
+  ],
+  "departments": [
+    {"id":"dep-a","hospitalId":"hosp-a","name":"Orthopaedics"},
+    {"id":"dep-b","hospitalId":"hosp-b","name":"Orthopaedics"}
+  ],
+  "transferHospitals": [
+    {"id":"site-north","hospitalId":"hosp-a","departmentId":"dep-a","name":"Demo Site North","transfersIn":true,"transfersOut":true},
+    {"id":"site-south","hospitalId":"hosp-a","departmentId":"dep-a","name":"Demo Site South","transfersIn":true,"transfersOut":true}
+  ]
+}

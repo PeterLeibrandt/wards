@@ -1,5 +1,7 @@
 # Ward Operations Dashboard — local starter
 
+**Where the project stands now: [docs/STATUS.md](docs/STATUS.md).** The screens described below are the first demo. They are being replaced step by step.
+
 Themba Hospital Orthopaedics | Sprint 1 foundation | demo only, fictional data only.
 
 The local demo supports staff registration, membership review, patient files and a shared orthopaedic ward board. Use fictional records only. Keep development services on localhost; the hosted demo is described below.

@@ -1,0 +1,16 @@
+{
+  "staff": [
+    {"id":"staff-alpha","name":"Dr Alpha"},
+    {"id":"staff-bravo","name":"Dr Bravo"},
+    {"id":"staff-charlie","name":"Dr Charlie"},
+    {"id":"staff-delta","name":"Nurse Delta"},
+    {"id":"staff-echo","name":"Dr Echo"}
+  ],
+  "memberships": [
+    {"id":"mem-alpha","hospitalId":"hosp-a","departmentId":"dep-a","staffId":"staff-alpha","role":"consultant","superUser":true,"status":"approved"},
+    {"id":"mem-bravo","hospitalId":"hosp-a","departmentId":"dep-a","staffId":"staff-bravo","role":"registrar","superUser":false,"status":"approved"},
+    {"id":"mem-charlie","hospitalId":"hosp-a","departmentId":"dep-a","staffId":"staff-charlie","role":"medical_officer","superUser":false,"status":"approved"},
+    {"id":"mem-delta","hospitalId":"hosp-a","departmentId":"dep-a","staffId":"staff-delta","role":"nurse","superUser":false,"status":"approved"},
+    {"id":"mem-echo","hospitalId":"hosp-b","departmentId":"dep-b","staffId":"staff-echo","role":"consultant","superUser":true,"status":"approved"}
+  ]
+}

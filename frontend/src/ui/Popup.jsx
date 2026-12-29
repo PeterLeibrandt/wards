@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from "react";
-import { X } from "lucide-react";
+import X from "lucide-react/dist/esm/icons/x.mjs";
 import { C } from "./colours.js";
 import { Button } from "./Buttons.jsx";
 import { WARNINGS } from "../rules/warnings.js";

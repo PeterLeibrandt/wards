@@ -54,7 +54,7 @@ All fields are visible. Only the five marked **needed** stop a card from being s
 | After the operation | Post-operative notes and images N, weight-bearing plan S, return to theatre and why S |
 | Discharge | Date P, time N, summary P, clinic booking P |
 | Other endings | Transfer out, hospital and note P, death P, other P, ICU P |
-| Calculated | Length of stay P, days from injury to operation P, days from admission to operation P |
+| Calculated | Length of stay P, days from injury to operation S, days from admission to operation P |
 
 ## 5. Follow-up clinic, after discharge
 

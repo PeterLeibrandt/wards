@@ -10,11 +10,13 @@ Doctor means every grade: Medical Intern, Medical Officer, Registrar Doctor and 
 | Admit, edit, move, transfer, discharge | Allowed | Allowed | Hidden | Denied |
 | Add follow-up notes and images after discharge | Allowed | Allowed | Hidden | Denied |
 | Change anything else after discharge | Denied | Denied | Hidden | Denied |
+| Task list on a card | Allowed | Allowed | Hidden | Denied |
 | Case report from a card | Allowed | Allowed | Hidden | Denied |
 | Identity section, demo with invented data | Allowed | Allowed | Hidden | Denied |
 | Identity section, real use | Denied | Denied | Hidden | Denied |
 | Card photos and X-rays | Allowed | Allowed | Hidden | Denied |
 | Theatre: book, complete, cancel | Allowed | Allowed | Hidden | Denied |
+| Theatre: change times or surgeons after completion, with a reason, before discharge | Denied | Allowed | Hidden | Denied |
 | Operation images: view, add, replace, delete with reason | Allowed | Allowed | Hidden | Denied |
 | Start, join and sign off from a call; add entries | Allowed | Allowed | Hidden | Denied |
 | Complete a call for the team | Denied | Only after the automatic close at 10:00 | Hidden | Denied |

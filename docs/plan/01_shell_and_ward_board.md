@@ -118,7 +118,7 @@ Do step 1.3 of docs/plan/01_shell_and_ward_board.md. Build the header, tabs, glo
 
 ### What Claude Code will do
 
-- Build the tabs Ward board, Clinic, Calls, Outreach, Stock and Reports. Unfinished tabs say "Coming in phase N".
+- Build the tabs Ward board, Theatre, Clinic, Calls, Outreach, Stock and Reports. Unfinished tabs say "Coming in phase N".
 - Build ward and cubicle setup for all doctors. Start with Ward 1 to 12, Chilli 1 to 4, ICU and NICU.
 - Build hospital setup for super users: hospital name, province, and the transfer-in and transfer-out lists. The transfer-in list is also the outreach site list.
 - Add a searchable list of public hospitals in all nine provinces, from a named public source, with "Add a hospital that is not listed".
@@ -184,7 +184,9 @@ Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage
 - Show the **More options** section at the bottom for identity details. It is open in the demo for invented data and has one setting that hides and locks it for real use.
 - Badge patients whose main department is another one, and count them as ours.
 - Flag a card with no file or X-ray number.
-- Warn when initials, sex and age match someone already there.
+- Refuse a second open admission with the same file or X-ray number and initials. Only warn when initials, sex and age match.
+- Build admission source, reason for admission, current location and the needed fields from the [specification check](16_spec_check.md).
+- Build the small task list on the card.
 
 ### Automated checks before reporting
 
@@ -246,6 +248,7 @@ Do step 1.5 of docs/plan/01_shell_and_ward_board.md. Build ward transfer, hospit
 - Build Closed: discharges, transfers by hospital, deaths and other.
 - Add photos to the card, kept in this browser and labelled fictional.
 - After discharge, lock the card for everyone, except for follow-up or post-operative notes and their images. Before discharge, show what is still missing.
+- Let a returning patient who needs a bed have a new card, linked to the old one.
 - Build the follow-up fields in part 5 of the [field list](15_data_fields.md).
 - Run the complete phase 1 test set.
 

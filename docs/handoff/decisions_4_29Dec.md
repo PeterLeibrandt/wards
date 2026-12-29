@@ -6,7 +6,7 @@
 
 - It must collect detailed orthopaedic data at every stage: admission, ward stay, before, during and after the operation, and follow-up. This is for later study of fracture types as well as for running the unit.
 - Nothing recorded by the original prototype may be lost. The complete list is in [15_data_fields.md](../plan/15_data_fields.md).
-- Every clinical field is visible on the form. Only initials, sex, age, ward and arrival time stop a card from being saved. The rest can be completed while the patient is admitted.
+- Every clinical field is visible on the form. Only initials, sex, age, ward and arrival time stop a card from being saved. (The screen specification asks for more. See the [specification check](../plan/16_spec_check.md).) The rest can be completed while the patient is admitted.
 
 ## Editing and discharge
 

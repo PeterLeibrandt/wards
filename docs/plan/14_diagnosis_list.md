@@ -8,7 +8,7 @@ Every field is optional. Every list ends with "Other", which needs text.
 
 | Region | Bone and part | AO/OTA | Common names offered | Report group (proposed) |
 | --- | --- | --- | --- | --- |
-| Shoulder | Clavicle | 15 | Medial, shaft, lateral | Minor long bones |
+| Shoulder | Clavicle | 15 | Medial, shaft, lateral | Other |
 | | Scapula | 14 | Body, neck, glenoid | Other |
 | Arm | Humerus, proximal | 11 | Surgical neck, tuberosity, head | Major long bones |
 | | Humerus, shaft | 12 | Shaft | Major long bones |
@@ -59,8 +59,8 @@ For most bone ends, AO/OTA type A is outside the joint, B is partly in the joint
 | After earlier treatment | Non-union, malunion, failed implant, implant removal |
 | Other conditions | Diabetic foot, tumour or pathological fracture, clubfoot, slipped upper femoral epiphysis, Perthes, arthritis, degenerative spine |
 
-## Please check
+## Settled by the screen specification
 
-1. Are distal humerus fractures in adults "major long bones"?
-2. Does "ankles" include pilon fractures? I put pilon under major long bones.
-3. Should hand, foot, pelvis and spine stay under "Other", or have their own report lines?
+1. Distal humerus fractures from age 13 count as major long bones. At 12 or younger they count as supracondylar, and a doctor can change this.
+2. Ankles means malleolar fractures only. Pilon fractures count as major long bones.
+3. Clavicle, hand, foot, pelvis and spine count as Other.

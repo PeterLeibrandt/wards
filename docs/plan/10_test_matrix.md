@@ -60,6 +60,8 @@ October 2026 contains one cancelled operation with no reason, to test the comple
 | Full injury detail | J.J.: mid-shaft, open, Gustilo-Anderson II, separate injury date, transfer in | All saved, all optional, all editable while admitted | 1.4 |
 | After discharge | J.J.: note and image | Saved, everything else locked | 1.5, 5.3 |
 | All fields present | [Field list](15_data_fields.md), parts 1 to 5 | Every field is on its form and saved | 1.4, 1.5, 2.1, 5.3, 5.4 |
+| Second stay | J.J. returns and needs a bed | New card linked to the locked one | 1.5 |
+| Tasks | `Demo repeat X-ray` for A.A. | Added, then marked done with name and time | 1.4 |
 | Identity setting | Demo Jabu with the setting on, then off | Accepted, then hidden and refused | 1.4, 5.1 |
 | **Must refuse** | Full name as initials; a name not starting with Demo; Other without text; discharge before admission; editing after discharge, also by a super user | All refused | 1.4, 1.5 |
 

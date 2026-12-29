@@ -9,7 +9,7 @@ Ward Operations Dashboard. Written 28 December 2026. **Nothing here has been bui
 | Steps | **25** |
 | Step prompts to paste | **25** (one per step, exact text in the phase files) |
 | Review gates | **7** (one short approval message each) |
-| Claude Code's working time | **about 11.5 to 16 hours** |
+| Claude Code's working time | **about 12 to 16.5 hours** |
 | Peter's time | **about 13 to 18 hours** |
 
 These are estimates. They leave out waiting for accounts, decisions or approvals, and any new requests. Peter's hours are mostly testing.
@@ -17,14 +17,14 @@ These are estimates. They leave out waiting for accounts, decisions or approvals
 | Phase | What you can click at the end | Steps | Claude Code | Peter |
 | --- | --- | --- | --- | --- |
 | [1. App frame and ward board](01_shell_and_ward_board.md) | Ward board, admission, transfer, discharge | 5 | 2.5 to 3.5 h | 2.5 to 3.5 h |
-| [2. Theatre, images and calls](02_theatre_images_calls.md) | Operations, images, shared calls, handover | 3 | 1.5 to 2 h | 2 to 3 h |
+| [2. Theatre, images and calls](02_theatre_images_calls.md) | Operations, images, shared calls, handover | 3 | 2 to 2.5 h | 2 to 3 h |
 | [3. Clinic, outreach and stock](03_clinic_outreach_stock.md) | The other working dashboards | 3 | 1.5 to 2 h | 1.5 to 2 h |
 | [4. Reports, forms and roles](04_reports_roles_sync.md) | The whole prototype, on fictional data | 3 | 2 to 2.5 h | 2.5 to 3 h |
 | [5. Database, sign-in, wards, theatre](05_database_security_wards_theatre.md) | Shared use from several devices | 4 | 2 to 3 h | 1.5 to 2.5 h |
 | [6. Other dashboards on the real system](06_calls_clinic_stock_reports_live.md) | Everything on the real database | 4 | 1 to 1.5 h | 1.5 to 2 h |
 | [7. Safety checks and demo](07_hardening_and_demo.md) | The rehearsed February demo | 3 | 1 to 1.5 h | 1.5 to 2 h |
 
-Other files: [test matrix](10_test_matrix.md), [connections between dashboards](11_sync_matrix.md), [roles](12_roles_matrix.md), [decisions](13_open_decisions.md), [diagnosis list](14_diagnosis_list.md), [everything the app records](15_data_fields.md).
+Other files: [test matrix](10_test_matrix.md), [connections between dashboards](11_sync_matrix.md), [roles](12_roles_matrix.md), [decisions](13_open_decisions.md), [diagnosis list](14_diagnosis_list.md), [everything the app records](15_data_fields.md), [specification check](16_spec_check.md).
 
 **Target dates** for a show-and-tell in the second week of February 2027 (from 8 February): Gate 4 by 22 January, Gate 6 by 1 February, then only fixes and rehearsal.
 
@@ -48,7 +48,7 @@ If February gets tight, Gate 4 is the safe fallback: every module can be shown o
 
 ## Standing rules for every step
 
-1. Read `CLAUDE.md`, the decisions documents and this plan first. The newest decisions win over older documents. Screens must look and behave like the prototype unless a decision says otherwise.
+1. Read `CLAUDE.md`, the [screen specification](../handoff/SCREEN_SPEC.md), the [specification check](16_spec_check.md), the decisions documents and this plan first. The specification check says which document wins. Run the specification's tests for each screen. Screens must look and behave like the prototype unless a decision says otherwise.
 2. Use fictional data only. Never copy anything from `docs/handoff/reference/` except the column layout of the forms.
 3. Work on `build/wards-v2`. Never change `main`, spend money or delete data without Peter's yes.
 4. Save one commit per step with the message given in the plan, push it, and report the message.
@@ -91,7 +91,7 @@ The handoff ledger describes only Sprint 1, but the repository already goes furt
 | Topic | Plan |
 | --- | --- |
 | Allowed | JPG, PNG, WebP, up to 10 MB before shrinking. HEIC from iPhones is converted where the browser can; otherwise a clear message appears. |
-| Shrinking | On the phone, before upload: at most 2000 pixels on the long side, plus a small preview. This saves mobile data. |
+| Shrinking | On the phone, before upload: at most 1600 pixels on the long side, plus a small preview. This saves mobile data. |
 | Privacy | Location and camera details are removed on the phone and again on the server. A warning about faces, tattoos, name bands and names on X-rays appears before each upload. The app cannot reliably detect these itself. |
 | Storage | Private storage outside the database. For the fictional demo, Cloudflare R2 is the cheapest suitable option found: 10 GB free, then $0.015 per GB a month. It has no African storage location, so it is not proposed for real patients. |
 | Access | Only approved doctors of that department in that hospital, through links that expire within minutes. Nurses never. |

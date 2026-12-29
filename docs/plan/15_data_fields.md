@@ -6,21 +6,21 @@ This list was made by reading the original prototype field by field. Nothing in 
 - **N** = added by Peter's later decisions
 - **S** = my suggestion. Peter can strike it out.
 
-All fields are visible. Only the five marked **needed** stop a card from being saved. Every "Other" needs text.
+Only the fields marked **needed** stop a card from being saved. Ward, date, time and doctor are filled in already. Every "Other" needs text.
 
 ## 1. Admission
 
 | Group | Fields |
 | --- | --- |
-| Patient | Initials (**needed**) P, sex (**needed**) P, age (**needed**) P, X-ray numbers or "No X-ray" P, hospital file number P |
-| Arrival | Ward (**needed**) P, arrival time (**needed**) P, admission date P, on-call date P, admitting doctor N, emergency or not P |
-| Came from | Casualty or transfer in P, which hospital P, another main department N |
+| Patient | Initials (**needed**) P, sex (**needed**) P, age (**needed**) P, X-ray numbers or "No X-ray" (**needed**) P, hospital file number P |
+| Arrival | Ward (**needed**) P, admission date (**needed**) P, admission time (**needed**) N, arrival time P, on-call date P, admitting doctor (**needed**) N, reason for admission (**needed**) N, current location (**needed**) N, emergency or not P |
+| Came from (**needed**) | Casualty, orthopaedic clinic, other hospital, other ward or department, elective N, which hospital or ward P, another main department N |
 | Injury | Injury date, separate from admission P, days from injury to admission P, mechanism P, polytrauma P, more than one injury N, time of injury S |
 | Diagnosis | Fracture, soft tissue or other P, bone or region P, side P, proximal, shaft or distal P, diagnosis note P |
-| Fracture detail | Open or closed P, Gustilo-Anderson grade P, in or outside the joint N, AO/OTA code N, shaft pattern S, Salter-Harris for children S, displaced or not S |
+| Fracture detail | Open or closed P, Gustilo-Anderson grade P, in or outside the joint N, AO/OTA code or "not classifiable", with who classified it and when N, shaft pattern S, Salter-Harris for children S, displaced or not S |
 | Limb and soft tissue | Nerve injury S, blood vessel injury S, compartment syndrome S |
 | Open fractures | Time of first antibiotic S, time of first washout S |
-| Health background | HIV, diabetes, other illnesses, smoking, blood thinners S |
+| Health background (closed "Study details" section) | HIV, diabetes, other illnesses, smoking, blood thinners S |
 | First treatment | Splint, plaster, traction or external fixator S |
 | Notes and images | Clinical summary P, X-rays and photos P |
 | More options | Name, ID number, birth date, address, contact, next of kin. Invented in the demo, hidden for real use N |
@@ -32,6 +32,7 @@ All fields are visible. Only the five marked **needed** stop a card from being s
 | Place | Ward and cubicle P, moves between wards P |
 | Waiting | Awaiting surgery P, waiting since P, proposed date P, reason for delay P |
 | Notes | Consultation and progress notes N, wound updates P, photos and documents P |
+| Tasks | Task, person, due date, done or dropped N |
 | Planning | Planned procedure P, urgency P, ASA grade P, consent taken S, ready for theatre S |
 | Complications on the ward | Pressure sore, clot, infection, other S |
 
@@ -61,8 +62,8 @@ All fields are visible. Only the five marked **needed** stop a card from being s
 | Group | Fields |
 | --- | --- |
 | Booking | Clinic, date, new or review, reason, overbooking reason, attended or not P |
-| Follow-up note | Free text and images N |
-| Follow-up detail | Weeks since operation, wound, infection, X-ray healing, movement, weight-bearing, further surgery needed S |
+| Follow-up note | Free text and images N, infection, return to theatre, complications N |
+| Follow-up detail | Weeks since operation, wound, X-ray healing, movement, weight-bearing, further surgery needed S |
 
 ## 6. Calls, outreach and stock
 

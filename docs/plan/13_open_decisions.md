@@ -6,6 +6,7 @@ Peter answered all 19 questions on 28 December 2026. The full answers, including
 
 | By | What |
 | --- | --- |
+| Before step 1.4 | Agreement on part 2 of the [specification check](16_spec_check.md) |
 | Gate 1 | Corrections to the [diagnosis list](14_diagnosis_list.md) and the [field list](15_data_fields.md) |
 | 15 January 2027 | The exact day of the show-and-tell, and who attends |
 | Before real patients | Signed approval, identity fields hidden, a local server, and a private repository |

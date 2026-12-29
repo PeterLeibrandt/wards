@@ -19,6 +19,8 @@ Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, com
 ### What Claude Code will do
 
 - Build every field in part 3 of the [field list](15_data_fields.md).
+- Build the Theatre tab: bookings by date, with filters for status and ward.
+- After completion, lock status, times and surgeons for doctors. Missing details can be added until discharge.
 - Build booking and completion with a lead surgeon, any number of assistants, several procedures and linked injuries.
 - Require only start, finish and lead surgeon to complete. Allow a finish on the next day.
 - Ask "Does the patient still need surgery?" on cancellation.
@@ -78,7 +80,7 @@ Do step 2.2 of docs/plan/02_theatre_images_calls.md. Build images on the operati
 ### What Claude Code will do
 
 - Accept JPG, PNG and WebP photos, up to 10 MB before shrinking. iPhone HEIC photos get a clear message if the browser cannot convert them.
-- Shrink to at most 2000 pixels on the long side and make a small preview.
+- Allow at most 10 images per operation. Shrink to at most 1600 pixels on the long side and make a small preview.
 - Re-save the picture so location and camera details are removed.
 - Warn before adding: no faces, tattoos, name bands, or names on X-rays.
 - Tag each image as photo, X-ray or fluoroscopy, and before, during or after.

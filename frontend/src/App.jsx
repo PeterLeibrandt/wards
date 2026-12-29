@@ -1,62 +1,61 @@
-import { useEffect, useState } from "react";
-import StaffAccess from "./StaffAccess";
+import { useState } from "react";
+import { C } from "./ui/colours.js";
+import { FictionalBanner } from "./ui/FictionalBanner.jsx";
+import { Badge } from "./ui/Badge.jsx";
+import { Button, SmallButton, TabButton } from "./ui/Buttons.jsx";
+import { ButtonChoice, ChoiceField, TextField } from "./ui/Fields.jsx";
+import { WarningPopup } from "./ui/Popup.jsx";
 
-async function checkEndpoint(path, signal) {
-  const response = await fetch(path, { signal });
-  return { ok: response.ok, data: await response.json() };
-}
+const panel = { background: C.panel, border: `1px solid ${C.border}`, borderRadius: 10, padding: 14, marginBottom: 14 };
+const heading = { fontSize: 15, fontWeight: 700, margin: "0 0 12px" };
 
+const EXAMPLES = {
+  important: { title: "Example: move to another ward", details: [["From", "Ward A"], ["To", "Ward B"]] },
+  final: { title: "Example: operation done", details: [["Start", "08:15"], ["Finish", "09:40"]] },
+};
+
+// Step 1.1 shows the shared look only. Step 1.3 replaces this page with the tabs.
 export default function App() {
-  const [status, setStatus] = useState({ api: "Checking…", database: "Checking…" });
-  const [checking, setChecking] = useState(true);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setChecking(true);
-    setStatus({ api: "Checking…", database: "Checking…" });
-    async function check() {
-      try {
-        const api = await checkEndpoint("/api/v1/health", controller.signal);
-        const ready = await checkEndpoint("/api/v1/ready", controller.signal);
-        setStatus({
-          api: api.ok && api.data.status === "ok" ? "Connected" : "Unavailable",
-          database: ready.ok && ready.data.status === "ready" ? "Connected" : (ready.data.database === "not_configured" ? "Not configured" : "Unavailable"),
-        });
-      } catch (error) {
-        if (!controller.signal.aborted) setStatus({ api: "Unavailable", database: "Not checked" });
-      } finally {
-        if (!controller.signal.aborted) setChecking(false);
-      }
-    }
-    check();
-    return () => controller.abort();
-  }, [attempt]);
+  const [side, setSide] = useState("");
+  const [reason, setReason] = useState("");
+  const [reasonText, setReasonText] = useState("");
+  const [note, setNote] = useState("");
+  const [warning, setWarning] = useState(null);
+  const [result, setResult] = useState("");
 
   return (
     <>
-    <div className="dev-banner" role="note">
-      <strong>This system is under development.</strong> Use fictional data only. Never enter real patient information.
-    </div>
-    <main className="shell">
-      <header><span className="eyebrow">THEMBA HOSPITAL · ORTHOPAEDICS</span><span className="badge">DEVELOPMENT</span></header>
-      <section className="hero">
-        <p className="eyebrow">STAFF PORTAL</p>
-        <h1>Ward Operations<br />Dashboard</h1>
-        <p>Manage admissions, placements and inpatient notes at the fictional demonstration hospital.</p>
-      </section>
-      <div className="columns">
-      <StaffAccess />
-      <section className="panel" aria-label="System connection status" aria-live="polite">
-        <h2>System status</h2>
-        <div className="row"><span>React frontend</span><strong className="good">Running</strong></div>
-        <div className="row"><span>FastAPI backend</span><strong className={status.api === "Connected" ? "good" : ""}>{status.api}</strong></div>
-        <div className="row"><span>PostgreSQL</span><strong className={status.database === "Connected" ? "good" : ""}>{status.database}</strong></div>
-        <button onClick={() => setAttempt(value => value + 1)} disabled={checking}>{checking ? "Checking…" : "Check connection"}</button>
-      </section>
-      </div>
-      <footer>Demonstration only · Never enter real patient information.</footer>
-    </main>
+      <FictionalBanner />
+      <main style={{ maxWidth: 760, margin: "0 auto", padding: "18px 14px" }}>
+        <div style={{ fontSize: 12, fontWeight: 600, color: C.sub }}>Themba Hospital · Orthopaedic Department</div>
+        <h1 style={{ fontSize: 22, margin: "4px 0 6px" }}>Ward Operations Dashboard</h1>
+        <p style={{ fontSize: 14, color: C.sub, margin: "0 0 16px" }}>The new version is being built. This page shows how buttons, forms and warnings will look. Nothing here is saved.</p>
+
+        <section style={panel} aria-labelledby="buttons">
+          <h2 id="buttons" style={heading}>Buttons and labels</h2>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}><TabButton active>Chosen tab</TabButton><TabButton>Other tab</TabButton><SmallButton>Small button</SmallButton></div>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            <Badge>Under care</Badge><Badge tone="amber">Awaiting operation</Badge><Badge tone="blue">Booked for theatre</Badge><Badge tone="green">Post-op</Badge><Badge tone="red">Emergency</Badge><Badge tone="purple">Paediatric</Badge>
+          </div>
+        </section>
+
+        <section style={panel} aria-labelledby="form">
+          <h2 id="form" style={heading}>Form</h2>
+          <ButtonChoice label="Side" value={side} onChange={setSide} options={["Left", "Right", "Both"]} />
+          <ChoiceField label="Reason" needed value={reason} onChange={setReason} options={["No theatre time", "Awaiting implant", "Other"]} otherText={reasonText} onOtherText={setReasonText} />
+          <TextField label="Note" lines={3} value={note} onChange={setNote} />
+        </section>
+
+        <section style={panel} aria-labelledby="warnings">
+          <h2 id="warnings" style={heading}>Warnings before a decision</h2>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <Button onClick={() => setWarning("important")}>Important decision</Button>
+            <Button look="danger" onClick={() => setWarning("final")}>Final decision</Button>
+          </div>
+          <p role="status" style={{ fontSize: 13, margin: "12px 0 0", minHeight: 18 }}>{result}</p>
+        </section>
+      </main>
+      {warning && <WarningPopup kind={warning} {...EXAMPLES[warning]} onBack={() => { setWarning(null); setResult("Nothing was changed."); }} onConfirm={() => { setWarning(null); setResult("Confirmed."); }} />}
     </>
   );
 }

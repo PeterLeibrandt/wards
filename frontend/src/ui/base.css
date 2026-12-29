@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #F5F7F8; color: #1B2530; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+button, input, select, textarea { font-family: inherit; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+:focus-visible { outline: 2px solid #3A6690; outline-offset: 2px; }
+
+/* iPhones zoom the page when a box with small text is tapped. */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+}

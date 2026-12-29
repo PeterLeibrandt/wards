@@ -72,8 +72,11 @@ October 2026 contains one cancelled operation with no reason, to test the comple
 | Book | A.A. tomorrow | Booked badge | 2.1 |
 | Complete past midnight | B.B. 23:30 to 01:15 | 1 hour 45 minutes | 2.1 |
 | Team, procedures, injuries | One lead, two assistants, two procedures | All kept and linked | 2.1 |
-| Cancel | A.A., yes and then no | Original wait kept, then ended | 2.1 |
-| Details added later | B.B., implant company | Saved, with who and when | 2.1 |
+| Cancel | A.A. | Stays in the ward, Awaiting, original wait kept, "Cancelled once", reason on activity list | 2.1 |
+| Stop awaiting | A.A., conservative management | Under care, wait ended, reason and plan kept | 2.1 |
+| Leave while awaiting | A fictional patient sent home to return | Reason needed, then listed under Waiting at home | 2.1 |
+| Warnings | Every final and important decision | Window appears; Go back changes nothing | 1.5, 2.1, 4.3 |
+| Unfinished operation form | B.B., saved then completed | Details kept, locked only after Operation done | 2.1 |
 | Unfinished booking | D.D. | Handed to the next call | 2.3 |
 | Images | Photo of a desk object | Preview, full view, tag, history | 2.2, 5.4 |
 | Location removal | Sample photo with GPS | No location after saving | 2.2, 5.4 |

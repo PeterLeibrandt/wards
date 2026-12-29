@@ -7,14 +7,14 @@ Each row is one place where something entered on one screen must appear on, or c
 | S01 | Admit a patient on the ward board | New card, stage and admission count | Ward board, backlog list, statistics | 1.4, 5.3 real |
 | S02 | Move a patient to a cubicle | Position and grouping | Ward board, backlog list | 1.4, 5.3 real |
 | S03 | Transfer to another ward | Leaves the old ward, enters the new one without a cubicle. The stay continues. | Both ward boards, transfers in and out, length of stay | 1.5, 4.1, 5.3 real |
-| S04 | Discharge a patient | Leaves the board, stay ends, optional follow-up booking | Closed section, statistics, clinic list | 1.5, 3.1, 5.3 real |
-| S05 | Hospital transfer, death or other closure | Leaves the board, waiting ends, open bookings must be settled | Closed section, theatre, backlog list, reports | 1.5, 4.1, 5.3 real |
+| S04 | Discharge a patient | Leaves the board, stay ends, optional follow-up booking. If awaiting, a reason is needed. | Closed section, statistics, clinic list, Waiting at home | 1.5, 3.1, 5.3 real |
+| S05 | Hospital transfer, death or other closure | Leaves the board, waiting ends with a reason, open bookings are cancelled | Closed section, theatre, backlog list, reports | 1.5, 4.1, 5.3 real |
 | S06 | Mark as awaiting an operation, with a reason or proposed date | Badge, waiting start, reason | Ward board, backlog list, waiting-time figures | 2.1, 5.4 real |
 | S07 | Book an operation | Stage, badge, proposed date, booking count | Ward board, theatre, backlog list, reports | 2.1, 5.4 real |
 | S08 | Mark an operation done | Stage becomes Post-op, waiting ends, operation counted by start month | Ward board, backlog list, surgeon's own activity, theatre and fracture reports | 2.1, 4.1, 5.4 real, 6.4 real |
-| S09 | Cancel, still needs surgery | Back to awaiting, with the original waiting date | Ward board, backlog list, cancellation rate | 2.1, 5.4 real |
-| S10 | Cancel, no longer needs surgery | Waiting ends, with a reason | Ward board, backlog list, fracture report | 2.1, 5.4 real |
-| S11 | Add procedure, implant or other details during or after the operation | Operation details and history | Operation record, patient card, reports | 2.1, 5.4 real |
+| S09 | Cancel a booking | Back to awaiting in the same ward, original waiting date, cancellation count, activity line | Ward board, backlog list, cancellation rate | 2.1, 5.4 real |
+| S10 | Stop awaiting | Waiting ends, with a reason and new plan | Ward board, backlog list, fracture report | 2.1, 5.4 real |
+| S11 | Save an unfinished operation form, or a super user's correction | Operation details and history | Operation record, patient card, reports | 2.1, 5.4 real |
 | S12 | Add, replace or delete an operation image | Picture and history change | Operation record, patient card, case report choice | 2.2, 5.4 real |
 | S13 | Admit a patient seen on a call | One new ward card, linked to the call, with an optional theatre booking | Calls, ward board, theatre, reports | 2.3, 6.1 real |
 | S14 | Discharge a patient seen on a call, with follow-up | Call outcome and one clinic booking | Calls, clinic list, reports | 2.3, 3.1, 6.1 real |

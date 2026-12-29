@@ -172,7 +172,7 @@ All tabs open, setup changes appear on the board, and items in use cannot be del
 ### Prompt to paste
 
 ```text
-Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage view and cubicle view with drag and 'Move to'), admission, editing and the diagnosis fields, matching the prototype and the decisions documents, above all docs/handoff/decisions_4_29Dec.md, then decisions_3. Record every admission and ward field in docs/plan/15_data_fields.md. Use docs/plan/14_diagnosis_list.md for the diagnosis choices.
+Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage view and cubicle view with drag and 'Move to'), admission, editing and the diagnosis fields, matching the prototype and the decisions documents, above all docs/handoff/decisions_5_29Dec.md, then decisions_4 and decisions_3. Record every admission and ward field in docs/plan/15_data_fields.md. Use docs/plan/14_diagnosis_list.md for the diagnosis choices.
 ```
 
 ### What Claude Code will do
@@ -181,6 +181,9 @@ Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage
 - Build every field in parts 1 and 2 of the [field list](15_data_fields.md), all visible, with a count of what is still missing on each card.
 - Build admission: initials, optional file and X-ray numbers, sex, age, arrival time, separate injury date, admitting doctor, and casualty or transfer in with the hospital.
 - Allow one or more injuries, with every optional detail in the diagnosis list, including Gustilo-Anderson and AO/OTA. All can be edited while the patient is admitted.
+- Follow the form order in [decisions_5](../handoff/decisions_5_29Dec.md): identifiers, injury, health background, plan. Name and surname sit beside the initials and follow the identity setting.
+- Build the four statuses, and the activity list on each card.
+- Build one shared warning window for final and important decisions. Cubicle moves get Undo.
 - Show the **More options** section at the bottom for identity details. It is open in the demo for invented data and has one setting that hides and locks it for real use.
 - Badge patients whose main department is another one, and count them as ours.
 - Flag a card with no file or X-ray number.
@@ -195,22 +198,22 @@ All of these must pass:
 - Unit tests for every required field and every "Other" box.
 - Browser tests for admit, edit, drag and Move to, with mouse and touch.
 - A test compares the forms with parts 1 and 2 of the field list and fails if a field is missing.
-- With the identity setting off, the section is hidden and the data layer refuses its values. Off is the default.
+- With the identity setting off, the section, name and surname are hidden and the data layer refuses their values. Off is the default.
 - Sync rows S01, S02 and S36 (ward board part).
 
 ### My test script
 
-- [ ] **1.** Admit `J.J.`, male, 25, X-ray `X-9001`, fracture, tibia shaft, left, to Ward 2.  
+- [ ] **1.** Admit `J.J.`, male, 25, X-ray `X-9001`, from Casualty, surgical management, now in the ward, fracture, tibia shaft, left, to Ward 2.  
   *Expected:* The card appears under Admissions, with the correct diagnosis.
 - [ ] **2.** Drag J.J. to Cubicle 1.  
   *Expected:* The card moves. After a page refresh it is still there.
 - [ ] **3.** On your phone, use **Move to** to choose Cubicle 2.  
   *Expected:* The card moves.
-- [ ] **4.** Admit `K.K.`, female, 12, with no file or X-ray number.  
+- [ ] **4.** Admit `K.K.`, female, 12, the same way, but tick **No X-ray** and leave the file number empty.  
   *Expected:* It saves with Paediatric and Missing identifier badges.
 - [ ] **5.** Open J.J. and add: mid-shaft, open, Gustilo-Anderson II, injured yesterday, transferred from Demo Site North.  
   *Expected:* All of it saves and shows on the card.
-- [ ] **6.** **Must not be allowed or appear.** Open **More options** and enter the name `John Smith`.  
+- [ ] **6.** **Must not be allowed or appear.** Enter the name `John Smith`.  
   *Expected:* It is refused: demo names must start with Demo. `Demo Jabu` is accepted.
 - [ ] **7.** **Must not be allowed or appear.** Admit someone with mechanism **Other** and no text.  
   *Expected:* Save is blocked and the missing box is named.
@@ -263,9 +266,9 @@ All of these must pass:
 ### My test script
 
 - [ ] **1.** Transfer J.J. to Chilli 1.  
-  *Expected:* J.J. is in Chilli 1 under Admissions, and no longer in Ward 2.
+  *Expected:* A window first shows J.J., from Ward 2 to Chilli 1, and asks if you are sure. After confirming, J.J. is in Chilli 1 under Admissions, and no longer in Ward 2.
 - [ ] **2.** Discharge J.J., ICU **No**.  
-  *Expected:* J.J. leaves the board and appears under Closed, Discharges.
+  *Expected:* A window warns that this is final. After confirming, J.J. leaves the board and appears under Closed, Discharges.
 - [ ] **3.** Open J.J. under Closed and add follow-up note `Demo wound clean` with a photo of a desk object.  
   *Expected:* Both are saved on the card.
 - [ ] **4.** **Must not be allowed or appear.** As Dr Bravo, then as Dr Alpha, try to change J.J.'s diagnosis after discharge.  

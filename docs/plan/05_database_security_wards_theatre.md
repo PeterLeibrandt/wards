@@ -184,7 +184,7 @@ Do step 5.4 of docs/plan/05_database_security_wards_theatre.md. Switch theatre a
 
 ### What Claude Code will do
 
-- Connect theatre and waiting-list screens.
+- Connect theatre and waiting-list screens. The backend itself enforces the status changes, required reasons and locks.
 - Store images outside the database in a private store, reached only through the backend.
 - Check the real file type and remove location details again on the server.
 - Give short-lived links only to doctors of that department in that hospital.

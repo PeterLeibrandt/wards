@@ -13,19 +13,21 @@ Work through the steps in order. Paste one prompt, wait for the report, then pas
 ### Prompt to paste
 
 ```text
-Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, completed operations, cancellation and the waiting list. There is no 'postponed'. Record every theatre field in docs/plan/15_data_fields.md. Where the prototype and docs/handoff/decisions_*.md differ, follow the newest decisions.
+Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, completed operations, cancellation and the waiting list. There is no 'postponed'. Follow the statuses, reasons and warnings in docs/handoff/decisions_5_29Dec.md. Record every theatre field in docs/plan/15_data_fields.md. Where the prototype and docs/handoff/decisions_*.md differ, follow the newest decisions.
 ```
 
 ### What Claude Code will do
 
 - Build every field in part 3 of the [field list](15_data_fields.md).
 - Build the Theatre tab: bookings by date, with filters for status and ward.
-- After completion, lock status, times and surgeons for doctors. Missing details can be added until discharge.
+- Lock the operation once it is confirmed done. Only a super user can correct it, with a reason, until discharge. The form can be saved unfinished before that.
 - Build booking and completion with a lead surgeon, any number of assistants, several procedures and linked injuries.
 - Require only start, finish and lead surgeon to complete. Allow a finish on the next day.
-- Ask "Does the patient still need surgery?" on cancellation.
+- On cancellation, keep the patient in the ward, return them to Awaiting operation with the original waiting date, and count the cancellation on the card.
+- Build "Stop awaiting" with a reason and new plan, and ask for a reason when someone leaves hospital while awaiting or booked.
+- Allow a further operation after Post-op, and a Waiting at home group.
 - Build the awaiting-operation flag, proposed date and delay reason.
-- Let the surgical team add procedure, implant and other details during and after the operation.
+- Let the surgical team add procedure, implant and other details until they confirm the operation as done. Images and post-operative notes can be added later.
 - Build setup for procedures, with a draft list to edit, implant companies and extra fields.
 
 ### Automated checks before reporting
@@ -33,21 +35,21 @@ Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, com
 All of these must pass:
 
 - Unit tests: finish after midnight, waiting time after a cancellation, every "Other" box.
-- Browser tests for all three booking outcomes: done, cancelled and awaiting.
+- Browser tests for every status change in decisions_5, with its reason, warning and activity line.
 - Sync rows S06, S07, S08, S09, S10, S11 and S29.
 
 ### My test script
 
 - [ ] **1.** Book A.A. for tomorrow, procedure `Tibial nail`.  
   *Expected:* The card shows Booked for theatre.
-- [ ] **2.** Mark B.B.'s operation done: start 23:30, finish 01:15, surgeon Dr Bravo, assistant Dr Charlie.  
-  *Expected:* It saves as 1 hour 45 minutes. B.B. moves to Post-op.
-- [ ] **3.** Open B.B.'s operation again and add implant company **Other**, `Demo Implants`.  
-  *Expected:* It is saved, and the history shows who added it.
-- [ ] **4.** Cancel A.A.'s booking: no theatre time, still needs surgery **Yes**.  
-  *Expected:* A.A. is awaiting again, with the original waiting date.
-- [ ] **5.** Book A.A. again, cancel, still needs surgery **No**, patient declined.  
-  *Expected:* A.A. leaves the waiting list.
+- [ ] **2.** Mark B.B.'s operation done: start 23:30, finish 01:15, surgeon Dr Bravo, assistant Dr Charlie, implant company **Other**, `Demo Implants`.  
+  *Expected:* A window warns that this is final. After confirming, it saves as 1 hour 45 minutes. B.B. moves to Post-op.
+- [ ] **3.** **Must not be allowed or appear.** As Dr Bravo, open B.B.'s operation again and change the implant.  
+  *Expected:* It is locked.
+- [ ] **4.** Cancel A.A.'s booking, reason **Time constraint**.  
+  *Expected:* A.A. stays in the same cubicle, is Awaiting operation with the original waiting date, and shows "Cancelled once". The activity list shows the reason.
+- [ ] **5.** Press **Stop awaiting** for A.A., reason **Changed to conservative management**, plan `Demo cast`.  
+  *Expected:* A.A. is Under care and leaves the waiting list. The reason and plan are on the activity list.
 - [ ] **6.** **Must not be allowed or appear.** Mark an operation done without a surgeon.  
   *Expected:* It is refused.
 - [ ] **7.** **Must not be allowed or appear.** Cancel with reason **Other** and no text.  
@@ -142,6 +144,7 @@ Do step 2.3 of docs/plan/02_theatre_images_calls.md. Build the shared call, join
 - Close at the last sign-off, or automatically at 10:00. After an automatic close, a notice on the super user's dashboard asks them to check and complete it. Before 10:00 they cannot. Reopening needs a reason.
 - Let the next call start from 08:00 even if the old one is open.
 - Build patients seen, discussions, expected arrivals, Patient arrived and Did not arrive.
+- Build the handover screen: injury date, mechanism, place, diagnosis, health background, status and tasks. Doctors only.
 - Hand over expected arrivals and unfinished operations to the next call.
 - Add a demo clock, so you can test 08:00 and 10:00 without waiting.
 

@@ -12,25 +12,26 @@ Only the fields marked **needed** stop a card from being saved. Ward, date, time
 
 | Group | Fields |
 | --- | --- |
-| Patient | Initials (**needed**) P, sex (**needed**) P, age (**needed**) P, X-ray numbers or "No X-ray" (**needed**) P, hospital file number P |
+| Patient | Initials (**needed**) P, name and surname (invented in the demo, hidden for real use) N, sex (**needed**) P, age or "Age unknown" (**needed**) P, X-ray numbers or "No X-ray" (**needed**) P, hospital file number P |
 | Arrival | Ward (**needed**) P, admission date (**needed**) P, admission time (**needed**) N, arrival time P, on-call date P, admitting doctor (**needed**) N, reason for admission (**needed**) N, current location (**needed**) N, emergency or not P |
 | Came from (**needed**) | Casualty, orthopaedic clinic, other hospital, other ward or department, elective N, which hospital or ward P, another main department N |
-| Injury | Injury date, separate from admission P, days from injury to admission P, mechanism P, polytrauma P, more than one injury N, time of injury S |
+| Injury | Injury date, separate from admission P, days from injury to admission P, mechanism P, polytrauma P, more than one injury N, place of the accident N, time of injury S |
 | Diagnosis | Fracture, soft tissue or other P, bone or region P, side P, proximal, shaft or distal P, diagnosis note P |
 | Fracture detail | Open or closed P, Gustilo-Anderson grade P, in or outside the joint N, AO/OTA code or "not classifiable", with who classified it and when N, shaft pattern S, Salter-Harris for children S, displaced or not S |
 | Limb and soft tissue | Nerve injury S, blood vessel injury S, compartment syndrome S |
 | Open fractures | Time of first antibiotic S, time of first washout S |
-| Health background (closed "Study details" section) | HIV, diabetes, other illnesses, smoking, blood thinners S |
+| Health background | HIV status, diabetes, other illnesses, smoking, blood thinners N |
 | First treatment | Splint, plaster, traction or external fixator S |
 | Notes and images | Clinical summary P, X-rays and photos P |
-| More options | Name, ID number, birth date, address, contact, next of kin. Invented in the demo, hidden for real use N |
+| More options | ID number, birth date, address, contact, next of kin. Invented in the demo, hidden for real use N |
 
 ## 2. Ward stay and before the operation
 
 | Group | Fields |
 | --- | --- |
 | Place | Ward and cubicle P, moves between wards P |
-| Waiting | Awaiting surgery P, waiting since P, proposed date P, reason for delay P |
+| Activity list | Every status change, with who, when and why N |
+| Waiting | Awaiting surgery P, reason and plan when waiting stops N, waiting since P, proposed date P, reason for delay P |
 | Notes | Consultation and progress notes N, wound updates P, photos and documents P |
 | Tasks | Task, person, due date, done or dropped N |
 | Planning | Planned procedure P, urgency P, ASA grade P, consent taken S, ready for theatre S |
@@ -41,7 +42,7 @@ Only the fields marked **needed** stop a card from being saved. Ward, date, time
 | Group | Fields |
 | --- | --- |
 | Booking | Date P, procedures P, surgeon P, supervising consultant P, elective or emergency P, notes P |
-| Cancelled | Reason from the 13 P, still needs surgery N |
+| Cancelled | Reason from the 13 P, number of cancellations N |
 | Times | Patient in room P, start P, finish P, theatre room P |
 | Team | Lead surgeon P, assistants N |
 | Anaesthesia | Type P, ASA P, antibiotic prophylaxis P |

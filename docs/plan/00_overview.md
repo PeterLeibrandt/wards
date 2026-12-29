@@ -1,6 +1,6 @@
 # Build plan: overview
 
-Ward Operations Dashboard. Written 28 December 2026. **Nothing here has been built yet.** Building starts only when Peter approves this plan. Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md).
+Ward Operations Dashboard. Written 28 December 2026. **Nothing here has been built yet.** Building starts only when Peter approves this plan. Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md) and [decisions_5](../handoff/decisions_5_29Dec.md).
 
 ## The plan in numbers
 
@@ -48,14 +48,15 @@ If February gets tight, Gate 4 is the safe fallback: every module can be shown o
 
 ## Standing rules for every step
 
-1. Read `CLAUDE.md`, the [screen specification](../handoff/SCREEN_SPEC.md), the [specification check](16_spec_check.md), the decisions documents and this plan first. The specification check says which document wins. Run the specification's tests for each screen. Screens must look and behave like the prototype unless a decision says otherwise.
+1. Read `CLAUDE.md`, the [screen specification](../handoff/SCREEN_SPEC.md), the [specification check](16_spec_check.md), the decisions documents and this plan first. The specification check says which document wins; decisions_5 is the newest. Run the specification's tests for each screen. Screens must look and behave like the prototype unless a decision says otherwise.
 2. Use fictional data only. Never copy anything from `docs/handoff/reference/` except the column layout of the forms.
 3. Work on `build/wards-v2`. Never change `main`, spend money or delete data without Peter's yes.
 4. Save one commit per step with the message given in the plan, push it, and report the message.
 5. Fix failing checks before reporting. Say plainly if something could not be tested.
 6. Report briefly: what was built, what was checked and the result, the link, and what Peter should do next.
 7. Leave the app working after every step. To undo a step, reverse its commit.
-8. The backend decides who can see and do what. Hiding a button is never the protection.
+8. Show the warning from [decisions_5](../handoff/decisions_5_29Dec.md) before every final or important decision.
+9. The backend decides who can see and do what. Hiding a button is never the protection.
 
 ## How it will be built
 
@@ -123,7 +124,7 @@ There are three layers. The backend checks approved membership on every request.
 | --- | --- |
 | Images disappear on refresh. | Stored in the browser first, then privately on the server. |
 | One free-text surgeon, one procedure, one diagnosis. | A surgeon from the list plus assistants, several procedures, several injuries. The forms will look slightly different. |
-| Cancelling an operation just returns the patient to care. | Asks whether surgery is still needed. |
+| Cancelling an operation just returns the patient to care. | The patient stays in the ward and goes back to Awaiting operation, with the cancellation counted. |
 | Totals-only historical calls. | Left out. |
 | Several call types and several open calls. | One continuous daily call. After 08:00 the old one stays open only to finish entries. |
 | Stocktake changes the balance at once. | Waits for approval. |

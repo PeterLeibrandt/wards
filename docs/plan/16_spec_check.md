@@ -2,7 +2,7 @@
 
 29 December 2026. [SCREEN_SPEC.md](../handoff/SCREEN_SPEC.md) gives the detail for every form. The Word and text versions have identical wording. Most of it agrees with the plan. This page lists only the differences.
 
-**Order when documents disagree:** this page, then decisions_4, decisions_3, the screen specification, decisions_2, decisions_1, the prototype. Part 2 is a proposal until Peter agrees.
+**Order when documents disagree:** [decisions_5](../handoff/decisions_5_29Dec.md), this page, decisions_4, decisions_3, the screen specification, decisions_2, decisions_1, the prototype. Peter answered part 2 on 29 December: agreed, except where a line says **Changed**.
 
 ## 1. Peter already answered these differently, so the later answer stays
 
@@ -31,12 +31,12 @@
 | 1 | 2: more fields are needed to save than the five we agreed | Follow the specification. Needed: initials, sex, age, ward, X-ray number or "No X-ray", admission date and time, source, received from, admitting doctor, reason for admission, current location. Ward, date, time and doctor are filled in already. | The arrival time becomes optional. Length of stay runs from the admission time. |
 | 2 | 2.1, 3.2: sex starts as Male, level as Proximal | Start both empty | If someone forgets to choose, the study data would be wrong and nobody would notice. |
 | 3 | 4.7: a returning patient is not admitted again | Clinic visits are follow-up notes, as written. If the patient truly needs a bed again, make a **new card linked to the old one**. | The old card is locked, so a second stay would have nowhere to go. |
-| 4 | 5.2: a completed operation cannot be edited by a doctor | Lock the status, times and surgeons. Doctors can still add missing details, such as the implant, until discharge. | You also said the surgical team adds details after the operation. |
-| 5 | 4.1: a cancelled operation returns the card to New admission | If the patient still needs surgery, the card goes to Awaiting procedure. If not, to New admission. | The patient is still waiting for an operation. |
+| 4 | 5.2: a completed operation cannot be edited by a doctor | **Changed:** fully locked for doctors once confirmed done, after a warning. | Details are collected before confirming. |
+| 5 | 4.1: a cancelled operation returns the card to New admission | **Changed:** the patient stays in the ward and goes back to Awaiting operation. Stopping the wait is a separate step with a reason. | The patient is still admitted and still waiting. |
 | 6 | 3.4: AO/OTA code must be two digits, a letter and a number | Accept the 2018 codes too, such as 2R3 for the distal radius. Offer it for every bone. Doctor-chosen, never compulsory. | The strict rule would refuse correct modern codes. |
 | 7 | 5.5: a Theatre tab | Add it. It lists bookings by date, status and ward. | The prototype has no such tab, although the specification describes one. |
 | 8 | 4.3: "keep the prototype's task list" | Build a small list: task, patient, person, due date, done or dropped, and who marked it. | The prototype has no task list. This follows FR-019 in Ben's requirements. |
-| 9 | 2: under a minute, not a full clinical assessment | Needed fields first. Other injury details below. My extra suggestions, such as HIV and smoking, in a closed "Study details" section. | It keeps admission quick and still collects detailed data. |
+| 9 | 2: under a minute, not a full clinical assessment | Needed fields first. Other injury details below. **Changed:** health background, such as HIV and smoking, is visible on the main form. | It is needed at handover. |
 | 10 | 2.6: refuse a second open admission | Refuse when a file or X-ray number and the initials match. Only warn when initials, sex and age match. | Different patients can share initials. |
 | 11 | 5.2: finish must be after start | Allow a finish on the next day | Operations can pass midnight (decisions_1). |
 

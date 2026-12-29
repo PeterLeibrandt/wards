@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { ChevronDown } from "lucide-react";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down.mjs";
 import { C } from "./colours.js";
 import { isOther, otherTextMissing } from "../rules/other.js";
 

@@ -1,0 +1,709 @@
+{
+  "patients": [
+    {
+      "id": "pat-aa",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "A.A.",
+      "sex": "M",
+      "age": 34,
+      "ageUnknown": false,
+      "fileNo": "26/90001",
+      "xrayNumbers": [
+        "X-1001"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-bb",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "B.B.",
+      "sex": "F",
+      "age": 67,
+      "ageUnknown": false,
+      "fileNo": "26/90002",
+      "xrayNumbers": [
+        "X-1002"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-cc",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "C.C.",
+      "sex": "M",
+      "age": 8,
+      "ageUnknown": false,
+      "fileNo": "26/90003",
+      "xrayNumbers": [
+        "X-1003"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-dd",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "D.D.",
+      "sex": "F",
+      "age": 12,
+      "ageUnknown": false,
+      "fileNo": "26/90004",
+      "xrayNumbers": [
+        "X-1004"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-ee",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "E.E.",
+      "sex": "M",
+      "age": 45,
+      "ageUnknown": false,
+      "fileNo": "",
+      "xrayNumbers": [],
+      "noXray": true
+    },
+    {
+      "id": "pat-hh",
+      "hospitalId": "hosp-b",
+      "departmentId": "dep-b",
+      "initials": "H.H.",
+      "sex": "F",
+      "age": 40,
+      "ageUnknown": false,
+      "fileNo": "26/90001",
+      "xrayNumbers": [
+        "X-1008"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-r1",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "J.A.",
+      "sex": "F",
+      "age": 4,
+      "ageUnknown": false,
+      "fileNo": "26/90101",
+      "xrayNumbers": [
+        "X-1101"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-r2",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "K.B.",
+      "sex": "M",
+      "age": 9,
+      "ageUnknown": false,
+      "fileNo": "26/90102",
+      "xrayNumbers": [
+        "X-1102"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-r3",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "L.C.",
+      "sex": "F",
+      "age": 58,
+      "ageUnknown": false,
+      "fileNo": "26/90103",
+      "xrayNumbers": [
+        "X-1103"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-r4",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "M.D.",
+      "sex": "M",
+      "age": 27,
+      "ageUnknown": false,
+      "fileNo": "26/90104",
+      "xrayNumbers": [
+        "X-1104"
+      ],
+      "noXray": false
+    },
+    {
+      "id": "pat-r5",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "initials": "N.E.",
+      "sex": "M",
+      "age": 39,
+      "ageUnknown": false,
+      "fileNo": "26/90105",
+      "xrayNumbers": [
+        "X-1105"
+      ],
+      "noXray": false
+    }
+  ],
+  "admissions": [
+    {
+      "id": "adm-aa",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-aa",
+      "caseNo": 1,
+      "admittedAt": "{today-4} 14:20",
+      "arrivedAt": null,
+      "admittedBy": "staff-bravo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": true,
+      "polytrauma": false,
+      "injuryDate": "{today-5}",
+      "mechanism": "Motor vehicle accident: pedestrian",
+      "placeOfAccident": "Road",
+      "injuries": [
+        {
+          "id": "inj-aa-1",
+          "category": "Fracture",
+          "bone": "Tibia",
+          "part": "Shaft",
+          "side": "Left",
+          "skin": "Closed"
+        }
+      ],
+      "health": {
+        "hiv": "Negative",
+        "diabetes": "No",
+        "smoking": "Yes",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "Demo: closed injury, pulses present.",
+      "status": "Awaiting operation",
+      "awaitingSince": "{today-4} 15:00",
+      "plannedProcedure": "Tibial nail",
+      "proposedDate": null,
+      "delayReason": "No theatre time",
+      "cancellations": 0,
+      "closedAt": null,
+      "outcome": null,
+      "icu": null,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-bb",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-bb",
+      "caseNo": 2,
+      "admittedAt": "{today-3} 10:15",
+      "arrivedAt": null,
+      "admittedBy": "staff-bravo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": true,
+      "polytrauma": false,
+      "injuryDate": "{today-3}",
+      "mechanism": "Fall from standing",
+      "placeOfAccident": "Home",
+      "injuries": [
+        {
+          "id": "inj-bb-1",
+          "category": "Fracture",
+          "bone": "Femur",
+          "part": "Proximal",
+          "side": "Right",
+          "skin": "Closed"
+        }
+      ],
+      "health": {
+        "hiv": "Negative",
+        "diabetes": "Yes",
+        "smoking": "No",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": "Demo: high blood pressure"
+      },
+      "summary": "",
+      "status": "Booked for theatre",
+      "awaitingSince": "{today-3} 11:00",
+      "plannedProcedure": "Hip fracture fixation",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 0,
+      "closedAt": null,
+      "outcome": null,
+      "icu": null,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-cc",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-cc",
+      "caseNo": 3,
+      "admittedAt": "{today-3} 16:40",
+      "arrivedAt": null,
+      "admittedBy": "staff-charlie",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": true,
+      "polytrauma": false,
+      "injuryDate": "{today-3}",
+      "mechanism": "Fall from a height",
+      "placeOfAccident": "School",
+      "injuries": [
+        {
+          "id": "inj-cc-1",
+          "category": "Fracture",
+          "bone": "Humerus",
+          "part": "Distal",
+          "side": "Left",
+          "skin": "Closed",
+          "name": "Supracondylar"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Post-op",
+      "awaitingSince": null,
+      "plannedProcedure": "",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 0,
+      "closedAt": null,
+      "outcome": null,
+      "icu": null,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-dd",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-dd",
+      "caseNo": 4,
+      "admittedAt": "{today-1} 12:30",
+      "arrivedAt": null,
+      "admittedBy": "staff-bravo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": false,
+      "polytrauma": false,
+      "injuryDate": "{today-1}",
+      "mechanism": "Sport",
+      "placeOfAccident": "Sports field",
+      "injuries": [
+        {
+          "id": "inj-dd-1",
+          "category": "Fracture",
+          "bone": "Radius",
+          "part": "Shaft",
+          "side": "Right",
+          "skin": "Closed"
+        },
+        {
+          "id": "inj-dd-2",
+          "category": "Fracture",
+          "bone": "Ulna",
+          "part": "Shaft",
+          "side": "Right",
+          "skin": "Closed"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Booked for theatre",
+      "awaitingSince": "{today-1} 13:00",
+      "plannedProcedure": "Forearm plating",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 0,
+      "closedAt": null,
+      "outcome": null,
+      "icu": null,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-ee",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-ee",
+      "caseNo": 5,
+      "admittedAt": "{today-1} 18:05",
+      "arrivedAt": null,
+      "admittedBy": "staff-charlie",
+      "source": "Other ward or department",
+      "receivedFromId": null,
+      "reason": "Conservative management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "General Surgery",
+      "emergency": false,
+      "polytrauma": false,
+      "injuryDate": "{today-2}",
+      "mechanism": "Fall from standing",
+      "placeOfAccident": "Public place",
+      "injuries": [
+        {
+          "id": "inj-ee-1",
+          "category": "Fracture",
+          "bone": "Ankle",
+          "part": "Malleolar",
+          "side": "Right",
+          "skin": "Closed"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Under care",
+      "awaitingSince": null,
+      "plannedProcedure": "",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 0,
+      "closedAt": null,
+      "outcome": null,
+      "icu": null,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-hh",
+      "hospitalId": "hosp-b",
+      "departmentId": "dep-b",
+      "patientId": "pat-hh",
+      "caseNo": 1,
+      "admittedAt": "{today-2} 09:00",
+      "arrivedAt": null,
+      "admittedBy": "staff-echo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": false,
+      "polytrauma": false,
+      "injuryDate": "{today-2}",
+      "mechanism": "Fall from standing",
+      "placeOfAccident": "Home",
+      "injuries": [
+        {
+          "id": "inj-hh-1",
+          "category": "Fracture",
+          "bone": "Radius",
+          "part": "Distal",
+          "side": "Left",
+          "skin": "Closed"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Under care",
+      "awaitingSince": null,
+      "plannedProcedure": "",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 0,
+      "closedAt": null,
+      "outcome": null,
+      "icu": null,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-r1",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-r1",
+      "caseNo": 6,
+      "admittedAt": "2026-09-03 10:00",
+      "arrivedAt": null,
+      "admittedBy": "staff-bravo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Pain control or observation",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": false,
+      "polytrauma": false,
+      "injuryDate": "2026-09-03",
+      "mechanism": "Fall from a height",
+      "placeOfAccident": "Home",
+      "injuries": [
+        {
+          "id": "inj-r1-1",
+          "category": "Fracture",
+          "bone": "Clavicle",
+          "part": "Shaft",
+          "side": "Left",
+          "skin": "Closed"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Under care",
+      "awaitingSince": null,
+      "plannedProcedure": "",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 0,
+      "closedAt": "2026-09-04 06:00",
+      "outcome": {
+        "type": "Discharged"
+      },
+      "icu": false,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-r2",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-r2",
+      "caseNo": 7,
+      "admittedAt": "2026-09-08 08:00",
+      "arrivedAt": null,
+      "admittedBy": "staff-bravo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": false,
+      "polytrauma": false,
+      "injuryDate": "2026-09-07",
+      "mechanism": "Fall from a height",
+      "placeOfAccident": "School",
+      "injuries": [
+        {
+          "id": "inj-r2-1",
+          "category": "Fracture",
+          "bone": "Humerus",
+          "part": "Distal",
+          "side": "Right",
+          "skin": "Closed",
+          "name": "Supracondylar"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Post-op",
+      "awaitingSince": "2026-09-08 08:30",
+      "plannedProcedure": "",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 1,
+      "closedAt": "2026-09-13 08:00",
+      "outcome": {
+        "type": "Discharged"
+      },
+      "icu": false,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-r3",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-r3",
+      "caseNo": 8,
+      "admittedAt": "2026-09-21 09:00",
+      "arrivedAt": null,
+      "admittedBy": "staff-bravo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": false,
+      "polytrauma": false,
+      "injuryDate": "2026-09-20",
+      "mechanism": "Fall from standing",
+      "placeOfAccident": "Home",
+      "injuries": [
+        {
+          "id": "inj-r3-1",
+          "category": "Fracture",
+          "bone": "Ankle",
+          "part": "Malleolar",
+          "side": "Left",
+          "skin": "Closed"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Awaiting operation",
+      "awaitingSince": "2026-09-21 10:00",
+      "plannedProcedure": "Ankle fixation",
+      "proposedDate": null,
+      "delayReason": "Soft tissue not ready",
+      "cancellations": 1,
+      "closedAt": "2026-09-23 11:00",
+      "outcome": {
+        "type": "Discharged"
+      },
+      "icu": false,
+      "leftWhileAwaitingReason": "Sent home to return for the operation"
+    },
+    {
+      "id": "adm-r4",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-r4",
+      "caseNo": 9,
+      "admittedAt": "2026-09-15 09:00",
+      "arrivedAt": null,
+      "admittedBy": "staff-bravo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": true,
+      "polytrauma": false,
+      "injuryDate": "2026-09-15",
+      "mechanism": "Motor vehicle accident: motorcycle",
+      "placeOfAccident": "Road",
+      "injuries": [
+        {
+          "id": "inj-r4-1",
+          "category": "Fracture",
+          "bone": "Tibia",
+          "part": "Shaft",
+          "side": "Right",
+          "skin": "Open",
+          "gustilo": "IIIA"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Post-op",
+      "awaitingSince": "2026-09-15 09:30",
+      "plannedProcedure": "",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 1,
+      "closedAt": "2026-09-25 09:00",
+      "outcome": {
+        "type": "Discharged"
+      },
+      "icu": false,
+      "leftWhileAwaitingReason": null
+    },
+    {
+      "id": "adm-r5",
+      "hospitalId": "hosp-a",
+      "departmentId": "dep-a",
+      "patientId": "pat-r5",
+      "caseNo": 10,
+      "admittedAt": "2026-10-05 09:00",
+      "arrivedAt": null,
+      "admittedBy": "staff-bravo",
+      "source": "Casualty",
+      "receivedFromId": null,
+      "reason": "Surgical management",
+      "location": "Orthopaedic ward",
+      "primaryDiscipline": "Orthopaedics",
+      "emergency": false,
+      "polytrauma": false,
+      "injuryDate": "2026-10-04",
+      "mechanism": "Gunshot wound",
+      "placeOfAccident": "Public place",
+      "injuries": [
+        {
+          "id": "inj-r5-1",
+          "category": "Fracture",
+          "bone": "Femur",
+          "part": "Shaft",
+          "side": "Left",
+          "skin": "Open",
+          "gustilo": "Not graded"
+        }
+      ],
+      "health": {
+        "hiv": "Not recorded",
+        "diabetes": "Not recorded",
+        "smoking": "Not recorded",
+        "bloodThinners": "Not recorded",
+        "otherIllnesses": ""
+      },
+      "summary": "",
+      "status": "Under care",
+      "awaitingSince": null,
+      "plannedProcedure": "",
+      "proposedDate": null,
+      "delayReason": "",
+      "cancellations": 1,
+      "closedAt": "2026-10-09 09:00",
+      "outcome": {
+        "type": "Transferred out",
+        "hospitalId": "site-south"
+      },
+      "icu": false,
+      "leftWhileAwaitingReason": null
+    }
+  ]
+}

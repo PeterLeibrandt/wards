@@ -49,7 +49,7 @@ If February gets tight, Gate 4 is the safe fallback: every module can be shown o
 1. Read `CLAUDE.md`, the [screen specification](../handoff/SCREEN_SPEC.md), the [specification check](16_spec_check.md), the decisions documents and this plan first. The specification check says which document wins; [decisions_6](../handoff/decisions_6_29Dec.md) is the newest. Run the specification's tests for each screen. Screens must look and behave like the prototype unless a decision says otherwise.
 2. Use fictional data only. Never copy anything from `docs/handoff/reference/` except the column layout of the forms.
 3. Build each step on its own branch. When its checks pass, merge it into `main` and confirm that Render deployed it. Never spend money or delete data without Peter's yes.
-4. Save one commit per step with the message given in the plan, push it, and report the message.
+4. Update [STATUS.md](../STATUS.md) at the end of every step, in the same commit. Save one commit per step with the message given in the plan, push it, and report the message.
 5. Fix failing checks before reporting. Say plainly if something could not be tested.
 6. Report briefly: what was built, what was checked and the result, the link, and what Peter should do next.
 7. Leave the app working after every step. To undo a step, reverse its commit.

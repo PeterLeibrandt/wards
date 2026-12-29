@@ -5,6 +5,7 @@ import { Badge } from "./ui/Badge.jsx";
 import { Button, SmallButton, TabButton } from "./ui/Buttons.jsx";
 import { ButtonChoice, ChoiceField, TextField } from "./ui/Fields.jsx";
 import { WarningPopup } from "./ui/Popup.jsx";
+import { DemoData } from "./screens/DemoData.jsx";
 
 const panel = { background: C.panel, border: `1px solid ${C.border}`, borderRadius: 10, padding: 14, marginBottom: 14 };
 const heading = { fontSize: 15, fontWeight: 700, margin: "0 0 12px" };
@@ -14,7 +15,7 @@ const EXAMPLES = {
   final: { title: "Example: operation done", details: [["Start", "08:15"], ["Finish", "09:40"]] },
 };
 
-// Step 1.1 shows the shared look only. Step 1.3 replaces this page with the tabs.
+// Steps 1.1 and 1.2: the shared look and the fictional data. Step 1.3 replaces this page with the tabs.
 export default function App() {
   const [side, setSide] = useState("");
   const [reason, setReason] = useState("");
@@ -29,7 +30,9 @@ export default function App() {
       <main style={{ maxWidth: 760, margin: "0 auto", padding: "18px 14px" }}>
         <div style={{ fontSize: 12, fontWeight: 600, color: C.sub }}>Themba Hospital · Orthopaedic Department</div>
         <h1 style={{ fontSize: 22, margin: "4px 0 6px" }}>Ward Operations Dashboard</h1>
-        <p style={{ fontSize: 14, color: C.sub, margin: "0 0 16px" }}>The new version is being built. This page shows how buttons, forms and warnings will look. Nothing here is saved.</p>
+        <p style={{ fontSize: 14, color: C.sub, margin: "0 0 16px" }}>The new version is being built. This page shows the fictional patients, and how buttons, forms and warnings will look.</p>
+
+        <DemoData />
 
         <section style={panel} aria-labelledby="buttons">
           <h2 id="buttons" style={heading}>Buttons and labels</h2>
@@ -52,7 +55,7 @@ export default function App() {
             <Button onClick={() => setWarning("important")}>Important decision</Button>
             <Button look="danger" onClick={() => setWarning("final")}>Final decision</Button>
           </div>
-          <p role="status" style={{ fontSize: 13, margin: "12px 0 0", minHeight: 18 }}>{result}</p>
+          <p role="status" aria-label="Example decision" style={{ fontSize: 13, margin: "12px 0 0", minHeight: 18 }}>{result}</p>
         </section>
       </main>
       {warning && <WarningPopup kind={warning} {...EXAMPLES[warning]} onBack={() => { setWarning(null); setResult("Nothing was changed."); }} onConfirm={() => { setWarning(null); setResult("Confirmed."); }} />}

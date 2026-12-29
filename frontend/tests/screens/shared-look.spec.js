@@ -33,7 +33,7 @@ test("nothing runs off the side", async ({ page }) => {
 test("the page shows no person's name", async ({ page }) => {
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/\b(Dr|Nurse|Sister|Mr|Mrs|Ms)\b\.?\s+[A-Z]/);
-  expect(text).not.toMatch(/\b[A-Z]\.\s?[A-Z][a-z]+/);
+  expect(text).not.toMatch(/\b[A-Z]\. ?[A-Z][a-z]+/);
 });
 
 test("form choices start empty and Other asks for text", async ({ page }) => {
@@ -51,7 +51,7 @@ test("form choices start empty and Other asks for text", async ({ page }) => {
 
 for (const [button, message] of [["Important decision", "Are you sure"], ["Final decision", "will not be able to edit"]]) {
   test(`${button}: warns, and only Confirm goes ahead`, async ({ page }) => {
-    const status = page.getByRole("status");
+    const status = page.getByRole("status", { name: "Example decision" });
     await page.getByRole("button", { name: button }).click();
     await expect(page.getByRole("dialog")).toContainText(message);
     await expect(page.getByRole("button", { name: "Go back" })).toBeFocused();

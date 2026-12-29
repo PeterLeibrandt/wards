@@ -1,6 +1,6 @@
 # Phase 1: App frame and ward board (fictional data)
 
-**At the end of this phase:** The new app opens on a Vercel link and looks like the prototype. You can manage wards, cubicles and patients. Everything is fictional and stays in your browser.
+**At the end of this phase:** The new app opens on the shared Render link and looks like the prototype. You can manage wards, cubicles and patients. Everything is fictional and stays in your browser.
 
 **Steps:** 5. **Prompts to paste:** 5. **Review gate:** Gate 1, after step 1.5.
 
@@ -8,20 +8,20 @@ Work through the steps in order. Paste one prompt, wait for the report, then pas
 
 ## Step 1.1: Workspace, test tools and the first link
 
-**Goal:** Set up a safe place to build, so the live Render demo is not touched.
+**Goal:** Set up a safe place to build, and the shared link.
 
 ### Prompt to paste
 
 ```text
-Start step 1.1 of docs/plan/01_shell_and_ward_board.md. Create the branch build/wards-v2 and do not change main or the live Render demo. Set up the unit tests, the Playwright browser tests and the shared look of the prototype (colours, buttons, form fields, pop-ups). Then guide me click by click through connecting Vercel to this repository. Report as the plan describes.
+Start step 1.1 of docs/plan/01_shell_and_ward_board.md. Create the branch build/wards-v2. Set up the unit tests, the Playwright browser tests and the shared look of the prototype (colours, buttons, form fields, pop-ups). Then merge into main and check the Render link. Report as the plan describes.
 ```
 
 ### What Claude Code will do
 
-- Create the branch `build/wards-v2`. The current demo stays on `main`.
+- Create the branch `build/wards-v2`, then merge it into `main`.
 - Add `frontend/src/ui/` with the prototype's colours, buttons, badges, fields and pop-up window.
 - Add Vitest (rules) and Playwright (screens), plus a GitHub check that runs both on every push.
-- Add `vercel.json`, a permanent "Fictional data only" banner, and guidance for the Vercel sign-up.
+- Add a permanent "Fictional data only" banner.
 
 ### Automated checks before reporting
 
@@ -34,12 +34,12 @@ All of these must pass:
 
 ### My test script
 
-- [ ] **1.** Open the Vercel link I give you.  
+- [ ] **1.** Open the shared Render link. The first visit can take about a minute.  
   *Expected:* The page opens with the fictional-data banner at the top.
 - [ ] **2.** Open the same link on your phone.  
   *Expected:* Text is readable and nothing runs off the side.
-- [ ] **3.** Open the old Render demo.  
-  *Expected:* It still shows the old sign-in page.
+- [ ] **3.** Ask Ben to open the same link.  
+  *Expected:* Ben sees the same page.
 - [ ] **4.** **Must not be allowed or appear.** Look for any patient or staff name on the new page.  
   *Expected:* There is none.
 
@@ -53,7 +53,7 @@ Step 1.1, test line __ failed. I clicked or typed: __. I expected: __. I saw: __
 
 ### Done when
 
-The Vercel link opens on computer and phone, and the Render demo is unchanged.
+The Render link opens on computer and phone.
 
 **Commit message:** `Set up build workspace, tests and shared look`
 

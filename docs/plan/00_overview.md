@@ -1,6 +1,6 @@
 # Build plan: overview
 
-Ward Operations Dashboard. Written 28 December 2026. **Peter approved this plan on 29 December 2026.** Building takes place on the branch `build/wards-v2`. Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md) and [decisions_5](../handoff/decisions_5_29Dec.md).
+Ward Operations Dashboard. Written 28 December 2026. **Peter approved this plan on 29 December 2026.** Every finished step is merged into `main`, which updates the shared Render link ([decisions_6](../handoff/decisions_6_30Dec.md)). Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md) and [decisions_5](../handoff/decisions_5_29Dec.md).
 
 ## The plan in numbers
 
@@ -34,23 +34,21 @@ If February gets tight, Gate 4 is the safe fallback: every module can be shown o
 
 | When | What |
 | --- | --- |
-| Before 1.1 | Approve this plan. Tell Ben that `build/wards-v2` is in use, so nobody changes the same files. |
-| 1.1 | Create a Vercel account and allow it to see the `wards` repository. |
+| Before each step | Tell Ben which step is being built, so nobody changes the same files. |
 | Gate 1 | Correct the [diagnosis list](14_diagnosis_list.md) and the [field list](15_data_fields.md). |
 | Gate 2 | Correct the draft procedure list. |
 | **By 23 January** | Decide what happens to the current demo database. **Render lists it as expiring on 24 January 2027.** |
 | 5.2 | Create the free email-sending account. Set your own password. Approve deleting the old free database if it is still there. |
 | 5.4 | Create the image storage account and enter its keys in Render. Never paste keys into the chat. |
-| After Gate 5 | Approve replacing the old demo on `main`. |
 | By 15 January | Give the exact February day and the attendees. |
 | Before real patients | Hide the identity fields and move to the local server. Get approval from the hospital, its Information Officer and any ethics body that applies. |
 | Every gate | Test, then approve or reject. |
 
 ## Standing rules for every step
 
-1. Read `CLAUDE.md`, the [screen specification](../handoff/SCREEN_SPEC.md), the [specification check](16_spec_check.md), the decisions documents and this plan first. The specification check says which document wins; decisions_5 is the newest. Run the specification's tests for each screen. Screens must look and behave like the prototype unless a decision says otherwise.
+1. Read `CLAUDE.md`, the [screen specification](../handoff/SCREEN_SPEC.md), the [specification check](16_spec_check.md), the decisions documents and this plan first. The specification check says which document wins; [decisions_6](../handoff/decisions_6_30Dec.md) is the newest. Run the specification's tests for each screen. Screens must look and behave like the prototype unless a decision says otherwise.
 2. Use fictional data only. Never copy anything from `docs/handoff/reference/` except the column layout of the forms.
-3. Work on `build/wards-v2`. Never change `main`, spend money or delete data without Peter's yes.
+3. Build each step on its own branch. When its checks pass, merge it into `main` and confirm that Render deployed it. Never spend money or delete data without Peter's yes.
 4. Save one commit per step with the message given in the plan, push it, and report the message.
 5. Fix failing checks before reporting. Say plainly if something could not be tested.
 6. Report briefly: what was built, what was checked and the result, the link, and what Peter should do next.
@@ -63,8 +61,7 @@ If February gets tight, Gate 4 is the safe fallback: every module can be shown o
 - **Screens first.** Phases 1 to 4 use editable files of fake patients. Every screen gets data through one layer.
 - **Database in parallel.** The design starts in step 1.2 and is updated in every step, so it is ready by 5.1.
 - **Then switch.** Phases 5 and 6 replace fake data with the real backend behind that layer. The same browser tests must still pass, which shows the screens did not change.
-- **Final shape.** React on Vercel. FastAPI and PostgreSQL on Render. Images in private storage outside the database.
-- **Vercel and Render together.** Vercel passes `/api` calls to Render, so the browser sees one address and the sign-in cookie stays protected. Two existing checks must be adapted for this in step 5.2.
+- **Final shape.** React, FastAPI and PostgreSQL on Render, at one address. Images in private storage outside the database.
 
 ## What the current app does today
 
@@ -146,7 +143,6 @@ There are three layers. The backend checks approved membership on every request.
 | The Render database expires 30 days after it is made | It must be made at the right time | Make it on or after 17 January 2027, so it lasts past the demo week | $6 a month, plus $0.30 per GB |
 | Only one free Render database at a time | The old demo database must be gone first | It expires on 24 January, or is deleted earlier with your yes | Same as above |
 | No database backups | Demo data could be lost | It is invented and can be reloaded. We also keep our own copy | Same as above |
-| Vercel's free plan is for personal or non-commercial use | Fine for a trial. Unclear for a hospital, and not for a commercial product | Ask Vercel before wider use | About $20 a month |
 | Image storage is free up to 10 GB | Enough for a demo | None needed | $0.015 per GB a month |
 
 **Suggestion:** stay free. If you want no waiting on the day, pay the $7 for February only.
@@ -166,7 +162,6 @@ Also watch: Render did not deploy by itself after the last merge. Step 5.2 also 
 ## Sources
 
 - [Render prices](https://render.com/pricing.md), [Render regions](https://render.com/docs/regions), [Render free plan limits](https://render.com/docs/free)
-- [Vercel fair use](https://vercel.com/docs/limits/fair-use-policy), [Vercel terms](https://vercel.com/terms), [Vercel regions](https://vercel.com/docs/regions)
 - [R2 prices](https://developers.cloudflare.com/r2/pricing/), [R2 locations](https://developers.cloudflare.com/r2/reference/data-location/)
 - [POPIA section 72](https://popia.co.za/section-72-transfers-of-personal-information-outside-republic/), [POPIA section 32](https://popia.co.za/section-32-authorisation-concerning-data-subjects-health-or-sex-life/)
 - **Correction:** the first version of this plan listed the [health information regulations of 6 March 2026](https://www.gov.za/sites/default/files/gcis_document/202603/54268gon7198.pdf) as a risk. Their scope names insurers, medical schemes, managed healthcare organisations, administrative bodies, pension funds and employers. It does not name hospitals. This still needs a legal check.

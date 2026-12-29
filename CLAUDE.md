@@ -35,7 +35,7 @@ Board with cubicles and drag; call register with End call/Reopen and expected ar
 - Keep edits small and re-run a smoke test after each change.
 
 ## Addendum (28 Dec 2026): how this repo is built
-- Repo: `wards` (frontend/ React+Vite, backend/ FastAPI + SQLAlchemy + Alembic + PostgreSQL; Ben's Sprint 1 foundation already there). Deploy targets: Vercel (frontend), Render (backend + Postgres).
+- Repo: `wards` (frontend/ React+Vite, backend/ FastAPI + SQLAlchemy + Alembic + PostgreSQL; Ben's Sprint 1 foundation already there). Deploy target: Render only, automatically from `main` (no Vercel for now, see decisions_6).
 - The prototype `docs/handoff/prototype_ward_dashboard_v3.jsx` is THE visual and behavioural standard. Screens in `frontend/` must look and behave the same. If they differ, the repo is wrong.
 - Decisions live in `docs/handoff/decisions_*.md`. They override Ben's earlier documents where they differ.
 - Build order: frontend with a swappable mock data layer first, then wire to the real backend.

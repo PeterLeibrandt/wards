@@ -57,20 +57,19 @@ The database keeps hospitals apart on its own, and refuses names and ID numbers.
 
 **Commit message:** `Add full database design with hospital isolation`
 
-## Step 5.2: Sign-in, staff approval and connecting Vercel to Render
+## Step 5.2: Sign-in, staff approval and connecting the screens
 
-**Goal:** Let real test accounts sign in on the Vercel link.
+**Goal:** Let real test accounts sign in on the shared link.
 
 ### Prompt to paste
 
 ```text
-Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Vercel screens to the Render backend and database, using free plans, and add open sign-up with an email confirmation link and hospital setup, as in docs/handoff/decisions_4_29Dec.md. Tell me about the limits first. Wait for my yes before creating anything that costs money, and before deleting the old demo database.
+Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the new screens to the Render backend and database, using free plans, and add open sign-up with an email confirmation link and hospital setup, as in docs/handoff/decisions_4_29Dec.md. Tell me about the limits first. Wait for my yes before creating anything that costs money, and before deleting the old demo database.
 ```
 
 ### What Claude Code will do
 
-- Pass `/api` through Vercel to Render, so the sign-in cookie stays on one address.
-- Adapt the existing same-address check and the visitor-address limit, which now sit behind two services.
+- Keep the existing same-address check and visitor-address limit, which already fit one address.
 - Reuse the existing registration, approval and sessions. Add role change, removal and administrator-issued password reset.
 - Add sign-up with the password typed twice and an emailed link that confirms the address and returns to sign-in. Links expire and work once. Add "Forgot password" the same way.
 - Choose a free email-sending service that works from Render's free plan, and tell Peter its limits first.
@@ -120,7 +119,7 @@ Step 5.2, test line __ failed. I clicked or typed: __. I expected: __. I saw: __
 
 Two test users can sign in on different devices and removed users are locked out.
 
-**Commit message:** `Connect Vercel and Render with staff sign-in`
+**Commit message:** `Connect the new screens with staff sign-in`
 
 ## Step 5.3: Wards and admissions on the real database
 

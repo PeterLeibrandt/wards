@@ -1,6 +1,6 @@
 # Decisions 6: one shared link through main
 
-Given by Peter after step 1.1. This replaces every mention of Vercel in older documents.
+29 December 2026. Given by Peter after step 1.1. This replaces every mention of Vercel in older documents.
 
 - **No Vercel for now.** Render serves both the screens and the backend, from one address.
 - `main` on GitHub is the gateway to Render. Every change ends up on `main`, and Render then updates the link that Peter and Ben share.

@@ -1,6 +1,6 @@
 # Build plan: overview
 
-Ward Operations Dashboard. Written 28 December 2026. **Peter approved this plan on 29 December 2026.** Every finished step is merged into `main`, which updates the shared Render link ([decisions_6](../handoff/decisions_6_30Dec.md)). Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md) and [decisions_5](../handoff/decisions_5_29Dec.md).
+Ward Operations Dashboard. Written 28 December 2026. **Peter approved this plan on 29 December 2026.** Every finished step is merged into `main`, which updates the shared Render link ([decisions_6](../handoff/decisions_6_29Dec.md)). Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md) and [decisions_5](../handoff/decisions_5_29Dec.md).
 
 ## The plan in numbers
 
@@ -46,7 +46,7 @@ If February gets tight, Gate 4 is the safe fallback: every module can be shown o
 
 ## Standing rules for every step
 
-1. Read `CLAUDE.md`, the [screen specification](../handoff/SCREEN_SPEC.md), the [specification check](16_spec_check.md), the decisions documents and this plan first. The specification check says which document wins; [decisions_6](../handoff/decisions_6_30Dec.md) is the newest. Run the specification's tests for each screen. Screens must look and behave like the prototype unless a decision says otherwise.
+1. Read `CLAUDE.md`, the [screen specification](../handoff/SCREEN_SPEC.md), the [specification check](16_spec_check.md), the decisions documents and this plan first. The specification check says which document wins; [decisions_6](../handoff/decisions_6_29Dec.md) is the newest. Run the specification's tests for each screen. Screens must look and behave like the prototype unless a decision says otherwise.
 2. Use fictional data only. Never copy anything from `docs/handoff/reference/` except the column layout of the forms.
 3. Build each step on its own branch. When its checks pass, merge it into `main` and confirm that Render deployed it. Never spend money or delete data without Peter's yes.
 4. Save one commit per step with the message given in the plan, push it, and report the message.

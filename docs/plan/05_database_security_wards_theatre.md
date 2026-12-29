@@ -76,6 +76,7 @@ Do step 5.2 of docs/plan/05_database_security_wards_theatre.md. Connect the Verc
 - Choose a free email-sending service that works from Render's free plan, and tell Peter its limits first.
 - Write a one-page staff procedure for registering, completing cards before discharge, a forgotten password and leaving the department.
 - Let anyone confirmed create a new, empty hospital and become its super user, then set up its wards, cubicles and transfer hospitals.
+- Let a super user give or remove super user rights. Refuse to remove the last one.
 - Show when a hospital is already in the app. Joining it needs its super user's approval.
 - Limit sign-ups and new hospitals per address, to stop abuse.
 - Move sign-in limits into the database, so a restart does not clear them.

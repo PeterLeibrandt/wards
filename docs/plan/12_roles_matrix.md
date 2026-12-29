@@ -39,6 +39,7 @@ Doctor means every grade: Medical Intern, Medical Officer, Registrar Doctor and 
 | Another surgeon's activity | Denied | Allowed | Hidden | Denied |
 | Make a monthly report final | Denied | Allowed | Hidden | Denied |
 | Staff approval, role change, removal, password reset | Hidden | Allowed | Hidden | Denied |
+| Give or remove super user rights | Hidden | Allowed, but one must remain | Hidden | Denied |
 | Wards and cubicles | Allowed | Allowed | Hidden | Denied |
 | Hospital name, transfer hospitals, extra fields, holidays | Hidden | Allowed | Hidden | Denied |
 | Create a new, empty hospital and become its super user | Allowed | Allowed | Allowed | Only after confirming their email |

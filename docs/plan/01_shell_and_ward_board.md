@@ -183,7 +183,8 @@ Do step 1.4 of docs/plan/01_shell_and_ward_board.md. Build the ward board (stage
 - Allow one or more injuries, with every optional detail in the diagnosis list, including Gustilo-Anderson and AO/OTA. All can be edited while the patient is admitted.
 - Follow the form order in [decisions_5](../handoff/decisions_5_29Dec.md): identifiers, injury, health background, plan. Name and surname sit beside the initials and follow the identity setting.
 - Build the four statuses, and the activity list on each card.
-- Build one shared warning window for final and important decisions. Cubicle moves get Undo.
+- Build one shared warning window for final and important decisions. Cubicle moves have no warning: a 0.3 second hold on touch, and Undo after using the button.
+- Offer the mechanism list in decisions_5, and keep "Place of accident" apart from "Bone and part of the bone".
 - Show the **More options** section at the bottom for identity details. It is open in the demo for invented data and has one setting that hides and locks it for real use.
 - Badge patients whose main department is another one, and count them as ours.
 - Flag a card with no file or X-ray number.

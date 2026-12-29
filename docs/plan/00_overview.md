@@ -1,6 +1,6 @@
 # Build plan: overview
 
-Ward Operations Dashboard. Written 28 December 2026. **Nothing here has been built yet.** Building starts only when Peter approves this plan. Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md) and [decisions_5](../handoff/decisions_5_29Dec.md).
+Ward Operations Dashboard. Written 28 December 2026. **Peter approved this plan on 29 December 2026.** Building takes place on the branch `build/wards-v2`. Updated the same day with Peter's answers in [decisions_3](../handoff/decisions_3_28Dec.md), and on 29 December with [decisions_4](../handoff/decisions_4_29Dec.md) and [decisions_5](../handoff/decisions_5_29Dec.md).
 
 ## The plan in numbers
 

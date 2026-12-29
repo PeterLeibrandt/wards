@@ -1,6 +1,6 @@
 # Decisions 5: statuses, warnings and clinical detail
 
-29 December 2026. Given by Peter after reading the [specification check](../plan/16_spec_check.md). **This is the newest document and wins over all others.** Points not mentioned here were agreed as suggested. Lines marked **Suggested** are Claude Code's proposals for Peter to confirm.
+29 December 2026. Given by Peter after reading the [specification check](../plan/16_spec_check.md). **This is the newest document and wins over all others.** Points not mentioned here were agreed as suggested. Peter agreed to every line marked **Suggested** later the same day, with the additions at the end.
 
 ## What the app is for
 
@@ -72,3 +72,21 @@ Every change appears on the card's activity list with who, when and why.
 
 - Operations can start and end at any time, including across midnight.
 - Tasks are typed by hand: task, patient, person, due date, done or dropped, and who marked it.
+
+## Added when Peter approved the plan
+
+**Mechanism of injury** offers the common ones first, so a motor vehicle accident is always clear:
+
+- Motor vehicle accident: driver, passenger, pedestrian, motorcycle, bicycle
+- Gunshot wound, stab wound, other assault
+- Fall from standing, fall from a height
+- Sport, crush or machinery, direct blow, animal bite
+- No clear injury (possible pathological fracture), unknown, other (text needed)
+
+**Two separate questions,** never sharing a label: "Bone and part of the bone" under the diagnosis, and "Place of accident" (road, home, work, school, sports field, public place, other, unknown) beside the mechanism.
+
+**Moving between cubicles** is quick, with no warning. On a touch screen the card is picked up after a hold of about 0.3 seconds, so scrolling does not move it. A mouse can drag at once. A move with the button offers Undo.
+
+**Super users.** The person who creates a hospital is its first super user. A super user can make another approved doctor a super user, and can remove that right. A hospital always keeps at least one. Each change has a warning and is in the history.
+
+**Operation done** is pressed as soon as the operation is finished, with all the details. A booked operation whose time has passed is marked "Details needed" on the card and the Theatre tab. Peter sets the time limit in the staff procedure.

@@ -21,6 +21,7 @@ Do step 2.1 of docs/plan/02_theatre_images_calls.md. Build theatre bookings, com
 - Build every field in part 3 of the [field list](15_data_fields.md).
 - Build the Theatre tab: bookings by date, with filters for status and ward.
 - Lock the operation once it is confirmed done. Only a super user can correct it, with a reason, until discharge. The form can be saved unfinished before that.
+- Mark a booked operation "Details needed" when its time has passed.
 - Build booking and completion with a lead surgeon, any number of assistants, several procedures and linked injuries.
 - Require only start, finish and lead surgeon to complete. Allow a finish on the next day.
 - On cancellation, keep the patient in the ward, return them to Awaiting operation with the original waiting date, and count the cancellation on the card.

@@ -14,3 +14,15 @@ dist/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Departmental reference files: never publish
+docs/handoff/reference/
+# Held back until its sample patients are confirmed fictional
+docs/handoff/prototype_ward_dashboard_v3.jsx
+
+# Test output
+frontend/test-results/
+frontend/playwright-report/
+
+# Vercel link to a personal account
+.vercel/
